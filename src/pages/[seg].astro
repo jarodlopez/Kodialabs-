@@ -3,6 +3,7 @@ import Base from "../layouts/Base.astro";
 import { ORDER, S, wa } from "../data.js";
 import { foto } from "../fotos.js";
 import Ico from "../components/Ico.astro";
+import { SEO, SITE, negocio, crumbs } from "../seo.js";
 
 export function getStaticPaths() {
   return ORDER.map((k) => ({ params: { seg: k } }));
@@ -10,8 +11,33 @@ export function getStaticPaths() {
 const { seg } = Astro.params;
 const s = S[seg];
 const img = foto(seg);
+const seo = SEO[seg] || { title: `${s.label} | kodialabs`, desc: s.lead, service: s.label };
+const desde = Math.min(...s.pk.map((x) => x.p));
+const schema = [
+  crumbs([["Inicio", "/"], [s.label, "/" + seg]]),
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: seo.service,
+    description: s.lead,
+    url: `${SITE}/${seg}`,
+    provider: { "@type": "ProfessionalService", name: "kodialabs", url: SITE + "/" },
+    areaServed: { "@type": "City", name: "Managua" },
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: `Paquetes de ${s.label.toLowerCase()}`,
+      itemListElement: s.pk.map((x) => ({
+        "@type": "Offer",
+        name: x.n,
+        price: String(x.p),
+        priceCurrency: "USD",
+        url: `${SITE}/${seg}`,
+      })),
+    },
+  },
+];
 ---
-<Base title={`${s.label} | kodialabs`} desc={s.lead} seg={seg}>
+<Base title={seo.title} desc={`${seo.desc} Desde $${desde} USD.`} seg={seg} schema={schema}>
   <section class="hero">
     <div class="wrap">
       <div class="segtop">

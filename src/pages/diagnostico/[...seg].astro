@@ -7,7 +7,7 @@ export function getStaticPaths() {
 }
 const { seg } = Astro.params;
 ---
-<Base title="Tu paquete ideal | kodialabs" seg={seg || ""} sticky={false}>
+<Base title="Tu paquete ideal | kodialabs" seg={seg || ""} sticky={false} noindex={true}>
   <section class="hero">
     <div class="wrap qwrap" id="quiz" data-seg={seg || ""}></div>
   </section>

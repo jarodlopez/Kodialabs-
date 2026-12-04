@@ -3,13 +3,21 @@ import Base from "../layouts/Base.astro";
 import { ORDER, S, wa } from "../data.js";
 import { foto, galeria } from "../fotos.js";
 import Ico from "../components/Ico.astro";
+import { negocio, faq } from "../seo.js";
 const ICON = { empresas: "megaphone", personas: "camera", digital: "code", bodas: "video", eventos: "video" };
 const hero = foto("hero");
 const trabajos = galeria();
+const FAQ = [
+  ["¿Cómo reservo y cómo pago?", "Elige tu paquete o haz el diagnóstico, te escribimos por WhatsApp para confirmar fecha y reservas con un anticipo del 50%. El resto se paga el día de la sesión. Puedes pagar en dólares o en córdobas al tipo de cambio oficial del día."],
+  ["¿Cuánto tardan en entregar?", "Depende del paquete (los de entrada se entregan en 3 días) y lo acordamos por escrito antes de empezar."],
+  ["¿Y si no me convencen las fotos?", "Incluimos una ronda de ajustes de edición para que quedes conforme."],
+  ["¿Puedo cambiar de paquete después?", "Sí, puedes subir de paquete hasta antes de la sesión pagando solo la diferencia."],
+  ["¿Dónde trabajan?", "En Managua. Si necesitas la sesión fuera de la ciudad, cotizamos los viáticos aparte."],
+];
 ---
-<Base title="kodialabs | Fotografía, video y tecnología">
+<Base title="Fotografía, video y páginas web en Managua | kodialabs" desc="Laboratorio de fotografía, video y tecnología en Managua, Nicaragua. Sesiones para personas y negocios, tiendas online y CRM. Precio cerrado y entrega a tiempo." schema={[negocio, faq(FAQ)]}>
   <section class={`hero home${hero ? " has-photo" : ""}`}>
-    {hero && <img class="hero-img" src={hero} alt="" fetchpriority="high" />}
+    {hero && <img class="hero-img" src={hero} alt="Sesión de fotografía y video de kodialabs en Managua" fetchpriority="high" />}
     <div class="wrap">
       <h1>Guardamos<br />lo que importa<i class="sp" aria-hidden="true"></i></h1>
       <p class="lead" style="margin-top:24px">kodialabs es un laboratorio de fotografía, video y tecnología en Managua para personas y negocios.</p>
@@ -39,7 +47,7 @@ const trabajos = galeria();
           const img = foto(k);
           return (
             <a class={`tile ${S[k].tile}${img ? " has-img" : ""}`} href={`/${k}`}>
-              {img && <img class="tile-img" src={img} alt="" loading="lazy" decoding="async" />}
+              {img && <img class="tile-img" src={img} alt={`Fotografía y servicios para ${S[k].label.toLowerCase()} en Managua`} loading="lazy" decoding="async" />}
               <div><div class="thead" style="display:flex;align-items:center;gap:12px;margin-bottom:6px"><Ico name={ICON[k] || "layers"} size="sm" style="--s:38px;margin:0" /><h3>{S[k].label}</h3></div><p>{S[k].short}</p></div>
               <div class="go"><span>Desde ${S[k].pk[0].p}</span><span aria-hidden="true">→</span></div>
             </a>
@@ -54,7 +62,7 @@ const trabajos = galeria();
       <div class="wrap">
         <h2>Trabajo reciente</h2>
         <div class="gallery">
-          {trabajos.map((f) => <img src={f} alt="Trabajo de kodialabs" loading="lazy" decoding="async" />)}
+          {trabajos.map((f, i) => <img src={f} alt={`Trabajo reciente de kodialabs en Managua, foto ${i + 1}`} loading="lazy" decoding="async" />)}
         </div>
       </div>
     </section>
@@ -89,11 +97,7 @@ const trabajos = galeria();
     <div class="wrap">
       <h2>Preguntas frecuentes</h2>
       <div style="margin-top:28px">
-        <details><summary>¿Cómo reservo y cómo pago?</summary><p>Elige tu paquete o haz el diagnóstico, te escribimos por WhatsApp para confirmar fecha y reservas con un anticipo del 50%. El resto se paga el día de la sesión. Puedes pagar en dólares o en córdobas al tipo de cambio oficial del día.</p></details>
-        <details><summary>¿Cuánto tardan en entregar?</summary><p>Depende del paquete (los de entrada se entregan en 3 días) y lo acordamos por escrito antes de empezar.</p></details>
-        <details><summary>¿Y si no me convencen las fotos?</summary><p>Incluimos una ronda de ajustes de edición para que quedes conforme.</p></details>
-        <details><summary>¿Puedo cambiar de paquete después?</summary><p>Sí, puedes subir de paquete hasta antes de la sesión pagando solo la diferencia.</p></details>
-        <details><summary>¿Dónde trabajan?</summary><p>En Managua. Si necesitas la sesión fuera de la ciudad, cotizamos los viáticos aparte.</p></details>
+        {FAQ.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
       </div>
     </div>
   </section>

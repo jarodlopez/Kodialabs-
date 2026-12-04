@@ -7,7 +7,7 @@ import "@fontsource/outfit/700.css";
 import { ORDER, S, wa, GA_ID } from "../data.js";
 const SITE = "https://kodialabs-chi.vercel.app";
 const url = SITE + Astro.url.pathname;
-const { title, desc = "Fotografía, video y tecnología en Managua para personas y negocios.", seg = "", sticky = true } = Astro.props;
+const { title, desc = "Fotografía, video y tecnología en Managua para personas y negocios.", seg = "", sticky = true, noindex = false, schema = [] } = Astro.props;
 const ayuda = wa("Hola kodialabs, necesito ayuda para elegir un paquete");
 const cta = "/diagnostico" + (seg ? "/" + seg : "");
 const msg = "Hola kodialabs, quiero info" + (seg && S[seg] ? " de " + S[seg].label.toLowerCase() : "");
@@ -30,8 +30,17 @@ const msg = "Hola kodialabs, quiero info" + (seg && S[seg] ? " de " + S[seg].lab
   <meta property="og:image" content={SITE + "/og.jpg"} />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="kodialabs: fotografía, video y tecnología en Managua" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={desc} />
+  <meta name="twitter:image" content={SITE + "/og.jpg"} />
+  <meta name="robots" content={noindex ? "noindex, follow" : "index, follow, max-image-preview:large"} />
+  <meta name="geo.region" content="NI-MN" />
+  <meta name="geo.placename" content="Managua" />
   <link rel="canonical" href={url} />
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+  {schema.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   {GA_ID && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}></script>}
   {GA_ID && <script is:inline set:html={`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","${GA_ID}");`}></script>}
