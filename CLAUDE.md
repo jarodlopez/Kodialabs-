@@ -1,0 +1,42 @@
+# kodialabs: guía del proyecto
+
+Sitio web de kodialabs (fotografía, video y tecnología, Managua, Nicaragua). Astro 5 en modo estático, sin framework de UI y sin CSS externo. Contenido en español (`lang="es"`, locale `es_NI`). Despliegue: Vercel (https://kodialabs-chi.vercel.app); al hacer push a `main` el sitio se actualizó solo (conexión no verificada en el panel de Vercel).
+
+Comandos: `npm run dev` · `npm run build` (salida en `dist/`) · `npm run preview`. No hay tests ni linter: comprueba con `npm run build`.
+
+## Mapa de archivos
+
+| Archivo | Qué hace |
+|---|---|
+| `src/data.js` | **Fuente única de contenido**: WhatsApp (`WA`), GA4 (`GA_ID`), `LEAD_URL`, `ORDER`, `S` (segmentos y paquetes), `ADD`, `PT`, `RUSH`, `EARLY`, helper `wa(texto)`. |
+| `src/seo.js` | `SITE`, `SEO` (título/desc por segmento), JSON-LD: `negocio`, `crumbs()`, `faq()`. |
+| `src/layouts/Base.astro` | Layout único: `<head>` (meta, OG, Twitter, canonical, robots, JSON-LD, GA), nav, footer, barra fija, botón de chat, scripts inline y **todo el CSS** (`<style is:global>`). |
+| `src/pages/index.astro` | Home: hero, tarjetas de servicios, galería, historia, FAQ (array `FAQ` en el frontmatter), cierre. |
+| `src/pages/[seg].astro` | Una página por segmento de `ORDER` (`/empresas`, `/personas`, `/digital`), con paquetes, pasos y JSON-LD de servicio/ofertas. |
+| `src/pages/diagnostico/[...seg].astro` | Quiz (`/diagnostico` y `/diagnostico/<seg>`). Es `noindex`. |
+| `src/pages/sitemap.xml.js` | Genera `/sitemap.xml` en el build desde `ORDER`, con `lastmod` = fecha del build. |
+| `src/quiz.js` | Lógica del quiz: `result()` (recomienda paquete), `pdf()` (jsPDF, import dinámico), `initQuiz()`. |
+| `src/fotos.js` | `foto(nombre)` y `galeria()`: buscan imágenes en `public/` por nombre. |
+| `src/components/Ico.astro` | Íconos SVG de "vidrio". Uso: `<Ico name="camera" size="sm" />`. |
+| `public/` | Estáticos: `foto-*.jpg`, `logo.png`, `og.jpg` (1200x630), `favicon.svg`, `robots.txt`. |
+
+## Cómo se hacen los cambios habituales
+
+- **Precios, paquetes, textos de servicios**: solo `src/data.js` (objeto `S`, `pk` = paquetes). Las páginas, las tarjetas del home, los "Desde $X", la descripción SEO y el JSON-LD se recalculan solos.
+- **Número de WhatsApp / GA / URL de leads**: constantes al inicio de `src/data.js`.
+- **Mostrar u ocultar un servicio**: `ORDER` en `data.js`. `bodas` y `eventos` existen en `S` pero están ocultos a propósito (no hay portafolio); al agregarlos a `ORDER` aparecen en nav, home, sitemap y rutas. Si se reactivan, añade su entrada en `SEO` de `seo.js` y su ícono en `ICON` de `index.astro` y en el mapa inline de `Ico` en `[seg].astro` (si no, usa `layers`).
+- **Fotos**: se agregan en `public/` con estos nombres exactos (jpg/jpeg/webp/png) y aparecen solas: `foto-hero`, `foto-empresas`, `foto-personas`, `foto-digital`, `foto-galeria-1` … `foto-galeria-6`. Si falta una, ese bloque simplemente no se muestra (la galería "Trabajo reciente" hoy no aparece por eso).
+- **Estilos**: todo en `<style is:global>` de `Base.astro`. Variables en `:root` (`--bg`, `--ink`, `--muted`, `--lime`, `--line`, `--display`). Hay un `@media (max-width:700px)` dentro del bloque que oculta el botón principal duplicado del hero en móvil.
+- **SEO por página**: `title` y `desc` se pasan como props a `<Base>`; también `seg`, `sticky`, `noindex` y `schema` (array de objetos JSON-LD). Segmentos: edita `SEO` en `seo.js`.
+- **FAQ**: array `FAQ` en `index.astro`; alimenta el HTML y el JSON-LD a la vez.
+- **Quiz**: preguntas y puntajes en `data.js` (`WHEN`, `PT`, `ADD`, `RUSH`, `EARLY`, y `uso`/`pain`/`sc` dentro de cada segmento); lógica en `quiz.js`.
+
+## Reglas y cuidados
+
+- Si cambia el dominio, actualiza `SITE` en **cuatro** lugares: `src/layouts/Base.astro`, `src/seo.js`, `src/pages/sitemap.xml.js` y `public/robots.txt`.
+- `src/pages/` genera rutas: no dejes ahí archivos que no sean páginas (ya hubo una copia del layout publicada como `/Base`). Los componentes van en `src/components/`, los layouts en `src/layouts/`.
+- Mantén el sitio sin dependencias nuevas salvo necesidad (hoy: astro, jspdf, fuentes @fontsource).
+- Optimiza las imágenes antes de subirlas a `public/` (apunta a menos de ~300 KB cada una).
+- Usa español, tono cercano y precios en USD, como en el resto del sitio.
+- No hagas push a `main` ni crees PRs salvo que el dueño lo pida; trabaja en la rama de la sesión.
+- `node_modules/`, `dist/` y `.astro/` están en `.gitignore`.
