@@ -9,6 +9,19 @@ const send = (url, p) => {
   try { navigator.sendBeacon(url, b); } catch (e) {}
 };
 
+// Logo real (public/logo.png) para el PDF. Si no carga, el PDF usa el nombre en texto.
+let logoData;
+const cargarLogo = async () => {
+  if (logoData !== undefined) return logoData;
+  try {
+    const r = await fetch("/logo.png");
+    if (!r.ok) throw new Error("logo");
+    const b = await r.blob();
+    logoData = await new Promise((ok, no) => { const f = new FileReader(); f.onload = () => ok(f.result); f.onerror = no; f.readAsDataURL(b); });
+  } catch (e) { logoData = null; }
+  return logoData;
+};
+
 const newOrder = () => {
   const c = "ABCDEFGHJKMNPQRSTUVWXYZ23456789", r = new Uint8Array(4);
   crypto.getRandomValues(r);
@@ -35,7 +48,7 @@ export function result(Q) {
   return { s, a, i, x, ad, adj, al, tot, seg: Q.seg };
 }
 
-export function pdf(J, R) {
+export function pdf(J, R, logo) {
   const d = new J({ unit: "mm", format: "a4" }), W = 210, s = R.s, x = R.x, a = R.a, pv = R.i ? s.pk[R.i - 1] : null;
   let y = 0;
   const G = [125, 125, 128], K = [20, 20, 20], T = [40, 40, 40], L = [199, 253, 28];
@@ -45,7 +58,8 @@ export function pdf(J, R) {
   const f = (t) => new Date(t).toLocaleDateString("es", { day: "numeric", month: "long", year: "numeric" });
   const pair = (l1, v1, l2, v2) => { tx(l1, 15, 8, G, 1); tx(l2, 110, 8, G, 1); y += 6; tx(v1, 15, 11, K, 0); tx(v2, 110, 11, K, 0); };
   d.setFillColor(5, 5, 5); d.rect(0, 0, W, 38, "F");
-  y = 23; tx("kodialabs", 15, 22, [255, 255, 255], 1); star(15 + d.getTextWidth("kodialabs") + 3, 15.5, 2.6);
+  if (logo) d.addImage(logo, "PNG", 15, 13, 47, 10); // proporción real del logo: 470 x 100
+  else { y = 23; tx("kodialabs", 15, 22, [255, 255, 255], 1); star(15 + d.getTextWidth("kodialabs") + 3, 15.5, 2.6); }
   y = 16; tx("COTIZACIÓN", W - 15, 10, [200, 190, 184], 0, { align: "right" });
   y = 24; tx(R.ord, W - 15, 14, L, 1, { align: "right" });
   y = 52;
@@ -135,7 +149,7 @@ export function initQuiz(el) {
     try {
       m.textContent = "Generando PDF…";
       const { jsPDF } = await import("jspdf");
-      const u = URL.createObjectURL(pdf(jsPDF, R));
+      const u = URL.createObjectURL(pdf(jsPDF, R, await cargarLogo()));
       const link = document.createElement("a");
       link.href = u; link.download = "Cotizacion-" + R.ord + ".pdf";
       document.body.appendChild(link); link.click(); link.remove();

@@ -3,7 +3,9 @@
  * Instalación paso a paso: docs/LEADS.md
  */
 const HOJA = "Leads";
-const NOTIFICAR = ""; // Opcional: tu correo para recibir un aviso por cada lead nuevo.
+// Correo que recibe el aviso de cada nueva cotización. Escríbelo entre las comillas.
+// Para varios, sepáralos con coma: "uno@correo.com,otro@correo.com". Vacío = no se envía aviso.
+const NOTIFICAR = "";
 
 // [clave que envía el sitio, encabezado de la columna, tipo: "t" texto | "n" número]
 const COL = [
@@ -60,16 +62,57 @@ function doPost(e) {
       celda.setValue(v);
     });
 
-    if (NOTIFICAR) {
-      MailApp.sendEmail(NOTIFICAR, "Nuevo lead kodialabs: " + d.nombre,
-        [d.nombre, d.whatsapp, d.correo, d.empresa, d.servicio + " · " + d.paquete + " · $" + d.total, "Orden " + d.orden].filter(String).join("\n"));
-    }
+    avisar(d, ss.getUrl());
     return salida("ok");
   } catch (err) {
     return salida("error: " + err);
   } finally {
     lock.releaseLock();
   }
+}
+
+// Envía el aviso por correo. Si falla, el lead ya quedó guardado en la hoja.
+function avisar(d, urlHoja) {
+  if (!NOTIFICAR) return;
+  try {
+    const una = (t) => String(t == null ? "" : t).replace(/[\r\n]+/g, " ");
+    const tel = una(d.whatsapp).replace(/\D/g, "");
+    const cuerpo = [
+      "Nueva cotización generada en el sitio.",
+      "",
+      "CLIENTE",
+      "Nombre: " + una(d.nombre),
+      "WhatsApp: " + una(d.whatsapp) + (tel ? "  →  https://wa.me/" + tel : ""),
+      "Correo: " + (una(d.correo) || "(no indicó)"),
+      "Empresa: " + (una(d.empresa) || "(no indicó)"),
+      "",
+      "COTIZACIÓN " + una(d.orden),
+      "Servicio: " + una(d.servicio),
+      "Paquete: " + una(d.paquete) + (d.extra ? " + " + una(d.extra) : ""),
+      "Ajuste: " + (Number(d.ajuste) || 0) + " USD",
+      "Total: $" + (Number(d.total) || 0) + " USD",
+      "",
+      "RESPUESTAS DEL QUIZ",
+      "Uso: " + una(d.uso),
+      "Preocupación: " + una(d.preocupacion),
+      "Tamaño: " + una(d.tamano),
+      "Plazo: " + una(d.plazo),
+      "",
+      "Página: " + una(d.pagina),
+      "Todos los leads: " + urlHoja,
+    ].join("\n");
+    const opciones = { name: "kodialabs · leads" };
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(d.correo || ""))) opciones.replyTo = String(d.correo); // al responder, escribes al cliente
+    MailApp.sendEmail(NOTIFICAR, "Nueva cotización: " + una(d.nombre) + " · $" + (Number(d.total) || 0) + " · " + una(d.servicio), cuerpo, opciones);
+  } catch (err) {
+    console.error("No se pudo enviar el aviso: " + err);
+  }
+}
+
+// Ejecútala una vez desde el editor (botón Ejecutar) para autorizar el envío de correos y probar el aviso.
+function probarCorreo() {
+  if (!NOTIFICAR) throw new Error("Escribe primero tu correo en NOTIFICAR, arriba del archivo.");
+  avisar({ orden: "KL-PRUEBA", nombre: "Cliente de prueba", whatsapp: "+50500000000", correo: "", empresa: "", servicio: "Personas", paquete: "Mini retrato", extra: "", ajuste: 0, total: 40, uso: "Prueba", preocupacion: "Prueba", tamano: "Prueba", plazo: "Prueba", pagina: "/prueba" }, SpreadsheetApp.getActiveSpreadsheet().getUrl());
 }
 
 function salida(t) {

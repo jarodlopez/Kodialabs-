@@ -6,7 +6,7 @@ Al terminar el quiz, el cliente deja nombre y WhatsApp (correo y empresa son opc
 
 1. Crea una hoja nueva en Google Sheets (por ejemplo "Leads kodialabs").
 2. Menú **Extensiones → Apps Script**. Borra el código de ejemplo y pega todo el contenido de `docs/leads-apps-script.gs`. Guarda.
-3. (Opcional) En la línea `NOTIFICAR`, escribe tu correo para recibir un aviso por cada lead. Google te pedirá un permiso extra para enviar correos.
+3. **Avisos por correo:** en la línea `const NOTIFICAR = "";` escribe entre las comillas el correo donde quieres recibir el aviso de cada nueva cotización (para varios, sepáralos con coma). Luego elige la función `probarCorreo` en la barra superior y pulsa **Ejecutar**: Google te pedirá autorizar el envío de correos y te llegará un mensaje de prueba. Este paso va antes de implementar.
 4. **Implementar → Nueva implementación → Tipo: Aplicación web.**
    - Ejecutar como: **Yo**
    - Quién tiene acceso: **Cualquier persona**
@@ -27,7 +27,8 @@ Fecha · Orden · Estado (siempre "Nuevo"; cámbialo a mano: Contactado, Cerrado
 
 ## Cosas a tener en cuenta
 
-- Si cambias el script, hay que **volver a implementar** (Implementar → Administrar implementaciones → editar → Nueva versión). La URL se mantiene.
+- El aviso por correo llega con asunto "Nueva cotización: nombre · $total · servicio" e incluye los datos de contacto, un enlace directo a WhatsApp, las respuestas del quiz y el enlace a la hoja. Si el cliente dejó correo, al pulsar "Responder" escribes a su correo. Si el envío falla, el lead igual queda guardado en la hoja. Los correos del script tienen un límite diario de Google (unos 100 con una cuenta gratuita de Gmail).
+- Si cambias el script (por ejemplo, el correo), hay que **volver a implementar** (Implementar → Administrar implementaciones → editar → Nueva versión). La URL se mantiene.
 - La URL es pública (así funciona un sitio estático). El formulario tiene un campo trampa contra robots y el script ignora envíos incompletos y duplicados, pero no es una defensa total contra spam.
 - Cada cotización nueva genera su propio número de orden: si una persona repite el quiz, aparecerán varias filas con el mismo WhatsApp.
 - Los datos son personales (nombre, teléfono, correo): mantén la hoja privada y compártela solo con quien dé seguimiento.
