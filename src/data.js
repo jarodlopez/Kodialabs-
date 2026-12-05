@@ -1,7 +1,7 @@
 // EDITA AQUÍ: número de WhatsApp (solo dígitos con código de país), precios y paquetes.
 export const WA = "https://wa.me/50584016969";
 // Opcional: URL que recibe cada cotización completada (Zapier, Make, Google Apps Script, etc.)
-export const LEAD_URL = "https://script.google.com/macros/s/AKfycbwHQBW-XZGlz37tdY8ZhzICfU-9OuXipG7C8gZelaqyLF1Gedt8BL9XX1vKYJjiky1a3w/exec";
+export const LEAD_URL = "https://script.google.com/macros/s/AKfycbz8IQnRUSPS9miPjRbIma4LDziv4bLSUW8cJaDpL0VEsdjcwo-YW0blOyXsJo9iaFRRiA/exec";
 // Google Analytics 4: pega aquí tu ID de medición (empieza con G-). Vacío = sin analítica.
 export const GA_ID = "G-R4MDJBR5F5";
 export const WHEN = ["En menos de 2 semanas", "En 1 a 2 meses", "Más adelante", "Solo estoy cotizando"];
