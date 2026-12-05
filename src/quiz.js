@@ -131,7 +131,7 @@ export function initQuiz(el) {
           fecha: new Date(Q.ts).toISOString(), orden: Q.ord, estado: "Nuevo",
           nombre: L.nombre, whatsapp: "+" + L.wa, correo: L.correo, empresa: L.empresa,
           servicio: s.label, uso: s.uso[a.uso], preocupacion: s.pain[a.pain][0], tamano: s.sc[a.sc], plazo: WHEN[a.when],
-          paquete: x.n, extra: ad ? ad[0] : "", ajuste: adj, total: tot, pagina: location.pathname,
+          paquete: x.n, extra: ad ? ad[0] : "", ajuste: adj, total: tot, urgente: a.when === 0, pagina: location.pathname,
         });
       }
       // Evento de conversión en Google Analytics (sin datos personales)
