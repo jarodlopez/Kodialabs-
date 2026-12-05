@@ -1,5 +1,14 @@
 import { S, ORDER, WHEN, ADD, PT, RUSH, EARLY, wa, LEAD_URL } from "./data.js";
 
+const esc = (t) => String(t == null ? "" : t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+// Números de Nicaragua: 8 dígitos (se antepone 505). Otros: con código de país, 10 a 15 dígitos.
+const normWa = (v) => { const d = String(v).replace(/\D/g, ""); if (d.length === 8) return "505" + d; return d.length >= 10 && d.length <= 15 ? d : ""; };
+const send = (url, p) => {
+  const b = JSON.stringify(p);
+  try { fetch(url, { method: "POST", mode: "no-cors", body: b, keepalive: true }); return; } catch (e) {}
+  try { navigator.sendBeacon(url, b); } catch (e) {}
+};
+
 const newOrder = () => {
   const c = "ABCDEFGHJKMNPQRSTUVWXYZ23456789", r = new Uint8Array(4);
   crypto.getRandomValues(r);
@@ -39,7 +48,9 @@ export function pdf(J, R) {
   y = 23; tx("kodialabs", 15, 22, [255, 255, 255], 1); star(15 + d.getTextWidth("kodialabs") + 3, 15.5, 2.6);
   y = 16; tx("COTIZACIÓN", W - 15, 10, [200, 190, 184], 0, { align: "right" });
   y = 24; tx(R.ord, W - 15, 14, L, 1, { align: "right" });
-  y = 52; pair("SERVICIO", s.label, "PARA", s.uso[a.uso]);
+  y = 52;
+  if (R.lead) { pair("CLIENTE", (R.lead.nombre + (R.lead.empresa ? " · " + R.lead.empresa : "")).slice(0, 40), "WHATSAPP", "+" + R.lead.wa); y += 11; }
+  pair("SERVICIO", s.label, "PARA", s.uso[a.uso]);
   y += 11; pair("TAMAÑO", s.sc[a.sc], "PLAZO", WHEN[a.when]);
   y += 11; pair("FECHA", f(R.ts), "VÁLIDA HASTA", f(R.ts + 7 * 864e5));
   y += 12; d.setDrawColor(L[0], L[1], L[2]); d.setLineWidth(0.9); d.line(15, y, W - 15, y);
@@ -72,12 +83,12 @@ export function pdf(J, R) {
 
 export function initQuiz(el) {
   const pre = el.dataset.seg || "";
-  const Q = { seg: pre, a: {}, i: 0, ord: "", ts: 0, sent: "" };
+  const Q = { seg: pre, a: {}, i: 0, ord: "", ts: 0, sent: "", lead: null };
   const steps = () => (pre ? ["uso", "pain", "sc", "when"] : ["seg", "uso", "pain", "sc", "when"]);
 
   function view() {
     const st = steps();
-    if (Q.i >= st.length) return resultView();
+    if (Q.i >= st.length) return Q.lead ? resultView() : leadView();
     const c = st[Q.i], s = S[Q.seg];
     let t, o;
     if (c === "seg") { t = "¿Qué necesitas?"; o = ORDER.map((k) => S[k].label); }
@@ -88,18 +99,33 @@ export function initQuiz(el) {
     return `<button class="linkbtn" data-back>← Atrás</button><div class="prog"><i style="width:${Math.round(((Q.i + 1) / st.length) * 100)}%"></i></div><span class="note">Pregunta ${Q.i + 1} de ${st.length}</span><h2>${t}</h2><div class="opts">${o.map((x, j) => `<button class="opt" data-j="${j}">${x}</button>`).join("")}</div>`;
   }
 
+  function leadView() {
+    const campo = (n, t, label, extra) => `<label><span>${label}</span><input name="${n}" type="${t}" ${extra}></label>`;
+    return `<button class="linkbtn" data-back>← Atrás</button><div class="prog"><i style="width:100%"></i></div><span class="note">Último paso</span><h2>¿A nombre de quién va la cotización?</h2><form class="lf" id="lf" novalidate>${campo("nombre", "text", "Nombre", 'autocomplete="name" maxlength="80" required')}${campo("wa", "tel", "WhatsApp", 'inputmode="tel" autocomplete="tel" maxlength="20" placeholder="8401 6969" required')}${campo("correo", "email", "Correo <small>(opcional)</small>", 'autocomplete="email" maxlength="120"')}${campo("empresa", "text", "Empresa o negocio <small>(opcional)</small>", 'autocomplete="organization" maxlength="80"')}<input class="hp" name="contacto_alt" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="err" id="lferr" role="alert"></p><button class="btn" type="submit">Ver mi cotización</button><p class="sm">Usamos tus datos solo para enviarte la cotización y darte seguimiento. Sin compromiso.</p></form>`;
+  }
+
   function resultView() {
     if (!Q.ord) { Q.ord = newOrder(); Q.ts = Date.now(); }
-    const R = result(Q); R.ord = Q.ord; R.ts = Q.ts; Q.R = R;
+    const R = result(Q); R.ord = Q.ord; R.ts = Q.ts; R.lead = Q.lead; Q.R = R;
     const { s, a, x, ad, adj, al, tot, i } = R;
-    const m = `Hola kodialabs, quiero cotizar ${s.label.toLowerCase()}. Uso: ${s.uso[a.uso]}. Mi mayor preocupación: ${s.pain[a.pain][0]}. Tamaño: ${s.sc[a.sc]}. Lo necesito: ${WHEN[a.when].toLowerCase()}. Oferta: ${x.n}${ad ? " + " + ad[0] : ""} = $${tot}. Cotización N.º ${Q.ord}.`;
-    if (LEAD_URL && Q.sent !== Q.ord) {
+    const L = Q.lead;
+    const m = `Hola kodialabs, soy ${L.nombre}${L.empresa ? " (" + L.empresa + ")" : ""}. Quiero cotizar ${s.label.toLowerCase()}. Uso: ${s.uso[a.uso]}. Mi mayor preocupación: ${s.pain[a.pain][0]}. Tamaño: ${s.sc[a.sc]}. Lo necesito: ${WHEN[a.when].toLowerCase()}. Oferta: ${x.n}${ad ? " + " + ad[0] : ""} = $${tot}. Cotización N.º ${Q.ord}.`;
+    if (Q.sent !== Q.ord) {
       Q.sent = Q.ord;
-      try { navigator.sendBeacon(LEAD_URL, JSON.stringify({ orden: Q.ord, servicio: s.label, uso: s.uso[a.uso], preocupacion: s.pain[a.pain][0], tamano: s.sc[a.sc], plazo: WHEN[a.when], paquete: x.n, extra: ad ? ad[0] : "", total: tot })); } catch (e) {}
+      if (LEAD_URL && !L.spam) {
+        send(LEAD_URL, {
+          fecha: new Date(Q.ts).toISOString(), orden: Q.ord, estado: "Nuevo",
+          nombre: L.nombre, whatsapp: "+" + L.wa, correo: L.correo, empresa: L.empresa,
+          servicio: s.label, uso: s.uso[a.uso], preocupacion: s.pain[a.pain][0], tamano: s.sc[a.sc], plazo: WHEN[a.when],
+          paquete: x.n, extra: ad ? ad[0] : "", ajuste: adj, total: tot, pagina: location.pathname,
+        });
+      }
+      // Evento de conversión en Google Analytics (sin datos personales)
+      try { if (window.gtag) window.gtag("event", "generate_lead", { value: tot, currency: "USD", servicio: s.label }); } catch (e) {}
     }
     const bd = `<div class="bd"><div><span>Paquete ${x.n}</span><span>$${x.p}</span></div>${ad ? `<div><span>${ad[0]}</span><span>+$${ad[1]}</span></div>` : ""}${adj ? `<div><span>${al}</span><span>${adj > 0 ? "+" : "–"}$${Math.abs(adj)}</span></div>` : ""}<div class="tot"><span>Total</span><span>$${tot}</span></div></div>`;
     const li = (x.items || x.extra).map((t) => `<li${x.extra ? ' class="new"' : ""}>${t}</li>`).join("");
-    return `<button class="linkbtn" data-back>← Cambiar respuestas</button><h2 style="margin-top:18px">Tu oferta</h2><p class="lead" style="margin-top:16px">${a.sc === 3 ? "Como aún no tenías claro el tamaño, la armamos según lo que más te preocupa." : "Armada según lo que nos contaste."}</p><div class="res"><article class="card feat"><h3>${x.n}</h3><div class="price">$${tot}<small>total · ${x.u}</small></div>${bd}<p class="sub">${i ? "Todo lo de " + s.pk[i - 1].n.toLowerCase() + ", y además:" : "Incluye:"}</p><ul>${li}</ul><a class="btn" href="${wa(m)}">Pedir esta oferta</a><button class="btn line" style="width:100%;margin-top:12px;cursor:pointer" data-dl>Descargar cotización en PDF</button><p class="sm" id="dlmsg" role="status">Cotización N.º ${Q.ord} · válida por 7 días. Sin compromiso.</p></article><p class="why"><b style="font-weight:500">Para lo que te preocupa:</b> ${s.pain[a.pain][1]}</p><div class="cta-row"><a class="btn line" href="/${Q.seg}">Ver todos los paquetes</a></div></div>`;
+    return `<button class="linkbtn" data-back>← Cambiar respuestas</button><h2 style="margin-top:18px">Tu oferta</h2><p class="lead" style="margin-top:16px">${a.sc === 3 ? "Como aún no tenías claro el tamaño, la armamos según lo que más te preocupa." : "Armada según lo que nos contaste."}</p><div class="res"><article class="card feat"><h3>${x.n}</h3><div class="price">$${tot}<small>total · ${x.u}</small></div>${bd}<p class="sub">${i ? "Todo lo de " + s.pk[i - 1].n.toLowerCase() + ", y además:" : "Incluye:"}</p><ul>${li}</ul><a class="btn" href="${wa(m)}">Pedir esta oferta</a><button class="btn line" style="width:100%;margin-top:12px;cursor:pointer" data-dl>Descargar cotización en PDF</button><p class="sm" id="dlmsg" role="status">Cotización N.º ${Q.ord} para ${esc(L.nombre)} · válida por 7 días. Sin compromiso.</p></article><p class="why"><b style="font-weight:500">Para lo que te preocupa:</b> ${s.pain[a.pain][1]}</p><div class="cta-row"><a class="btn line" href="/${Q.seg}">Ver todos los paquetes</a></div></div>`;
   }
 
   const draw = () => { el.innerHTML = view(); window.scrollTo(0, 0); };
@@ -119,6 +145,24 @@ export function initQuiz(el) {
       m.textContent = "No pudimos generar el PDF. Pide la oferta por WhatsApp y te la enviamos.";
     }
   }
+
+  el.addEventListener("submit", (e) => {
+    const form = e.target.closest("#lf");
+    if (!form) return;
+    e.preventDefault();
+    const v = Object.fromEntries(new FormData(form));
+    const nombre = String(v.nombre || "").trim().replace(/\s+/g, " ");
+    const wa = normWa(v.wa || "");
+    const correo = String(v.correo || "").trim();
+    const empresa = String(v.empresa || "").trim().replace(/\s+/g, " ");
+    const fail = (t, n) => { document.getElementById("lferr").textContent = t; form.elements[n].focus(); };
+    if (nombre.length < 2) return fail("Escribe tu nombre.", "nombre");
+    if (!wa) return fail("Escribe un WhatsApp válido: 8 dígitos de Nicaragua o con código de país.", "wa");
+    if (correo && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) return fail("Revisa tu correo.", "correo");
+    Q.lead = { nombre, wa, correo, empresa, spam: !!v.contacto_alt };
+    Q.ord = "";
+    draw();
+  });
 
   el.addEventListener("click", (e) => {
     const b = e.target.closest("[data-j]");

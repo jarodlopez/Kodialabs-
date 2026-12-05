@@ -15,7 +15,8 @@ Comandos: `npm run dev` · `npm run build` (salida en `dist/`) · `npm run previ
 | `src/pages/[seg].astro` | Una página por segmento de `ORDER` (`/empresas`, `/personas`, `/digital`), con paquetes, pasos y JSON-LD de servicio/ofertas. |
 | `src/pages/diagnostico/[...seg].astro` | Quiz (`/diagnostico` y `/diagnostico/<seg>`). Es `noindex`. |
 | `src/pages/sitemap.xml.js` | Genera `/sitemap.xml` en el build desde `ORDER`, con `lastmod` = fecha del build. |
-| `src/quiz.js` | Lógica del quiz: `result()` (recomienda paquete), `pdf()` (jsPDF, import dinámico), `initQuiz()`. |
+| `src/quiz.js` | Lógica del quiz: `result()` (recomienda paquete), `pdf()` (jsPDF, import dinámico), formulario de lead, envío a `LEAD_URL`, `initQuiz()`. |
+| `docs/` | `LEADS.md` (instalar la hoja de leads) y `leads-apps-script.gs` (código para pegar en Google Apps Script). No se publica. |
 | `src/fotos.js` | `foto(nombre)` y `galeria()`: buscan imágenes en `public/` por nombre. |
 | `src/components/Ico.astro` | Íconos SVG de "vidrio". Uso: `<Ico name="camera" size="sm" />`. |
 | `public/` | Estáticos: `foto-*.jpg`, `logo.png`, `og.jpg` (1200x630), `favicon.svg`, `robots.txt`. |
@@ -29,6 +30,7 @@ Comandos: `npm run dev` · `npm run build` (salida en `dist/`) · `npm run previ
 - **Estilos**: todo en `<style is:global>` de `Base.astro`. Variables en `:root` (`--bg`, `--ink`, `--muted`, `--lime`, `--line`, `--display`). Hay un `@media (max-width:700px)` dentro del bloque que oculta el botón principal duplicado del hero en móvil.
 - **SEO por página**: `title` y `desc` se pasan como props a `<Base>`; también `seg`, `sticky`, `noindex` y `schema` (array de objetos JSON-LD). Segmentos: edita `SEO` en `seo.js`.
 - **FAQ**: array `FAQ` en `index.astro`; alimenta el HTML y el JSON-LD a la vez.
+- **Leads**: tras la última pregunta el quiz pide nombre y WhatsApp (correo y empresa opcionales; `leadView()` y el manejador `submit` en `quiz.js`), y los datos van al mensaje de WhatsApp, al PDF y, si `LEAD_URL` (en `data.js`) tiene valor, a una hoja de Google Sheets vía Apps Script. Código del script en `docs/leads-apps-script.gs` e instalación en `docs/LEADS.md`. Campo trampa `contacto_alt` contra robots. `LEAD_URL` vacío = no se guarda nada. No mandes datos personales a Google Analytics (solo el evento `generate_lead`).
 - **Quiz**: preguntas y puntajes en `data.js` (`WHEN`, `PT`, `ADD`, `RUSH`, `EARLY`, y `uso`/`pain`/`sc` dentro de cada segmento); lógica en `quiz.js`.
 
 ## Reglas y cuidados
