@@ -357,12 +357,4 @@ body.hasst .wafab{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 .kw{list-style:none;padding:0;margin:24px 0 0;display:flex;flex-wrap:wrap;gap:10px}
 .kw a{display:inline-block;padding:10px 18px;border-radius:999px;border:1px solid var(--line);color:var(--ink);font-size:.95rem;transition:border-color .2s}
 .kw a:hover{border-color:var(--lime)}
-/* Tarjetas con imagen: banner superior limpio, sin máscaras ni texto encima */
-.tiles{grid-template-columns:1fr}
-.tile.has-img{padding:0;min-height:0;justify-content:flex-start;gap:0}
-.tile.has-img .tile-img{position:relative;inset:auto;order:-1;width:100%;max-height:none;aspect-ratio:16/8;object-fit:cover;object-position:center;-webkit-mask:none;mask:none;border-bottom:1px solid var(--line);z-index:0}
-.tile.has-img::before{display:none}
-.tile.has-img>div:not(.go){padding:20px 24px 0}
-.tile.has-img .go{padding:14px 24px 22px;margin-top:0}
-@media (min-width:900px){.tiles{grid-template-columns:repeat(3,1fr)}.tile:last-child:nth-child(odd){grid-column:auto}.tile.has-img .tile-img{aspect-ratio:3/2}}
 </style>
