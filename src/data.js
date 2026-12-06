@@ -16,6 +16,13 @@ export const EARLY = { pct: 0.10, minPrice: 100 }; // "más adelante": -10%, sol
 // Cada marca: { n: "Nombre", logo: "archivo.svg" (guárdalo en public/marcas/), url: "https://..." (opcional), color: true (opcional: conserva los colores del logo) }
 // Por defecto los logos se muestran en blanco, como un muro de marcas sobre fondo oscuro.
 export const MARCAS = [];
+// Marcas y tecnología con las que trabaja kodialabs (sección "Marcas y tecnología con las que trabajamos").
+// Grupos: { g: "Título", items: [{ n: "Nombre", logo: "archivo.svg" (en public/tech/), solo: true (opcional: el logo ya trae el nombre, se muestra sin texto) }] }
+// Solo incluye herramientas que realmente uses. Los logos se muestran en blanco.
+export const HERRAMIENTAS = [
+  { g: "Equipo de foto y video", items: [{ n: "Sony", logo: "sony.svg", solo: true }] },
+  { g: "Tecnología web", items: [{ n: "Astro", logo: "astro.svg" }, { n: "Firebase", logo: "firebase.svg" }, { n: "GitHub", logo: "github.svg" }, { n: "Vercel", logo: "vercel.svg" }] },
+];
 export const wa = (t) => WA + "?text=" + encodeURIComponent(t);
 
 export const S = {

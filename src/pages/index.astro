@@ -1,6 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
-import { ORDER, S, wa, MARCAS } from "../data.js";
+import { ORDER, S, wa, MARCAS, HERRAMIENTAS } from "../data.js";
 import { foto, galeria } from "../fotos.js";
 import Ico from "../components/Ico.astro";
 import { negocio, sitio, faq, SEO, ESLOGAN } from "../seo.js";
@@ -108,6 +108,27 @@ const FAQ = [
       </div>
     </div>
   </section>
+
+  {HERRAMIENTAS.length > 0 && (
+    <section style="padding-top:0">
+      <div class="wrap">
+        <h2>Marcas y tecnología con las que trabajamos</h2>
+        {HERRAMIENTAS.map((g) => (
+          <div class="tg">
+            <h3>{g.g}</h3>
+            <ul class="tl">
+              {g.items.map((t) => (
+                <li>{t.solo
+                  ? <img class="wide" src={`/tech/${t.logo}`} alt={t.n} height="16" loading="lazy" decoding="async" />
+                  : <><img src={`/tech/${t.logo}`} alt="" width="22" height="22" loading="lazy" decoding="async" /><span>{t.n}</span></>}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+        <p class="note">Las marcas mencionadas pertenecen a sus respectivos dueños y se muestran solo para indicar las herramientas que usamos; no implican patrocinio ni afiliación.</p>
+      </div>
+    </section>
+  )}
 
   <section>
     <div class="wrap">
