@@ -48,8 +48,7 @@ const msg = "Hola kodialabs, quiero info" + (seg && S[seg] ? " de " + S[seg].lab
 </head>
 <body class={sticky ? "hasst" : ""}>
   <div class="bg" aria-hidden="true">
-    <div class="glow pulse" style="width:640px;height:640px;right:-260px;top:40px;opacity:.7"></div>
-    <div class="glow" style="width:560px;height:560px;left:-280px;bottom:12%;opacity:.55"></div>
+    <i class="lava l1"></i><i class="lava l2"></i><i class="lava l3"></i><i class="lava l4"></i><i class="lava l5"></i>
   </div>
   <div class="wrap">
     <nav>
@@ -306,4 +305,47 @@ body.hasst .wafab{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 .orb .ico{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:auto;aspect-ratio:1;translate:-50% -50%;transform:rotate(var(--r,0deg));z-index:1}
 @keyframes bob{from{transform:translateY(0) rotate(var(--r,0deg))}to{transform:translateY(-9px) rotate(calc(var(--r,0deg) + 3deg))}}
 @media (prefers-reduced-motion:no-preference){.orb .ico{animation:bob var(--t,6s) ease-in-out var(--dl,0s) infinite alternate}}
+/* ===== Lámpara de magma: manchas lima enormes y suaves que se funden despacio ===== */
+.bg{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.lava{position:absolute;display:block;border-radius:50%;pointer-events:none;will-change:transform}
+.lava.l1{width:80vmax;height:62vmax;left:-26vmax;top:-20vmax;background:radial-gradient(closest-side,rgba(199,253,28,.34),rgba(199,253,28,.12) 48%,transparent)}
+.lava.l2{width:64vmax;height:76vmax;right:-28vmax;top:6vh;background:radial-gradient(closest-side,rgba(120,220,10,.30),rgba(120,220,10,.10) 50%,transparent)}
+.lava.l3{width:72vmax;height:56vmax;left:4vw;bottom:-28vmax;background:radial-gradient(closest-side,rgba(199,253,28,.28),rgba(199,253,28,.09) 50%,transparent)}
+.lava.l4{width:46vmax;height:46vmax;left:36vw;top:20vh;background:radial-gradient(closest-side,rgba(219,255,94,.20),rgba(219,255,94,.06) 52%,transparent)}
+.lava.l5{width:54vmax;height:40vmax;right:2vw;bottom:-12vmax;background:radial-gradient(closest-side,rgba(98,205,0,.26),rgba(98,205,0,.08) 50%,transparent)}
+@keyframes lava1{0%,100%{transform:translate3d(0,0,0) scale(1,1) rotate(0)}33%{transform:translate3d(24vw,18vh,0) scale(1.2,.84) rotate(26deg)}66%{transform:translate3d(8vw,38vh,0) scale(.9,1.22) rotate(-16deg)}}
+@keyframes lava2{0%,100%{transform:translate3d(0,0,0) scale(1,1) rotate(0)}35%{transform:translate3d(-26vw,-8vh,0) scale(.86,1.2) rotate(-22deg)}70%{transform:translate3d(-10vw,22vh,0) scale(1.18,.88) rotate(14deg)}}
+@keyframes lava3{0%,100%{transform:translate3d(0,0,0) scale(1,1) rotate(0)}30%{transform:translate3d(20vw,-22vh,0) scale(1.15,.9) rotate(18deg)}65%{transform:translate3d(-6vw,-10vh,0) scale(.88,1.18) rotate(-20deg)}}
+@keyframes lava4{0%,100%{transform:translate3d(0,0,0) scale(1,1) rotate(0)}25%{transform:translate3d(-18vw,20vh,0) scale(1.25,.8) rotate(30deg)}55%{transform:translate3d(16vw,28vh,0) scale(.85,1.25) rotate(-24deg)}80%{transform:translate3d(10vw,-14vh,0) scale(1.1,.92) rotate(10deg)}}
+@keyframes lava5{0%,100%{transform:translate3d(0,0,0) scale(1,1) rotate(0)}40%{transform:translate3d(-22vw,-26vh,0) scale(1.2,.85) rotate(-18deg)}75%{transform:translate3d(-4vw,-12vh,0) scale(.9,1.15) rotate(22deg)}}
+@media (prefers-reduced-motion:no-preference){
+  .lava.l1{animation:lava1 46s ease-in-out infinite}
+  .lava.l2{animation:lava2 58s ease-in-out infinite}
+  .lava.l3{animation:lava3 52s ease-in-out infinite}
+  .lava.l4{animation:lava4 64s ease-in-out infinite}
+  .lava.l5{animation:lava5 70s ease-in-out infinite}
+}
+
+/* ===== Efecto glass: vidrio esmerilado con borde de luz y sombra lima suave ===== */
+:root{--glass:linear-gradient(150deg,rgba(255,255,255,.10),rgba(255,255,255,.03) 55%,rgba(255,255,255,.05));--glass-line:rgba(255,255,255,.16);--glass-shadow:inset 0 1px 0 rgba(255,255,255,.24),inset 0 -1px 0 rgba(255,255,255,.04),0 24px 60px -24px rgba(0,0,0,.65),0 30px 90px -40px rgba(199,253,28,.22)}
+.tile,.card,.steps li,.pill div,.opt,.band{background:var(--glass);border-color:var(--glass-line);box-shadow:var(--glass-shadow);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%)}
+.seg-nav a,.btn.line,.lf input{background:var(--glass);border-color:var(--glass-line);box-shadow:inset 0 1px 0 rgba(255,255,255,.2);-webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%)}
+.card.feat{background:linear-gradient(160deg,rgba(199,253,28,.20),rgba(199,253,28,.05) 55%,rgba(255,255,255,.04));border-color:rgba(199,253,28,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 0 70px rgba(199,253,28,.18),0 30px 80px -30px rgba(199,253,28,.35)}
+.band{background:linear-gradient(135deg,rgba(199,253,28,.18),rgba(255,255,255,.04));border-color:rgba(199,253,28,.5)}
+.opt:hover{background:linear-gradient(150deg,rgba(199,253,28,.18),rgba(199,253,28,.05))}
+.btn.line:hover{background:linear-gradient(150deg,rgba(199,253,28,.16),rgba(199,253,28,.04))}
+.tile::before{background:rgba(199,253,28,.10)}
+.tile .tile-img{mix-blend-mode:screen}
+.bg{opacity:.8}
+.tile:hover,.card:hover{box-shadow:var(--glass-shadow),0 0 70px rgba(199,253,28,.14)}
+.sticky{background:rgba(10,10,10,.55);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border-top-color:rgba(255,255,255,.14)}
+.wabub{background:rgba(18,18,19,.62);-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%)}
+@media (max-width:700px){
+  .lava.l4,.lava.l5{display:none}
+  .tile,.card,.steps li,.pill div,.opt,.band{-webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%)}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .tile,.card,.steps li,.pill div,.opt{background:rgba(24,24,26,.88)}
+  .sticky,.wabub{background:rgba(10,10,10,.92)}
+}
 </style>
