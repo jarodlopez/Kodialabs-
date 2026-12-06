@@ -111,21 +111,17 @@ const FAQ = [
 
   {HERRAMIENTAS.length > 0 && (
     <section style="padding-top:0">
-      <div class="wrap">
-        <h2>Marcas y tecnología con las que trabajamos</h2>
-        {HERRAMIENTAS.map((g) => (
-          <div class="tg">
-            <h3>{g.g}</h3>
-            <ul class="tl">
-              {g.items.map((t) => (
-                <li>{t.solo
-                  ? <img class="wide" src={`/tech/${t.logo}`} alt={t.n} height="16" loading="lazy" decoding="async" />
-                  : <><img src={`/tech/${t.logo}`} alt="" width="22" height="22" loading="lazy" decoding="async" /><span>{t.n}</span></>}</li>
-              ))}
+      <div class="wrap"><h2>Marcas y tecnología con las que trabajamos</h2></div>
+      <div class="tl-wrap">
+        <div class="tl-track">
+          {[0, 1].map((copia) => (
+            <ul class="tl" aria-hidden={copia ? "true" : undefined}>
+              {[0, 1, 2].map((rep) => HERRAMIENTAS.map((t) => (
+                <li class={rep || copia ? "dup" : undefined}><img src={`/tech/${t.logo}`} alt="" width="22" height="22" loading="lazy" decoding="async" /><span>{t.n}</span></li>
+              )))}
             </ul>
-          </div>
-        ))}
-        <p class="note">Las marcas mencionadas pertenecen a sus respectivos dueños y se muestran solo para indicar las herramientas que usamos; no implican patrocinio ni afiliación.</p>
+          ))}
+        </div>
       </div>
     </section>
   )}
