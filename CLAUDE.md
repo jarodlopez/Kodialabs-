@@ -34,6 +34,7 @@ Comandos: `npm run dev` · `npm run build` (salida en `dist/`) · `npm run previ
 - **SEO por página**: `title` y `desc` se pasan como props a `<Base>`; también `seg`, `sticky`, `noindex` y `schema` (array de objetos JSON-LD). Segmentos: edita `SEO` en `seo.js`.
 - **FAQ**: array `FAQ` en `index.astro`; alimenta el HTML y el JSON-LD a la vez.
 - **Leads**: tras la última pregunta el quiz pide nombre y WhatsApp (correo y empresa opcionales; `leadView()` y el manejador `submit` en `quiz.js`), y los datos van al mensaje de WhatsApp, al PDF y, si `LEAD_URL` (en `data.js`) tiene valor, a una hoja de Google Sheets vía Apps Script. Código del script en `docs/leads-apps-script.gs` e instalación en `docs/LEADS.md`. Campo trampa `contacto_alt` contra robots. `LEAD_URL` vacío = no se guarda nada. No mandes datos personales a Google Analytics (solo el evento `generate_lead`).
+- **Marcas que han confiado en nosotros**: lista `MARCAS` en `data.js` (vacía por defecto: mientras esté vacía, la sección no se muestra). Cada marca: `{ n, logo, url?, color? }`; el archivo del logo va en `public/marcas/` (carpeta que se crea al agregar el primero). Usa PNG o SVG con fondo transparente: por defecto se ven en blanco (`filter: invert`); con `color: true` conservan sus colores. Sección en `index.astro`, estilos `.marcas`. Solo agrega marcas que realmente hayan sido clientes y con su permiso.
 - **Quiz**: preguntas y puntajes en `data.js` (`WHEN`, `PT`, `ADD`, `RUSH`, `EARLY`, y `uso`/`pain`/`sc` dentro de cada segmento); lógica en `quiz.js`.
 
 ## Reglas y cuidados

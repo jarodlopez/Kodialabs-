@@ -12,6 +12,10 @@ export const ORDER = ["empresas", "personas", "digital"];
 // Ajustes automáticos de precio en la cotización
 export const RUSH = { pct: 0.15, min: 10 };      // reserva en menos de 2 semanas: +15%, mínimo $10
 export const EARLY = { pct: 0.10, minPrice: 100 }; // "más adelante": -10%, solo en paquetes de $100 o más
+// Marcas que han confiado en kodialabs. La sección "Algunas marcas que han confiado en nosotros" solo aparece si hay al menos una.
+// Cada marca: { n: "Nombre", logo: "archivo.svg" (guárdalo en public/marcas/), url: "https://..." (opcional), color: true (opcional: conserva los colores del logo) }
+// Por defecto los logos se muestran en blanco, como un muro de marcas sobre fondo oscuro.
+export const MARCAS = [];
 export const wa = (t) => WA + "?text=" + encodeURIComponent(t);
 
 export const S = {

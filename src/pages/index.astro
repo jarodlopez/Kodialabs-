@@ -1,6 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
-import { ORDER, S, wa } from "../data.js";
+import { ORDER, S, wa, MARCAS } from "../data.js";
 import { foto, galeria } from "../fotos.js";
 import Ico from "../components/Ico.astro";
 import { negocio, sitio, faq, SEO, ESLOGAN } from "../seo.js";
@@ -75,6 +75,20 @@ const FAQ = [
         <div class="gallery">
           {trabajos.map((f, i) => <img src={f} alt={`Trabajo reciente de kodialabs en Managua, foto ${i + 1}`} loading="lazy" decoding="async" />)}
         </div>
+      </div>
+    </section>
+  )}
+
+  {MARCAS.length > 0 && (
+    <section style="padding-top:0">
+      <div class="wrap">
+        <h2>Algunas marcas que han confiado en nosotros</h2>
+        <ul class="marcas">
+          {MARCAS.map((m) => {
+            const img = <img class={m.color ? "color" : undefined} src={`/marcas/${m.logo}`} alt={`Logo de ${m.n}`} height="44" loading="lazy" decoding="async" />;
+            return <li>{m.url ? <a href={m.url} target="_blank" rel="noopener nofollow" aria-label={m.n}>{img}</a> : img}</li>;
+          })}
+        </ul>
       </div>
     </section>
   )}
