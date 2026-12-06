@@ -2,20 +2,35 @@
 import { WA } from "./data.js";
 export const SITE = "https://kodialabs-chi.vercel.app";
 
+export const ESLOGAN = "Ideas que se convierten en experiencias digitales";
+
 export const negocio = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
   "@id": SITE + "/#negocio",
   name: "kodialabs",
+  slogan: ESLOGAN,
   url: SITE + "/",
   image: SITE + "/og.jpg",
   logo: SITE + "/logo.png",
-  description: "Laboratorio de fotografía, video y tecnología en Managua para personas y negocios.",
+  description: "Agencia creativa en Managua, Nicaragua: fotografía, video, páginas web, tiendas online y CRM para personas y negocios.",
   telephone: "+" + WA.split("/").pop(),
   priceRange: "$$",
-  address: { "@type": "PostalAddress", addressLocality: "Managua", addressCountry: "NI" },
-  areaServed: { "@type": "City", name: "Managua" },
+  address: { "@type": "PostalAddress", addressLocality: "Managua", addressRegion: "Managua", addressCountry: "NI" },
+  areaServed: [{ "@type": "City", name: "Managua" }, { "@type": "Country", name: "Nicaragua" }],
+  knowsAbout: ["Fotografía comercial", "Fotografía de retratos", "Producción de video", "Desarrollo web", "Tiendas online", "CRM"],
   sameAs: ["https://instagram.com/kodialabs"],
+};
+
+export const sitio = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": SITE + "/#sitio",
+  url: SITE + "/",
+  name: "kodialabs",
+  description: ESLOGAN,
+  inLanguage: "es-NI",
+  publisher: { "@id": SITE + "/#negocio" },
 };
 
 export const crumbs = (items) => ({
@@ -33,18 +48,21 @@ export const faq = (qa) => ({
 // Títulos y descripciones por segmento (con la palabra clave y la ciudad).
 export const SEO = {
   empresas: {
-    title: "Fotografía y video para empresas en Managua | kodialabs",
-    desc: "Fotos de producto, equipo y campañas para empresas en Managua. Entrega lista para publicar, licencia comercial y precio cerrado.",
+    title: "Fotografía y video para empresas en Nicaragua | kodialabs",
+    desc: "Agencia de fotografía y video para empresas en Nicaragua: producto, equipo y campañas listas para publicar, con licencia comercial.",
     service: "Fotografía y video para empresas",
+    anchor: "Fotografía y video para empresas en Nicaragua",
   },
   personas: {
     title: "Fotografía de retratos y familia en Managua | kodialabs",
     desc: "Retratos naturales, sesiones familiares y de marca personal en Managua. Te guiamos en cada pose. Mira los paquetes y precios en dólares.",
     service: "Fotografía de retratos y familia",
+    anchor: "Fotografía de retratos y familia en Managua",
   },
   digital: {
-    title: "Páginas web, tiendas online y CRM en Managua | kodialabs",
-    desc: "Landing pages, tiendas online, catálogos web y CRM a medida para negocios en Managua. Precio cerrado y fecha de entrega por escrito.",
+    title: "Agencia de desarrollo web en Nicaragua: tiendas y CRM | kodialabs",
+    desc: "Agencia de desarrollo web en Nicaragua: landing pages, tiendas online, catálogos y CRM a medida, con precio cerrado.",
     service: "Desarrollo web y sistemas a medida",
+    anchor: "Páginas web, tiendas online y CRM en Nicaragua",
   },
 };

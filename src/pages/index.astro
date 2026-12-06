@@ -3,24 +3,27 @@ import Base from "../layouts/Base.astro";
 import { ORDER, S, wa } from "../data.js";
 import { foto, galeria } from "../fotos.js";
 import Ico from "../components/Ico.astro";
-import { negocio, faq } from "../seo.js";
+import { negocio, sitio, faq, SEO, ESLOGAN } from "../seo.js";
 const ICON = { empresas: "megaphone", personas: "camera", digital: "code", bodas: "video", eventos: "video" };
 const hero = foto("hero");
 const trabajos = galeria();
+const desde = (k) => Math.min(...S[k].pk.map((x) => x.p));
 const FAQ = [
+  ["¿Qué servicios ofrece kodialabs como agencia en Nicaragua?", "Somos una agencia creativa con base en Managua: fotografía y video para empresas, retratos y sesiones familiares, y desarrollo web (landing pages, tiendas online, catálogos y CRM a medida)."],
+  ["¿Cuánto cuesta una sesión de fotos o una página web en Managua?", `Los precios son cerrados y en dólares: fotografía para personas desde $${desde("personas")}, para empresas desde $${desde("empresas")} y desarrollo web desde $${desde("digital")}. Cada paquete detalla lo que incluye.`],
   ["¿Cómo reservo y cómo pago?", "Elige tu paquete o haz el diagnóstico, te escribimos por WhatsApp para confirmar fecha y reservas con un anticipo del 50%. El resto se paga el día de la sesión. Puedes pagar en dólares o en córdobas al tipo de cambio oficial del día."],
   ["¿Cuánto tardan en entregar?", "Depende del paquete (los de entrada se entregan en 3 días) y lo acordamos por escrito antes de empezar."],
   ["¿Y si no me convencen las fotos?", "Incluimos una ronda de ajustes de edición para que quedes conforme."],
   ["¿Puedo cambiar de paquete después?", "Sí, puedes subir de paquete hasta antes de la sesión pagando solo la diferencia."],
-  ["¿Dónde trabajan?", "En Managua. Si necesitas la sesión fuera de la ciudad, cotizamos los viáticos aparte."],
+  ["¿Dónde trabajan?", "En Managua, Nicaragua. Si necesitas la sesión fuera de la ciudad, cotizamos los viáticos aparte."],
 ];
 ---
-<Base title="Fotografía, video y páginas web en Managua | kodialabs" desc="Laboratorio de fotografía, video y tecnología en Managua, Nicaragua. Sesiones para personas y negocios, tiendas online y CRM. Precio cerrado y entrega a tiempo." schema={[negocio, faq(FAQ)]}>
+<Base title="Agencia de fotografía, video y web en Nicaragua | kodialabs" desc={`Agencia creativa en Managua, Nicaragua: fotografía, video, páginas web y tiendas online. ${ESLOGAN}.`} schema={[negocio, sitio, faq(FAQ)]}>
   <section class={`hero home${hero ? " has-photo" : ""}`}>
     {hero && <img class="hero-img" src={hero} alt="Sesión de fotografía y video de kodialabs en Managua" fetchpriority="high" />}
     <div class="wrap">
-      <h1>Guardamos<br />lo que importa<i class="sp" aria-hidden="true"></i></h1>
-      <p class="lead" style="margin-top:24px">kodialabs es un laboratorio de fotografía, video y tecnología en Managua para personas y negocios.</p>
+      <h1>Ideas que se<br />convierten en<br />experiencias<br class="m" /> digitales<i class="sp" aria-hidden="true"></i></h1>
+      <p class="lead" style="margin-top:24px">kodialabs es una agencia creativa en Managua, Nicaragua: fotografía, video y tecnología para personas y negocios.</p>
       <div class="cta-row">
         <a class="btn" href="/diagnostico">Encuentra tu paquete ideal</a>
         <a class="btn line" href="#servicios">Ver servicios</a>
@@ -54,6 +57,14 @@ const FAQ = [
           );
         })}
       </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <h2>Agencia creativa en Managua, Nicaragua</h2>
+      <p class="kwp">Somos una agencia de fotografía, video y desarrollo web con base en Managua. Trabajamos con negocios y personas de Nicaragua, con precio cerrado y fecha de entrega por escrito.</p>
+      <ul class="kw">{ORDER.map((k) => <li><a href={`/${k}`}>{SEO[k] ? SEO[k].anchor : S[k].label}</a></li>)}</ul>
     </div>
   </section>
 

@@ -4,6 +4,8 @@ export const WA = "https://wa.me/50584016969";
 export const LEAD_URL = "https://script.google.com/macros/s/AKfycbz8IQnRUSPS9miPjRbIma4LDziv4bLSUW8cJaDpL0VEsdjcwo-YW0blOyXsJo9iaFRRiA/exec";
 // Google Analytics 4: pega aquí tu ID de medición (empieza con G-). Vacío = sin analítica.
 export const GA_ID = "G-R4MDJBR5F5";
+// Google Search Console: pega aquí el código del método "Etiqueta HTML" (solo el valor de content). Vacío = sin verificación.
+export const GSC = "";
 export const WHEN = ["En menos de 2 semanas", "En 1 a 2 meses", "Más adelante", "Solo estoy cotizando"];
 // Bodas y eventos ocultos por ahora (sin portafolio, trabajas solo). Para reactivarlos: ["empresas", "personas", "bodas", "eventos", "digital"]
 export const ORDER = ["empresas", "personas", "digital"];
