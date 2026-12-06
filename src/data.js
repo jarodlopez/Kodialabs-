@@ -27,6 +27,7 @@ export const HERRAMIENTAS = [
   { n: "Firebase", logo: "firebase.svg" },
   { n: "GitHub", logo: "github.svg" },
   { n: "Vercel", logo: "vercel.svg" },
+  { n: "Google Analytics", logo: "googleanalytics.svg" },
 ];
 export const wa = (t) => WA + "?text=" + encodeURIComponent(t);
 
