@@ -360,4 +360,18 @@ body.hasst .wafab{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 .kw a{display:inline-block;padding:10px 18px;border-radius:999px;border:1px solid var(--line);color:var(--ink);font-size:.95rem;transition:border-color .2s}
 .kw a:hover{border-color:var(--lime)}
 .kwh{font-size:1.25rem;margin:40px 0 0}
+/* efectos home (como /jarod) */
+body:has(.hero.home)::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse at 50% 20%,#000,transparent 75%);mask-image:radial-gradient(ellipse at 50% 20%,#000,transparent 75%)}
+.hero.home ~ section:not(.final)>.wrap>h2{display:inline-block;margin:0 0 26px;padding:7px 16px;background:var(--lime);color:var(--limeink,#0a0a0a);font:700 .82rem var(--display);letter-spacing:.08em;text-transform:uppercase;line-height:1.2}
+.hero.home ~ section:not(.final):not(#servicios){border-top:1px dotted rgba(199,253,28,.35);margin-top:20px}
+.kwp a{color:var(--ink);text-decoration:underline;text-decoration-color:rgba(199,253,28,.6);text-underline-offset:3px}
+.kwp a:hover{color:var(--lime)}
+.tile:hover::after{content:"";position:absolute;inset:8px;pointer-events:none;background:linear-gradient(var(--lime),var(--lime)) 0 0/10px 10px no-repeat,linear-gradient(var(--lime),var(--lime)) 100% 0/10px 10px no-repeat,linear-gradient(var(--lime),var(--lime)) 0 100%/10px 10px no-repeat,linear-gradient(var(--lime),var(--lime)) 100% 100%/10px 10px no-repeat}
+.fl{display:none}
+@media (min-width:900px){.fl{display:block;position:absolute;inset:0;pointer-events:none;z-index:1}
+.fl .chip{position:absolute;width:54px;height:54px;border-radius:15px;display:grid;place-items:center;background:rgba(20,20,22,.72);border:1px solid rgba(255,255,255,.16);box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.fl .chip img{width:26px;height:26px;filter:brightness(0) invert(1)}
+.fl .c0{right:12%;top:18%;--dx:10px;--dy:14px}.fl .c1{right:5%;top:42%;--dx:-12px;--dy:10px}.fl .c2{right:16%;top:66%;--dx:14px;--dy:-8px}.fl .c3{right:26%;top:34%;--dx:-8px;--dy:12px}}
+@keyframes drift{0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(var(--dx),calc(var(--dy) * -1)) rotate(5deg)}50%{transform:translate(calc(var(--dx) * -1),var(--dy)) rotate(-4deg)}75%{transform:translate(calc(var(--dx) * .6),calc(var(--dy) * .8)) rotate(3deg)}}
+@media (prefers-reduced-motion:no-preference){.fl .chip{animation:drift 8s ease-in-out infinite}.fl .c1{animation-delay:-2s}.fl .c2{animation-delay:-4s}.fl .c3{animation-delay:-6s}}
 </style>

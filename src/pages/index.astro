@@ -19,6 +19,7 @@ const FAQ = [
 <Base title="Agencia de fotografía, video y web en Nicaragua | kodialabs" desc={`Agencia creativa en Managua, Nicaragua: fotografía, video, páginas web y tiendas online. ${ESLOGAN}.`} schema={[negocio, sitio, faq(FAQ)]}>
   <section class={`hero home${hero ? " has-photo" : ""}`}>
     {hero && <img class="hero-img" src={hero} alt="Sesión de fotografía y video de kodialabs en Managua" fetchpriority="high" />}
+    {hero && <div class="fl" aria-hidden="true">{["astro","firebase","vercel","github"].map((f, i) => <span class={`chip c${i}`}><img src={`/tech/${f}.svg`} alt="" width="26" height="26" /></span>)}</div>}
     <div class="wrap">
       <h1>Ideas que se<br />convierten en<br />experiencias<br class="m" /> digitales<i class="sp" aria-hidden="true"></i></h1>
       <p class="lead" style="margin-top:24px">kodialabs es una agencia creativa en Managua, Nicaragua: fotografía, video y tecnología para personas y negocios.</p>
@@ -45,8 +46,7 @@ const FAQ = [
         })}
       </div>
       <h3 class="kwh">Agencia creativa en Managua, Nicaragua</h3>
-      <p class="kwp">Somos una agencia de fotografía, video y desarrollo web con base en Managua. Trabajamos con negocios y personas de Nicaragua, con precio cerrado y fecha de entrega por escrito.</p>
-      <ul class="kw">{ORDER.map((k) => <li><a href={`/${k}`}>{SEO[k] ? SEO[k].anchor : S[k].label}</a></li>)}</ul>
+      <p class="kwp">Somos una agencia de fotografía, video y desarrollo web con base en Managua. Trabajamos con negocios y personas de Nicaragua, con precio cerrado y fecha de entrega por escrito. Conoce nuestros servicios de {ORDER.map((k, i) => <><a href={`/${k}`}>{SEO[k] ? SEO[k].anchor : S[k].label}</a>{i < ORDER.length - 2 ? ", " : i === ORDER.length - 2 ? " y " : "."}</>)}</p>
     </div>
   </section>
 
