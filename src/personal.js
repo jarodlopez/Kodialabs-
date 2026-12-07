@@ -55,11 +55,4 @@ export const AYUDA = [
 ];
 export const PASOS = [["Cuéntame tu caso", "Por WhatsApp, con calma."], ["Recibe una propuesta", "Pensada para lo que necesitas."], ["Trabajamos juntos", "Hablas directo conmigo."]];
 
-// Trayectoria (del CV)
-export const TRAYECTORIA = [
-  { rol: "Fundador", donde: "kodialabs", cuando: "Actualidad", puntos: ["Agencia creativa en Managua: fotografía, video y desarrollo web para personas y negocios."] },
-  { rol: "Ejecutivo de Cuentas", donde: "MultiMoney", cuando: "Ene – Jul 2026", puntos: ["Prospección y cierre de ventas por WhatsApp, redes y llamadas; manejo de cartera de clientes y postventa."] },
-  { rol: "Ventas digitales y e-commerce", donde: "SINSA", cuando: "2022 – 2024", puntos: ["De atención al cliente a ventas consultivas como agente outbound."] },
-];
-
 export const FLOTANTES = ["astro.svg", "firebase.svg", "vercel.svg", "github.svg"];

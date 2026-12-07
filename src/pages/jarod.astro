@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import { SITE } from "../seo.js";
-import { YO, ENLACES, HISTORIA, FRASE, DATOS, AREAS, HERRAMIENTAS, AYUDA, PASOS, TRAYECTORIA, FLOTANTES } from "../personal.js";
+import { YO, ENLACES, HISTORIA, FRASE, DATOS, AREAS, HERRAMIENTAS, AYUDA, PASOS, FLOTANTES } from "../personal.js";
 const enlaces = ENLACES.filter((e) => e.url);
 const [nombre, apellido] = YO.nombre.split(" ");
 const persona = {
@@ -90,19 +90,6 @@ const wa = enlaces[0];
       <ol class="pasos">{PASOS.map(([t, d], i) => <li><em>{i + 1}</em><b>{t}</b><span>{d}</span></li>)}</ol>
     </section>
 
-    <section>
-      <h2 class="tag">Trayectoria</h2>
-      <div class="exp">
-        {TRAYECTORIA.map((x) => (
-          <article>
-            <div class="hd"><b>{x.rol}</b><em>{x.cuando}</em></div>
-            <p class="dn">{x.donde}</p>
-            <ul>{x.puntos.map((p) => <li>{p}</li>)}</ul>
-          </article>
-        ))}
-      </div>
-    </section>
-
     <section class="fin">
       <h2 class="tag">Contacto</h2>
       <div class="box">
@@ -185,15 +172,6 @@ const wa = enlaces[0];
   .pasos b{font:600 1rem var(--display)}
   .pasos span{color:var(--muted);font-size:.92rem}
 
-  .exp{display:grid;gap:22px}
-  .exp article{padding:0 0 22px;border-bottom:1px dotted rgba(255,255,255,.18)}
-  .exp article:last-child{border:0;padding:0}
-  .hd{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-  .hd b{font:600 1.15rem var(--display)}
-  .hd em{font-style:normal;color:var(--lime);font-size:.88rem;font-weight:500}
-  .dn{margin:2px 0 0;color:var(--muted);font-size:.95rem}
-  .exp ul{margin:10px 0 0;padding-left:18px;color:var(--muted);line-height:1.55;font-size:.95rem}
-
   .box{padding:36px 24px;border:1px solid rgba(199,253,28,.5);border-radius:6px;text-align:center;background:linear-gradient(135deg,rgba(199,253,28,.13),rgba(255,255,255,.02)),var(--bg)}
   .box h2{font-size:clamp(1.8rem,6vw,2.8rem)}
   .box p{margin:12px auto 0;max-width:28em;color:var(--muted)}
@@ -209,8 +187,6 @@ const wa = enlaces[0];
     .areas{grid-template-columns:repeat(3,1fr)}
     .ayuda{grid-template-columns:1fr 1fr}
     .pasos{grid-template-columns:repeat(3,1fr);gap:24px}
-    .exp{grid-template-columns:repeat(3,1fr);gap:36px}
-    .exp article{border-bottom:0;padding:0}
     .box{padding:56px 40px}
   }
   @keyframes pfup{from{opacity:0;transform:translateY(14px)}}
