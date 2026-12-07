@@ -8,7 +8,7 @@ export const YO = {
   nombreCompleto: "Jarod Manuel López Sánchez",
   rol: "Fundador de kodialabs",
   sub: "Estratega digital · Emprendedor tecnológico",
-  resumen: "Soy un estratega digital y emprendedor tecnológico con más de cinco años de experiencia en ventas digitales, e-commerce, desarrollo de negocios y gestión de clientes.",
+  resumen: "Más de cinco años en ventas digitales, e-commerce y desarrollo de negocios.",
   ubicacion: "Managua, Nicaragua",
   foto: "/jarod.jpg",
   og: "/og-jarod.jpg",
@@ -26,6 +26,7 @@ export const ENLACES = [
 
 // Quién soy
 export const HISTORIA = [
+  "Soy un estratega digital y emprendedor tecnológico con más de cinco años de experiencia en ventas digitales, e-commerce, desarrollo de negocios y gestión de clientes.",
   "Mi enfoque combina visión comercial, pensamiento estratégico y tecnología para identificar oportunidades, optimizar procesos y construir soluciones digitales que impulsen el crecimiento empresarial.",
   "Fundé Kodialabs con una visión clara: ayudar a las empresas a fortalecer su presencia digital y convertirla en resultados de negocio. Integramos fotografía, video, desarrollo web, e-commerce, catálogos digitales y CRM en soluciones que conectan marcas con clientes, mejoran la experiencia de compra y hacen más eficientes sus operaciones.",
 ];
