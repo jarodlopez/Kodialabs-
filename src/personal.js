@@ -57,6 +57,8 @@ export const HERRAMIENTAS = [
   { n: "Firebase", logo: "firebase.svg" },
   { n: "Vercel", logo: "vercel.svg" },
   { n: "GitHub", logo: "github.svg" },
+  { n: "Lightroom", logo: "lightroom.svg" },
+  { n: "Photoshop", logo: "photoshop.svg" },
 ];
 
 // Cómo puedo ayudarte
@@ -68,4 +70,4 @@ export const AYUDA = [
 ];
 export const PASOS = [["Cuéntame tu caso", "Por WhatsApp, con calma."], ["Recibe una propuesta", "Pensada para lo que necesitas."], ["Trabajamos juntos", "Hablas directo conmigo."]];
 
-export const FLOTANTES = ["astro.svg", "firebase.svg", "vercel.svg", "github.svg"];
+export const FLOTANTES = ["astro.svg", "firebase.svg", "vercel.svg", "github.svg", "hubspot.svg", "googleanalytics.svg", "lightroom.svg"];

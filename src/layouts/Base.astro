@@ -367,11 +367,12 @@ body:has(.hero.home)::before{content:"";position:fixed;inset:0;z-index:0;pointer
 .kwp a{color:var(--ink);text-decoration:underline;text-decoration-color:rgba(199,253,28,.6);text-underline-offset:3px}
 .kwp a:hover{color:var(--lime)}
 .tile:hover::after{content:"";position:absolute;inset:8px;pointer-events:none;background:linear-gradient(var(--lime),var(--lime)) 0 0/10px 10px no-repeat,linear-gradient(var(--lime),var(--lime)) 100% 0/10px 10px no-repeat,linear-gradient(var(--lime),var(--lime)) 0 100%/10px 10px no-repeat,linear-gradient(var(--lime),var(--lime)) 100% 100%/10px 10px no-repeat}
-.fl{display:none}
-@media (min-width:900px){.fl{display:block;position:absolute;inset:0;pointer-events:none;z-index:1}
-.fl .chip{position:absolute;width:54px;height:54px;border-radius:15px;display:grid;place-items:center;background:rgba(20,20,22,.72);border:1px solid rgba(255,255,255,.16);box-shadow:0 10px 30px rgba(0,0,0,.5)}
-.fl .chip img{width:26px;height:26px;filter:brightness(0) invert(1)}
-.fl .c0{right:12%;top:18%;--dx:10px;--dy:14px}.fl .c1{right:5%;top:42%;--dx:-12px;--dy:10px}.fl .c2{right:16%;top:66%;--dx:14px;--dy:-8px}.fl .c3{right:26%;top:34%;--dx:-8px;--dy:12px}}
+.fl{display:block;position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.fl .chip{position:absolute;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(20,20,22,.72);border:1px solid rgba(255,255,255,.16);box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.fl .chip img{width:20px;height:20px;filter:brightness(0) invert(1)}
+.fl .c0{right:6%;top:10%;--dx:6px;--dy:10px}.fl .c1{right:20%;top:22%;--dx:-8px;--dy:8px}.fl .c2{right:5%;top:36%;--dx:8px;--dy:-8px}.fl .c3{right:24%;top:50%;--dx:-6px;--dy:10px}.fl .c4{right:8%;top:62%;--dx:8px;--dy:8px}.fl .c5{right:28%;top:74%;--dx:-8px;--dy:-6px}.fl .c6{right:7%;top:86%;--dx:6px;--dy:-10px}
+@media (min-width:900px){.fl .chip{width:54px;height:54px;border-radius:15px}.fl .chip img{width:26px;height:26px}
+.fl .c0{right:12%;top:12%;--dx:10px;--dy:14px}.fl .c1{right:5%;top:30%;--dx:-12px;--dy:10px}.fl .c2{right:16%;top:46%;--dx:14px;--dy:-8px}.fl .c3{right:26%;top:24%;--dx:-8px;--dy:12px}.fl .c4{right:7%;top:62%;--dx:10px;--dy:10px}.fl .c5{right:22%;top:72%;--dx:-10px;--dy:-8px}.fl .c6{right:32%;top:50%;--dx:8px;--dy:12px}}
 @keyframes drift{0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(var(--dx),calc(var(--dy) * -1)) rotate(5deg)}50%{transform:translate(calc(var(--dx) * -1),var(--dy)) rotate(-4deg)}75%{transform:translate(calc(var(--dx) * .6),calc(var(--dy) * .8)) rotate(3deg)}}
-@media (prefers-reduced-motion:no-preference){.fl .chip{animation:drift 8s ease-in-out infinite}.fl .c1{animation-delay:-2s}.fl .c2{animation-delay:-4s}.fl .c3{animation-delay:-6s}}
+@media (prefers-reduced-motion:no-preference){.fl .chip{animation:drift 8s ease-in-out infinite}.fl .c1{animation-delay:-2s}.fl .c2{animation-delay:-4s}.fl .c3{animation-delay:-6s}.fl .c4{animation-delay:-1s}.fl .c5{animation-delay:-3s}.fl .c6{animation-delay:-5s}}
 </style>
