@@ -7,7 +7,7 @@ import "@fontsource/outfit/700.css";
 import { ORDER, S, wa, GA_ID, GSC } from "../data.js";
 const SITE = "https://kodialabs-chi.vercel.app";
 const url = SITE + Astro.url.pathname;
-const { title, desc = "Fotografía, video y tecnología en Managua para personas y negocios.", seg = "", sticky = true, noindex = false, schema = [] } = Astro.props;
+const { title, desc = "Fotografía, video y tecnología en Managua para personas y negocios.", seg = "", sticky = true, noindex = false, schema = [], bare = false, image = "/og.jpg", imageAlt = "kodialabs: fotografía, video y tecnología en Managua" } = Astro.props;
 const ayuda = wa("Hola kodialabs, necesito ayuda para elegir un paquete");
 const cta = "/diagnostico" + (seg ? "/" + seg : "");
 ---
@@ -26,14 +26,14 @@ const cta = "/diagnostico" + (seg ? "/" + seg : "");
   <meta property="og:site_name" content="kodialabs" />
   <meta property="og:locale" content="es_NI" />
   <meta property="og:url" content={url} />
-  <meta property="og:image" content={SITE + "/og.jpg"} />
+  <meta property="og:image" content={SITE + image} />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="kodialabs: fotografía, video y tecnología en Managua" />
+  <meta property="og:image:alt" content={imageAlt} />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={title} />
   <meta name="twitter:description" content={desc} />
-  <meta name="twitter:image" content={SITE + "/og.jpg"} />
+  <meta name="twitter:image" content={SITE + image} />
   <meta name="robots" content={noindex ? "noindex, follow" : "index, follow, max-image-preview:large"} />
   {GSC && <meta name="google-site-verification" content={GSC} />}
   <meta name="geo.region" content="NI-MN" />
@@ -46,10 +46,11 @@ const cta = "/diagnostico" + (seg ? "/" + seg : "");
   {GA_ID && <script is:inline set:html={`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","${GA_ID}");`}></script>}
   <script is:inline>/*rv*/document.documentElement.classList.add("js");setTimeout(function(){if(!window.__rv)document.documentElement.classList.remove("js")},4000);</script>
 </head>
-<body class={sticky ? "hasst" : ""}>
+<body class={sticky && !bare ? "hasst" : ""}>
   <div class="bg" aria-hidden="true">
     <i class="lava l1"></i><i class="lava l2"></i>
   </div>
+  {!bare && (
   <div class="wrap">
     <nav>
       <a class="logo" href="/" aria-label="kodialabs, inicio"><img src="/logo.png" alt="kodialabs" width="122" height="26" /></a>
@@ -58,7 +59,9 @@ const cta = "/diagnostico" + (seg ? "/" + seg : "");
       {ORDER.map((k) => <a href={`/${k}`} aria-current={seg === k ? "page" : undefined}>{S[k].label}</a>)}
     </div>}
   </div>
+  )}
   <main><slot /></main>
+  {!bare && (<>
   <div class="wrap"><footer class="site"><span class="fl"><i class="sp" aria-hidden="true"></i>© 2026 kodialabs · Managua, Nicaragua</span><a href="https://instagram.com/kodialabs">Instagram @kodialabs</a></footer></div>
   {sticky && (
     <div class="sticky"><span>¿No sabes cuál elegir?</span><a class="btn" href={cta}>Encuentra tu paquete</a></div>
@@ -75,6 +78,7 @@ const cta = "/diagnostico" + (seg ? "/" + seg : "");
       <img src="https://cdn.simpleicons.org/whatsapp/0A0F00" alt="" width="30" height="30" decoding="async" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('b'),{textContent:'Chat'}))" />
     </a>
   </div>
+  </>)}
   <script is:inline>/*rv-init*/(function(){var sel=".tiles>*,.cards>*,.steps>li,.band,.gallery>img,.story>div,details,.final h2,.final p,.final .cta-row,section>.wrap:not(.qwrap)>h2";var els=[].slice.call(document.querySelectorAll(sel));function show(e){e.classList.add("in")}try{if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion:reduce)").matches){els.forEach(show);window.__rv=1;return}var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){show(x.target);io.unobserve(x.target)}})},{threshold:.12,rootMargin:"0px 0px -6% 0px"});els.forEach(function(e){var i=[].indexOf.call(e.parentNode.children,e);e.style.setProperty("--d",Math.min(i,4)*.08+"s");io.observe(e)});window.__rv=1}catch(_){els.forEach(show);window.__rv=1}})();</script>
   <script is:inline>/*wa*/(function(){var b=document.getElementById("wabub"),f=document.getElementById("wabtn");if(!b||!f)return;var k="wa_visto";try{if(sessionStorage.getItem(k))return}catch(_){}function seen(){try{sessionStorage.setItem(k,"1")}catch(_){}}setTimeout(function(){b.classList.add("show");f.classList.add("nudge");seen();setTimeout(function(){b.classList.remove("show")},15000)},10000);document.getElementById("waclose").addEventListener("click",function(){b.classList.remove("show");seen()})})();</script>
 </body>
