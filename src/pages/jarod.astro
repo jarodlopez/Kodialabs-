@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import { SITE } from "../seo.js";
-import { YO, ENLACES, HISTORIA, DATOS, AREAS, HERRAMIENTAS, AYUDA, PASOS, TRAYECTORIA, FLOTANTES } from "../personal.js";
+import { YO, ENLACES, HISTORIA, FRASE, DATOS, AREAS, HERRAMIENTAS, AYUDA, PASOS, TRAYECTORIA, FLOTANTES } from "../personal.js";
 const enlaces = ENLACES.filter((e) => e.url);
 const [nombre, apellido] = YO.nombre.split(" ");
 const persona = {
@@ -24,8 +24,8 @@ const wa = enlaces[0];
 ---
 <Base
   bare
-  title="Jarod López | Ventas, imagen y tecnología en Managua"
-  desc="Jarod López, fundador de kodialabs en Managua, Nicaragua. Más de 5 años en ventas digitales y e-commerce; hoy une ventas, fotografía, video y tecnología para ayudar a personas y negocios."
+  title="Jarod López | Estratega digital y fundador de kodialabs"
+  desc="Jarod López, estratega digital y emprendedor tecnológico en Managua, Nicaragua. Más de cinco años en ventas digitales, e-commerce y desarrollo de negocios. Fundador de kodialabs."
   image={YO.og}
   imageAlt="Jarod López, fundador de kodialabs"
   schema={[persona]}
@@ -57,7 +57,7 @@ const wa = enlaces[0];
     <section>
       <h2 class="tag">Quién soy</h2>
       <div class="about">
-        <div>{HISTORIA.map((p) => <p class="par">{p}</p>)}</div>
+        <div>{HISTORIA.map((p) => <p class="par">{p}</p>)}<blockquote class="frase">{FRASE}</blockquote></div>
         <ul class="datos">{DATOS.map(([k, v]) => <li><span>{k}</span><b>{v}</b></li>)}</ul>
       </div>
     </section>
@@ -153,6 +153,7 @@ const wa = enlaces[0];
   h3.mt{margin-top:34px}
   .about{display:grid;gap:30px}
   .par{margin:0 0 14px;color:var(--muted);line-height:1.7;font-size:1.05rem;max-width:40em}
+  .frase{margin:26px 0 0;padding:4px 0 4px 18px;border-left:3px solid var(--lime);font:600 clamp(1.15rem,3.8vw,1.4rem)/1.35 var(--display)}
   .datos{list-style:none;margin:0;padding:0;display:grid;gap:16px;align-content:start}
   .datos li{display:flex;flex-direction:column;gap:3px;padding-bottom:14px;border-bottom:1px dotted rgba(255,255,255,.18)}
   .datos span{color:var(--lime);font-size:.8rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase}

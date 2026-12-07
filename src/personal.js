@@ -7,8 +7,8 @@ export const YO = {
   nombre: "Jarod López",
   nombreCompleto: "Jarod Manuel López Sánchez",
   rol: "Fundador de kodialabs",
-  sub: "Ventas · Imagen · Tecnología",
-  resumen: "Trabajo desde Managua uniendo ventas, fotografía, video y tecnología. Tengo más de cinco años en ventas digitales y e-commerce, y hoy ayudo a personas y negocios a verse mejor, atender mejor a sus clientes y vender más.",
+  sub: "Estratega digital · Emprendedor tecnológico",
+  resumen: "Soy un estratega digital y emprendedor tecnológico con más de cinco años de experiencia en ventas digitales, e-commerce, desarrollo de negocios y gestión de clientes.",
   ubicacion: "Managua, Nicaragua",
   foto: "/jarod.jpg",
   og: "/og-jarod.jpg",
@@ -26,9 +26,10 @@ export const ENLACES = [
 
 // Quién soy
 export const HISTORIA = [
-  "Llevo más de cinco años en ventas digitales y e-commerce. Empecé atendiendo clientes y fui creciendo hasta las ventas consultivas y el rol de ejecutivo de cuentas, hablando todos los días con personas que querían comprar, y con otras que dudaban.",
-  "En ese camino vi lo mismo una y otra vez: negocios con buenos productos que pierden clientes por fotos que no los muestran bien y por no tener un lugar propio donde vender. Por eso fundé kodialabs, en Managua: para unir fotografía y video bien dirigidos con tecnología (páginas web, tiendas, catálogos y CRM) y que ningún cliente se quede sin respuesta.",
+  "Mi enfoque combina visión comercial, pensamiento estratégico y tecnología para identificar oportunidades, optimizar procesos y construir soluciones digitales que impulsen el crecimiento empresarial.",
+  "Fundé Kodialabs con una visión clara: ayudar a las empresas a fortalecer su presencia digital y convertirla en resultados de negocio. Integramos fotografía, video, desarrollo web, e-commerce, catálogos digitales y CRM en soluciones que conectan marcas con clientes, mejoran la experiencia de compra y hacen más eficientes sus operaciones.",
 ];
+export const FRASE = "Creo en construir negocios con visión, tecnología y ejecución estratégica.";
 export const DATOS = [
   ["Ubicación", "Managua, Nicaragua"],
   ["Experiencia", "Más de 5 años en ventas digitales y e-commerce"],
