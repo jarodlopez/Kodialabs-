@@ -44,7 +44,20 @@ export const AREAS = [
   { t: "Imagen", d: "Desarrollo comunicación visual para fortalecer la identidad de marca, elevar la percepción de valor y conectar con las audiencias. Integro dirección creativa, fotografía y producción audiovisual para crear contenido estratégico que potencia la presencia digital de cada marca.", p: ["Dirección creativa", "Fotografía comercial", "Producción audiovisual", "Retrato", "Contenido para marcas", "Storytelling visual", "Contenido para redes", "Producción para campañas"] },
   { t: "Tecnología", d: "Diseño y desarrollo soluciones tecnológicas para digitalizar operaciones, optimizar procesos comerciales y escalar negocios. Integro desarrollo web, e-commerce y CRM para construir ecosistemas digitales a medida, donde cada empresa centraliza su presencia, gestiona oportunidades y convierte interacciones en ventas.", p: ["Desarrollo web", "E-commerce", "Catálogos interactivos", "CRM personalizado", "Automatización de procesos", "Integración de herramientas", "Optimización de flujos comerciales"] },
 ];
-export const HERRAMIENTAS = ["HubSpot", "Atomchat", "Ucontac", "WhatsApp", "Astro", "Firebase", "Vercel", "GitHub"];
+export const HERRAMIENTAS = [
+  { n: "HubSpot", logo: "hubspot.svg" },
+  { n: "Atomchat", logo: "chat.svg" },
+  { n: "Ucontac", logo: "phone.svg" },
+  { n: "WhatsApp", logo: "whatsapp.svg" },
+  { n: "WhatsApp Business", logo: "whatsapp.svg" },
+  { n: "Slack", logo: "slack.svg" },
+  { n: "AppSheet", logo: "app.svg" },
+  { n: "Google Analytics", logo: "googleanalytics.svg" },
+  { n: "Astro", logo: "astro.svg" },
+  { n: "Firebase", logo: "firebase.svg" },
+  { n: "Vercel", logo: "vercel.svg" },
+  { n: "GitHub", logo: "github.svg" },
+];
 
 // Cómo puedo ayudarte
 export const AYUDA = [
