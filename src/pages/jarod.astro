@@ -1,8 +1,10 @@
 ---
 import Base from "../layouts/Base.astro";
 import { SITE } from "../seo.js";
-import { YO, ENLACES, LINEAS, VISION, PRINCIPIOS, TRAYECTORIA, STACK } from "../personal.js";
+import { foto } from "../fotos.js";
+import { YO, ENLACES, CIFRAS, DATOS, VISION, PRINCIPIOS, HAB_COMERCIAL, HAB_CREATIVA, TECNOLOGIA, FLOTANTES, SERVICIOS, TRAYECTORIA } from "../personal.js";
 const enlaces = ENLACES.filter((e) => e.url);
+const [nombre, apellido] = YO.nombre.split(" ");
 const persona = {
   "@context": "https://schema.org",
   "@type": "Person",
@@ -18,6 +20,8 @@ const persona = {
   knowsAbout: ["Ventas consultivas", "Estrategia comercial", "Fotografía comercial", "Producción de video", "Desarrollo web", "E-commerce"],
   sameAs: enlaces.filter((e) => e.ext && e.url.startsWith("http") && !e.url.includes("wa.me")).map((e) => e.url),
 };
+const ext = (e) => (e.ext ? { target: "_blank", rel: "noopener" } : {});
+const wa = enlaces[0];
 ---
 <Base
   bare
@@ -30,54 +34,99 @@ const persona = {
   <div class="pf">
     <header class="top">
       <div class="txt">
-        <p class="eyebrow"><i class="sp" aria-hidden="true"></i>{YO.rol} · {YO.ubicacion}</p>
-        <h1>{YO.nombre}</h1>
-        <p class="lema">{YO.lema}</p>
+        <p class="hola">Hola, soy</p>
+        <h1><span><em>{nombre[0]}</em>{nombre.slice(1)}</span><span class="ap">{apellido}</span></h1>
+        <p class="rol">{YO.rol}</p>
+        <p class="sub">{YO.sub}</p>
         <p class="resumen">{YO.resumen}</p>
-        <div class="links">
-          {enlaces.map((e) => (
-            <a class={e.principal ? "ln main" : "ln"} href={e.url} {...(e.ext ? { target: "_blank", rel: "noopener" } : {})}>
-              {e.logo && <img class="lg" src="/logo.png" alt="" width="92" height="20" />}
-              <span><b>{e.logo ? "Conocer kodialabs" : e.n}</b><small>{e.t}</small></span>
-              <i aria-hidden="true">→</i>
-            </a>
-          ))}
+        <div class="cta">
+          {enlaces.slice(0, 2).map((e, i) => <a class={i ? "btn line" : "btn"} href={e.url} {...ext(e)}>{e.n}</a>)}
         </div>
+        {enlaces.length > 2 && (
+          <ul class="redes">{enlaces.slice(2).map((e) => <li><a href={e.url} {...ext(e)}>{e.n}<i aria-hidden="true">↗</i></a></li>)}</ul>
+        )}
       </div>
-      <div class="ph"><img src={YO.foto} alt={`Foto de ${YO.nombre}, fundador de kodialabs`} width="720" height="720" fetchpriority="high" /></div>
+      <div class="ph">
+        <div class="frame">
+          <img src={YO.foto} alt={`Foto de ${YO.nombre}, fundador de kodialabs`} width="720" height="720" fetchpriority="high" />
+          <svg class="cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2l7.5 19 2.7-8 8-2.7z" fill="#fff"/></svg>
+        </div>
+        {FLOTANTES.map((t, i) => <span class={`chip c${i}`} aria-hidden="true"><img src={`/tech/${t.logo}`} alt="" width="26" height="26" /></span>)}
+      </div>
     </header>
 
     <section>
-      <p class="kick">Lo que lidero</p>
-      <h2>kodialabs</h2>
-      <p class="sub">Una agencia, tres líneas de servicio. Precio cerrado y fecha de entrega por escrito.</p>
-      <div class="lin">
-        {LINEAS.map((l) => (
-          <a href={l.href}><b>{l.n}</b><span>{l.t}</span><em>Desde ${l.desde}<i aria-hidden="true">→</i></em></a>
-        ))}
+      <h2 class="tag">Sobre mí</h2>
+      <div class="about">
+        <div>
+          {VISION.map((p) => <p class="par">{p}</p>)}
+          <ul class="star">{PRINCIPIOS.map((p) => <li>{p}</li>)}</ul>
+        </div>
+        <div>
+          <ul class="datos">{DATOS.map(([k, v]) => <li><span>{k}</span><b>{v}</b></li>)}</ul>
+          <div class="cifras">{CIFRAS.map(([n, t]) => <div><b>{n}</b><span>{t}</span></div>)}</div>
+        </div>
       </div>
-      <p class="stack"><span>Construimos con</span>{STACK.map((t) => <b>{t}</b>)}</p>
-    </section>
-
-    <section class="vis">
-      <p class="kick">Por qué existe</p>
-      <h2>Imagen que vende, tecnología que responde.</h2>
-      {VISION.map((p) => <p class="par">{p}</p>)}
-      <div class="pr">{PRINCIPIOS.map(([t, d]) => <div><b>{t}</b><span>{d}</span></div>)}</div>
     </section>
 
     <section>
-      <p class="kick">Detrás de la marca</p>
-      <h2>Experiencia comercial real.</h2>
-      <div class="tr">{TRAYECTORIA.map(([t, d]) => <div><b>{t}</b><span>{d}</span></div>)}</div>
+      <h2 class="tag">Habilidades</h2>
+      <div class="hab">
+        <div>
+          <h3>Estrategia comercial</h3>
+          <ul class="pills">{HAB_COMERCIAL.map((h, i) => <li class={i % 2 ? "o" : "f"}>{h}</li>)}</ul>
+        </div>
+        <div>
+          <h3>Creatividad y tecnología</h3>
+          <ul class="pills">{HAB_CREATIVA.map((h, i) => <li class={i % 2 ? "f" : "o"}>{h}</li>)}</ul>
+        </div>
+      </div>
+      <h3 class="mt">Con qué construimos</h3>
+      <ul class="tech">{TECNOLOGIA.map((t) => <li><img src={`/tech/${t.logo}`} alt="" width="28" height="28" loading="lazy" /><span>{t.n}</span></li>)}</ul>
     </section>
 
-    <section class="puente">
-      <h2>¿Tienes un proyecto en mente?</h2>
-      <p>Cuéntame qué necesitas y te respondo directo, sin intermediarios.</p>
-      <div class="cta">
-        <a class="btn" href={enlaces[0].url} target="_blank" rel="noopener">Escribirme por WhatsApp</a>
-        <a class="btn line" href="/">Ver kodialabs</a>
+    <section>
+      <h2 class="tag">Servicios</h2>
+      <div class="srv">
+        {SERVICIOS.map((s) => {
+          const img = foto(s.k);
+          return (
+            <a href={s.href}>
+              {img && <img class="si" src={img} alt="" loading="lazy" decoding="async" />}
+              <div class="sb">
+                <b>{s.n}</b>
+                <span>{s.t}</span>
+                <p>{s.pk.map(([n, p]) => <i>{n} <em>${p}</em></i>)}</p>
+                <u>Ver paquetes →</u>
+              </div>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+
+    <section>
+      <h2 class="tag">Trayectoria</h2>
+      <div class="exp">
+        {TRAYECTORIA.map((x) => (
+          <article>
+            <div class="hd"><b>{x.rol}</b><em>{x.cuando}</em></div>
+            <p class="dn">{x.donde}</p>
+            <ul>{x.puntos.map((p) => <li>{p}</li>)}</ul>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="fin">
+      <h2 class="tag">Contacto</h2>
+      <div class="box">
+        <h2>¿Hablamos de tu proyecto?</h2>
+        <p>Cuéntame qué necesitas y te respondo directo, sin intermediarios.</p>
+        <div class="cta">
+          <a class="btn" href={wa.url} target="_blank" rel="noopener">Escribirme por WhatsApp</a>
+          <a class="btn line" href="/diagnostico">Encuentra tu paquete</a>
+        </div>
       </div>
     </section>
 
@@ -86,72 +135,105 @@ const persona = {
 </Base>
 
 <style>
-  .pf{max-width:1040px;margin:0 auto;padding:36px 22px calc(48px + env(safe-area-inset-bottom,0px));position:relative;z-index:1}
-  .top{display:flex;flex-direction:column-reverse;gap:28px}
-  .ph{width:100%;max-width:520px;margin:0 auto;aspect-ratio:1/1;border-radius:32px;overflow:hidden;position:relative;border:1px solid rgba(199,253,28,.35);box-shadow:0 0 80px rgba(199,253,28,.14)}
-  .ph img{display:block;width:100%;height:100%;object-fit:cover}
-  .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(5,5,5,.55))}
-  .eyebrow{display:flex;align-items:center;gap:10px;margin:0 0 16px;color:var(--lime);font-size:.85rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase}
-  .eyebrow .sp{margin:0}
-  h1{font-size:clamp(3rem,12vw,6.2rem);line-height:.95}
-  .lema{margin:18px 0 0;font:600 clamp(1.2rem,4.2vw,1.65rem)/1.25 var(--display);color:var(--ink)}
-  .resumen{margin:14px 0 0;max-width:34em;color:var(--muted);line-height:1.6;font-size:1.02rem}
-  .links{display:flex;flex-direction:column;gap:10px;margin-top:26px;max-width:460px}
-  .ln{display:flex;align-items:center;gap:14px;padding:15px 20px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(rgba(255,255,255,.03),rgba(255,255,255,.03)),var(--bg);transition:transform .2s,border-color .2s}
-  .ln:hover{transform:translateY(-2px);border-color:var(--lime)}
-  .ln span{flex:1;min-width:0}
-  .ln b{display:block;font:600 1.08rem var(--display)}
-  .ln small{display:block;margin-top:2px;color:var(--muted);font-size:.88rem}
-  .ln i{font-style:normal;font-size:1.25rem;color:var(--muted)}
-  .ln.main{background:var(--lime);border-color:var(--lime);color:var(--limeink)}
-  .ln.main small,.ln.main i{color:rgba(10,15,0,.72)}
-  .ln.main:hover{background:var(--lime2)}
-  .lg{display:block;height:20px;width:auto;flex:none}
+  .pf{max-width:1080px;margin:0 auto;padding:40px 22px calc(48px + env(safe-area-inset-bottom,0px));position:relative;z-index:1}
+  .pf::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse at 50% 15%,#000,transparent 75%);mask-image:radial-gradient(ellipse at 50% 15%,#000,transparent 75%)}
 
-  section{padding:0;margin-top:72px}
-  .kick{margin:0 0 10px;color:var(--lime);font-size:.85rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase}
-  h2{font-size:clamp(2rem,6.4vw,3.2rem)}
-  .sub{margin:12px 0 0;color:var(--muted);max-width:34em}
-  .lin{display:grid;gap:12px;margin-top:26px}
-  .lin a{display:flex;flex-direction:column;gap:6px;padding:22px 22px 18px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(rgba(255,255,255,.03),rgba(255,255,255,.03)),var(--bg);transition:transform .2s,border-color .2s}
-  .lin a:hover{transform:translateY(-3px);border-color:var(--lime)}
-  .lin b{font:600 1.5rem var(--display)}
-  .lin span{color:var(--muted)}
-  .lin em{margin-top:14px;display:flex;justify-content:space-between;font-style:normal;color:var(--ink)}
-  .lin em i{font-style:normal;color:var(--muted)}
-  .stack{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:22px 0 0}
-  .stack span{color:var(--muted);font-size:.9rem;margin-right:4px}
-  .stack b{font-weight:500;padding:7px 14px;border:1px solid var(--line);border-radius:999px;font-size:.9rem}
+  /* Hero */
+  .top{display:flex;flex-direction:column-reverse;gap:40px}
+  .hola{margin:0 0 6px;font:600 1.25rem var(--display);color:var(--muted)}
+  h1{display:flex;flex-direction:column;font-size:clamp(3.6rem,17vw,7.4rem);line-height:.88;text-transform:uppercase;letter-spacing:-.04em}
+  h1 em{font-style:italic;color:var(--lime);font-weight:700}
+  h1 .ap{color:var(--lime)}
+  .rol{margin:20px 0 0;font:600 clamp(1.2rem,4.4vw,1.55rem) var(--display)}
+  .sub{margin:4px 0 0;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;font-size:.85rem}
+  .resumen{margin:18px 0 0;max-width:34em;color:var(--muted);line-height:1.6}
+  .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+  .redes{list-style:none;margin:18px 0 0;padding:0;display:flex;gap:16px;flex-wrap:wrap}
+  .redes a{display:inline-flex;gap:6px;align-items:center;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:2px;transition:color .2s,border-color .2s}
+  .redes a:hover{color:var(--ink);border-color:var(--lime)}
+  .redes i{font-style:normal;color:var(--lime)}
+  .ph{position:relative;width:100%;max-width:440px;margin:6px auto 0}
+  .frame{position:relative;padding:0;border:1px solid rgba(255,255,255,.55);background:#0b0b0b}
+  .frame img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;filter:contrast(1.04)}
+  .frame::after{content:"";position:absolute;inset:-6px;pointer-events:none;background:linear-gradient(var(--lime),var(--lime)) 0 0/12px 12px no-repeat,linear-gradient(var(--lime),var(--lime)) 100% 0/12px 12px no-repeat,linear-gradient(var(--lime),var(--lime)) 0 100%/12px 12px no-repeat,linear-gradient(var(--lime),var(--lime)) 100% 100%/12px 12px no-repeat}
+  .cur{position:absolute;right:-30px;bottom:-30px;width:30px;height:30px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.6))}
+  .chip{position:absolute;width:54px;height:54px;border-radius:15px;display:grid;place-items:center;background:rgba(20,20,22,.72);border:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(0,0,0,.5)}
+  .chip img{width:26px;height:26px;filter:brightness(0) invert(1)}
+  .c0{left:-14px;top:9%}.c1{right:-12px;top:18%}.c2{left:-16px;top:62%}.c3{right:-8px;top:78%}
 
-  .par{margin:16px 0 0;max-width:40em;color:var(--muted);line-height:1.65;font-size:1.05rem}
-  .vis h2{max-width:14em}
-  .pr{display:grid;gap:10px;margin-top:28px;grid-template-columns:1fr 1fr}
-  .pr div,.tr div{padding:16px 18px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(rgba(255,255,255,.03),rgba(255,255,255,.03)),var(--bg)}
-  .pr b,.tr b{display:block;font:600 1.02rem var(--display)}
-  .pr span,.tr span{display:block;margin-top:5px;color:var(--muted);font-size:.92rem;line-height:1.45}
-  .tr{display:grid;gap:10px;margin-top:24px}
-  .tr b{color:var(--lime)}
+  /* Secciones */
+  section{padding:0;margin-top:76px;border-top:1px dotted rgba(199,253,28,.35);padding-top:30px}
+  .tag{display:inline-block;margin:0 0 26px;padding:7px 16px;background:var(--lime);color:var(--limeink);font:700 .82rem var(--display);letter-spacing:.08em;text-transform:uppercase;line-height:1.2}
+  h3{font:600 1.05rem var(--display);margin:0 0 12px}
+  h3.mt{margin-top:34px}
+  .about{display:grid;gap:30px}
+  .par{margin:0 0 14px;color:var(--muted);line-height:1.65;font-size:1.03rem;max-width:40em}
+  .star{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:10px}
+  .star li{position:relative;padding-left:26px;line-height:1.45}
+  .star li::before{content:"✱";position:absolute;left:0;top:0;color:var(--lime)}
+  .datos{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  .datos li{display:flex;gap:14px;align-items:baseline}
+  .datos span{flex:none;min-width:6.5em;color:var(--lime);font-size:.85rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+  .datos b{font-weight:500}
+  .cifras{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:26px}
+  .cifras div{padding:18px 10px;text-align:center;border:1px solid var(--line);border-radius:16px;background:linear-gradient(rgba(255,255,255,.03),rgba(255,255,255,.03)),var(--bg)}
+  .cifras b{display:block;font:700 clamp(1.8rem,7vw,2.5rem) var(--display);color:var(--lime);line-height:1}
+  .cifras span{display:block;margin-top:8px;color:var(--muted);font-size:.8rem;line-height:1.3}
 
-  .puente{padding:34px 24px;border:1px solid rgba(199,253,28,.5);border-radius:28px;text-align:center;background:linear-gradient(135deg,rgba(199,253,28,.13),rgba(255,255,255,.02)),var(--bg)}
-  .puente h2{font-size:clamp(1.7rem,5vw,2.4rem)}
-  .puente p{margin:10px auto 0;max-width:28em;color:var(--muted)}
-  .cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
-  .pie{margin-top:36px;text-align:center;color:var(--muted);font-size:.85rem}
+  .hab{display:grid;gap:28px}
+  .pills{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+  .pills li{padding:11px 20px;border-radius:10px;font:600 .82rem var(--display);letter-spacing:.05em;text-transform:uppercase}
+  .pills .o{border:1px solid var(--lime);color:var(--ink);background:rgba(199,253,28,.06)}
+  .pills .f{background:#fff;color:#0a0a0a;border:1px solid #fff}
+  .tech{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}
+  .tech li{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 8px 12px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(rgba(255,255,255,.03),rgba(255,255,255,.03)),var(--bg)}
+  .tech img{width:28px;height:28px;filter:brightness(0) invert(1);opacity:.9}
+  .tech span{font-size:.8rem;color:var(--muted)}
 
-  @media (max-width:520px){.pr{grid-template-columns:1fr}}
+  .srv{display:grid;gap:14px}
+  .srv a{display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);border-radius:22px;background:linear-gradient(160deg,#151516,#070707 70%);transition:transform .2s,border-color .2s}
+  .srv a:hover{transform:translateY(-3px);border-color:var(--lime)}
+  .si{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;mix-blend-mode:lighten;filter:contrast(1.2) brightness(.92);-webkit-mask:linear-gradient(180deg,#000 70%,transparent);mask:linear-gradient(180deg,#000 70%,transparent)}
+  .sb{padding:4px 22px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .sb b{font:600 1.35rem var(--display)}
+  .sb span{color:var(--muted);font-size:.95rem}
+  .sb p{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0 0;font-size:.85rem;color:var(--muted)}
+  .sb p i{font-style:normal}.sb p em{font-style:normal;color:var(--ink);font-weight:500}
+  .sb u{margin-top:auto;padding-top:12px;text-decoration:none;color:var(--lime);font-size:.9rem}
+
+  .exp{display:grid;gap:22px}
+  .exp article{padding:0 0 22px;border-bottom:1px dotted rgba(255,255,255,.18)}
+  .exp article:last-child{border:0;padding:0}
+  .hd{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .hd b{font:600 1.15rem var(--display)}
+  .hd em{font-style:normal;color:var(--lime);font-size:.88rem;font-weight:500}
+  .dn{margin:2px 0 0;color:var(--muted);font-size:.95rem}
+  .exp ul{margin:10px 0 0;padding-left:18px;color:var(--muted);line-height:1.55;font-size:.95rem}
+
+  .box{padding:36px 24px;border:1px solid rgba(199,253,28,.5);border-radius:6px;text-align:center;background:linear-gradient(135deg,rgba(199,253,28,.13),rgba(255,255,255,.02)),var(--bg)}
+  .box h2{font-size:clamp(1.8rem,6vw,2.8rem)}
+  .box p{margin:12px auto 0;max-width:28em;color:var(--muted)}
+  .box .cta{justify-content:center}
+  .pie{margin-top:40px;text-align:center;color:var(--muted);font-size:.85rem}
+
   @media (min-width:860px){
-    .pf{padding-top:72px}
-    .top{flex-direction:row;align-items:center;gap:56px}
+    .pf{padding-top:76px}
+    .top{flex-direction:row;align-items:center;gap:72px}
     .txt{flex:1.15}
-    .ph{flex:.85;max-width:none;margin:0}
-    .lin{grid-template-columns:repeat(3,1fr)}
-    .tr{grid-template-columns:1fr 1fr}
-    .pr{grid-template-columns:repeat(4,1fr)}
+    .ph{flex:.85;margin:0}
+    .about{grid-template-columns:1.2fr .8fr;gap:56px}
+    .hab{grid-template-columns:1fr 1fr;gap:48px}
+    .srv{grid-template-columns:repeat(3,1fr)}
+    .exp{grid-template-columns:repeat(3,1fr);gap:36px}
+    .exp article{border-bottom:0;padding:0}
+    .box{padding:56px 40px}
   }
   @keyframes pfup{from{opacity:0;transform:translateY(14px)}}
+  @keyframes pfloat{50%{transform:translateY(-8px)}}
   @media (prefers-reduced-motion:no-preference){
     .txt>*{animation:pfup .6s cubic-bezier(.2,.7,.2,1) backwards}
-    .txt>*:nth-child(2){animation-delay:.06s}.txt>*:nth-child(3){animation-delay:.12s}.txt>*:nth-child(4){animation-delay:.18s}.txt>*:nth-child(5){animation-delay:.26s}
-    .ph{animation:pfup .8s cubic-bezier(.2,.7,.2,1) .1s backwards}
+    .txt>*:nth-child(2){animation-delay:.06s}.txt>*:nth-child(3){animation-delay:.12s}.txt>*:nth-child(4){animation-delay:.16s}.txt>*:nth-child(5){animation-delay:.2s}.txt>*:nth-child(6){animation-delay:.26s}
+    .frame{animation:pfup .8s cubic-bezier(.2,.7,.2,1) .1s backwards}
+    .chip{animation:pfloat 6s ease-in-out infinite}.c1{animation-delay:-1.5s}.c2{animation-delay:-3s}.c3{animation-delay:-4.5s}
   }
 </style>
