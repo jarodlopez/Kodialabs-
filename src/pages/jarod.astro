@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import { SITE } from "../seo.js";
-import { YO, ENLACES, CIFRAS, HABILIDADES, HERRAMIENTAS, TRAYECTORIA, RECONOCIMIENTOS, IDIOMAS } from "../personal.js";
+import { YO, ENLACES, LINEAS, VISION, PRINCIPIOS, TRAYECTORIA, STACK } from "../personal.js";
 const enlaces = ENLACES.filter((e) => e.url);
 const persona = {
   "@context": "https://schema.org",
@@ -15,70 +15,69 @@ const persona = {
   description: YO.resumen,
   address: { "@type": "PostalAddress", addressLocality: "Managua", addressCountry: "NI" },
   worksFor: { "@id": SITE + "/#negocio" },
-  knowsAbout: HABILIDADES.map((h) => h[0]),
+  knowsAbout: ["Ventas consultivas", "Estrategia comercial", "Fotografía comercial", "Producción de video", "Desarrollo web", "E-commerce"],
   sameAs: enlaces.filter((e) => e.ext && e.url.startsWith("http") && !e.url.includes("wa.me")).map((e) => e.url),
 };
 ---
 <Base
   bare
-  title="Jarod López | Ejecutivo de cuentas y ventas consultivas en Managua"
-  desc="Jarod López, ejecutivo de cuentas en Managua: prospección, cierre de ventas y atención al cliente por WhatsApp. Fundador de kodialabs."
+  title="Jarod López | Fundador de kodialabs, agencia creativa en Managua"
+  desc="Jarod López, fundador de kodialabs: agencia de fotografía, video y desarrollo web en Managua, Nicaragua. Ideas que se convierten en experiencias digitales."
   image={YO.og}
-  imageAlt="Jarod López, ejecutivo de cuentas y fundador de kodialabs"
+  imageAlt="Jarod López, fundador de kodialabs"
   schema={[persona]}
 >
   <div class="pf">
     <header class="top">
-      <div class="ph"><img src={YO.foto} alt={`Foto de ${YO.nombre}`} width="360" height="360" fetchpriority="high" /></div>
-      <p class="eyebrow">{YO.ubicacion}</p>
-      <h1>{YO.nombre}</h1>
-      <p class="role">{YO.rol}</p>
-      <p class="lema">{YO.lema}</p>
-      <p class="resumen">{YO.resumen}</p>
-      <ul class="cifras">{CIFRAS.map(([n, t]) => <li><b>{n}</b><span>{t}</span></li>)}</ul>
+      <div class="txt">
+        <p class="eyebrow"><i class="sp" aria-hidden="true"></i>{YO.rol} · {YO.ubicacion}</p>
+        <h1>{YO.nombre}</h1>
+        <p class="lema">{YO.lema}</p>
+        <p class="resumen">{YO.resumen}</p>
+        <div class="links">
+          {enlaces.map((e) => (
+            <a class={e.principal ? "ln main" : "ln"} href={e.url} {...(e.ext ? { target: "_blank", rel: "noopener" } : {})}>
+              {e.logo && <img class="lg" src="/logo.png" alt="" width="92" height="20" />}
+              <span><b>{e.logo ? "Conocer kodialabs" : e.n}</b><small>{e.t}</small></span>
+              <i aria-hidden="true">→</i>
+            </a>
+          ))}
+        </div>
+      </div>
+      <div class="ph"><img src={YO.foto} alt={`Foto de ${YO.nombre}, fundador de kodialabs`} width="720" height="720" fetchpriority="high" /></div>
     </header>
 
-    <div class="links">
-      {enlaces.map((e) => (
-        <a class={e.principal ? "ln main" : "ln"} href={e.url} {...(e.ext ? { target: "_blank", rel: "noopener" } : {})}>
-          {e.logo && <img class="lg" src="/logo.png" alt="" width="92" height="20" />}
-          <span><b>{e.logo ? "Ir a kodialabs" : e.n}</b><small>{e.t}</small></span>
-          <i aria-hidden="true">→</i>
-        </a>
-      ))}
-    </div>
-
     <section>
-      <h2>Lo que sé hacer</h2>
-      <div class="sk">{HABILIDADES.map(([t, d]) => <div><b>{t}</b><span>{d}</span></div>)}</div>
-      <p class="tools"><em>Herramientas</em>{HERRAMIENTAS.map((h) => <span>{h}</span>)}</p>
-    </section>
-
-    <section>
-      <h2>Reconocimientos</h2>
-      <ul class="rc">{RECONOCIMIENTOS.map(([f, t]) => <li><b>{f}</b><span>{t}</span></li>)}</ul>
-    </section>
-
-    <section>
-      <h2>Trayectoria</h2>
-      <ol class="tl2">
-        {TRAYECTORIA.map((x) => (
-          <li>
-            <div class="hd"><b>{x.rol}</b><em>{x.cuando}</em></div>
-            <p class="dn">{x.donde}</p>
-            <ul>{x.puntos.map((p) => <li>{p}</li>)}</ul>
-          </li>
+      <p class="kick">Lo que lidero</p>
+      <h2>kodialabs</h2>
+      <p class="sub">Una agencia, tres líneas de servicio. Precio cerrado y fecha de entrega por escrito.</p>
+      <div class="lin">
+        {LINEAS.map((l) => (
+          <a href={l.href}><b>{l.n}</b><span>{l.t}</span><em>Desde ${l.desde}<i aria-hidden="true">→</i></em></a>
         ))}
-      </ol>
-      <p class="idi"><em>Idiomas</em>{IDIOMAS.map(([i, n]) => <span>{i} <small>{n}</small></span>)}</p>
+      </div>
+      <p class="stack"><span>Construimos con</span>{STACK.map((t) => <b>{t}</b>)}</p>
+    </section>
+
+    <section class="vis">
+      <p class="kick">Por qué existe</p>
+      <h2>Imagen que vende, tecnología que responde.</h2>
+      {VISION.map((p) => <p class="par">{p}</p>)}
+      <div class="pr">{PRINCIPIOS.map(([t, d]) => <div><b>{t}</b><span>{d}</span></div>)}</div>
+    </section>
+
+    <section>
+      <p class="kick">Detrás de la marca</p>
+      <h2>Experiencia comercial real.</h2>
+      <div class="tr">{TRAYECTORIA.map(([t, d]) => <div><b>{t}</b><span>{d}</span></div>)}</div>
     </section>
 
     <section class="puente">
-      <h2>¿Necesitas fotos, video o una web para tu negocio?</h2>
-      <p>Ideas que se convierten en experiencias digitales. Conoce kodialabs, mi estudio en Managua, con paquetes y precios en dólares.</p>
+      <h2>¿Tienes un proyecto en mente?</h2>
+      <p>Cuéntame qué necesitas y te respondo directo, sin intermediarios.</p>
       <div class="cta">
-        <a class="btn" href="/">Conocer kodialabs</a>
-        <a class="btn line" href="/diagnostico">Encuentra tu paquete</a>
+        <a class="btn" href={enlaces[0].url} target="_blank" rel="noopener">Escribirme por WhatsApp</a>
+        <a class="btn line" href="/">Ver kodialabs</a>
       </div>
     </section>
 
@@ -87,68 +86,72 @@ const persona = {
 </Base>
 
 <style>
-  .pf{max-width:640px;margin:0 auto;padding:44px 20px calc(48px + env(safe-area-inset-bottom,0px));position:relative;z-index:1}
-  .top{text-align:center}
-  .ph{width:148px;height:148px;margin:0 auto 20px;border-radius:50%;padding:4px;background:linear-gradient(150deg,var(--lime),#62CD00 60%,var(--lime2));box-shadow:0 0 60px rgba(199,253,28,.18)}
-  .ph img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid var(--bg)}
-  .eyebrow{margin:0 0 8px;color:var(--muted);font-size:.9rem;letter-spacing:.08em;text-transform:uppercase}
-  h1{margin:0;font-size:clamp(2.4rem,9vw,3.4rem);line-height:1.02}
-  .role{margin:8px 0 0;font:600 1.15rem var(--display);color:var(--lime)}
-  .lema{margin:18px 0 0;font:600 1.35rem/1.25 var(--display)}
-  .resumen{margin:12px auto 0;max-width:34em;color:var(--muted);line-height:1.55}
-  .cifras{list-style:none;margin:24px 0 0;padding:0;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-  .cifras li{flex:1 1 150px;max-width:220px;padding:14px 16px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(rgba(255,255,255,.03),rgba(255,255,255,.03)),var(--bg)}
-  .cifras b{display:block;font:700 1.7rem var(--display);color:var(--lime)}
-  .cifras span{display:block;margin-top:2px;color:var(--muted);font-size:.9rem;line-height:1.3}
-
-  .links{display:flex;flex-direction:column;gap:12px;margin-top:30px}
-  .ln{display:flex;align-items:center;gap:14px;padding:16px 20px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(rgba(255,255,255,.03),rgba(255,255,255,.03)),var(--bg);transition:transform .2s,border-color .2s}
+  .pf{max-width:1040px;margin:0 auto;padding:36px 22px calc(48px + env(safe-area-inset-bottom,0px));position:relative;z-index:1}
+  .top{display:flex;flex-direction:column-reverse;gap:28px}
+  .ph{width:100%;max-width:520px;margin:0 auto;aspect-ratio:1/1;border-radius:32px;overflow:hidden;position:relative;border:1px solid rgba(199,253,28,.35);box-shadow:0 0 80px rgba(199,253,28,.14)}
+  .ph img{display:block;width:100%;height:100%;object-fit:cover}
+  .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(5,5,5,.55))}
+  .eyebrow{display:flex;align-items:center;gap:10px;margin:0 0 16px;color:var(--lime);font-size:.85rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase}
+  .eyebrow .sp{margin:0}
+  h1{font-size:clamp(3rem,12vw,6.2rem);line-height:.95}
+  .lema{margin:18px 0 0;font:600 clamp(1.2rem,4.2vw,1.65rem)/1.25 var(--display);color:var(--ink)}
+  .resumen{margin:14px 0 0;max-width:34em;color:var(--muted);line-height:1.6;font-size:1.02rem}
+  .links{display:flex;flex-direction:column;gap:10px;margin-top:26px;max-width:460px}
+  .ln{display:flex;align-items:center;gap:14px;padding:15px 20px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(rgba(255,255,255,.03),rgba(255,255,255,.03)),var(--bg);transition:transform .2s,border-color .2s}
   .ln:hover{transform:translateY(-2px);border-color:var(--lime)}
   .ln span{flex:1;min-width:0}
-  .ln b{display:block;font:600 1.1rem var(--display)}
-  .ln small{display:block;margin-top:2px;color:var(--muted);font-size:.9rem}
-  .ln i{font-style:normal;font-size:1.3rem;color:var(--muted)}
+  .ln b{display:block;font:600 1.08rem var(--display)}
+  .ln small{display:block;margin-top:2px;color:var(--muted);font-size:.88rem}
+  .ln i{font-style:normal;font-size:1.25rem;color:var(--muted)}
   .ln.main{background:var(--lime);border-color:var(--lime);color:var(--limeink)}
   .ln.main small,.ln.main i{color:rgba(10,15,0,.72)}
   .ln.main:hover{background:var(--lime2)}
   .lg{display:block;height:20px;width:auto;flex:none}
 
-  section{padding:0;margin-top:40px}
-  h2{margin:0 0 16px;font-size:1.6rem}
-  .sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
-  .sk div{padding:14px 18px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(rgba(255,255,255,.03),rgba(255,255,255,.03)),var(--bg)}
-  .sk b{display:block;font:600 1.02rem var(--display)}
-  .sk span{display:block;margin-top:4px;color:var(--muted);font-size:.92rem;line-height:1.4}
-  .tools,.idi{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0 0}
-  .tools em,.idi em{font-style:normal;color:var(--muted);margin-right:4px;font-size:.9rem}
-  .tools span,.idi span{padding:8px 14px;border:1px solid var(--line);border-radius:999px;font-size:.92rem}
-  .idi small{color:var(--muted)}
-  .rc{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-  .rc li{display:flex;gap:14px;align-items:baseline;padding:14px 18px;border:1px solid rgba(199,253,28,.35);border-radius:18px;background:linear-gradient(rgba(199,253,28,.07),rgba(199,253,28,.07)),var(--bg)}
-  .rc b{flex:none;min-width:7.5em;color:var(--lime);font:600 1rem var(--display)}
-  .rc span{color:var(--ink);font-size:.95rem}
+  section{padding:0;margin-top:72px}
+  .kick{margin:0 0 10px;color:var(--lime);font-size:.85rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase}
+  h2{font-size:clamp(2rem,6.4vw,3.2rem)}
+  .sub{margin:12px 0 0;color:var(--muted);max-width:34em}
+  .lin{display:grid;gap:12px;margin-top:26px}
+  .lin a{display:flex;flex-direction:column;gap:6px;padding:22px 22px 18px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(rgba(255,255,255,.03),rgba(255,255,255,.03)),var(--bg);transition:transform .2s,border-color .2s}
+  .lin a:hover{transform:translateY(-3px);border-color:var(--lime)}
+  .lin b{font:600 1.5rem var(--display)}
+  .lin span{color:var(--muted)}
+  .lin em{margin-top:14px;display:flex;justify-content:space-between;font-style:normal;color:var(--ink)}
+  .lin em i{font-style:normal;color:var(--muted)}
+  .stack{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:22px 0 0}
+  .stack span{color:var(--muted);font-size:.9rem;margin-right:4px}
+  .stack b{font-weight:500;padding:7px 14px;border:1px solid var(--line);border-radius:999px;font-size:.9rem}
 
-  .tl2{list-style:none;margin:0;padding:0 0 0 20px;border-left:1px solid var(--line)}
-  .tl2>li{position:relative;padding:0 0 26px 18px}
-  .tl2>li::before{content:"";position:absolute;left:-26px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px var(--bg)}
-  .hd{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-  .hd b{font:600 1.05rem var(--display)}
-  .hd em{font-style:normal;color:var(--muted);font-size:.88rem}
-  .dn{margin:2px 0 0;color:var(--lime);font-size:.92rem}
-  .tl2 ul{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:.93rem;line-height:1.5}
+  .par{margin:16px 0 0;max-width:40em;color:var(--muted);line-height:1.65;font-size:1.05rem}
+  .vis h2{max-width:14em}
+  .pr{display:grid;gap:10px;margin-top:28px;grid-template-columns:1fr 1fr}
+  .pr div,.tr div{padding:16px 18px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(rgba(255,255,255,.03),rgba(255,255,255,.03)),var(--bg)}
+  .pr b,.tr b{display:block;font:600 1.02rem var(--display)}
+  .pr span,.tr span{display:block;margin-top:5px;color:var(--muted);font-size:.92rem;line-height:1.45}
+  .tr{display:grid;gap:10px;margin-top:24px}
+  .tr b{color:var(--lime)}
 
-  .puente{padding:28px 24px;border:1px solid rgba(199,253,28,.5);border-radius:24px;text-align:center;background:linear-gradient(135deg,rgba(199,253,28,.13),rgba(255,255,255,.02)),var(--bg)}
-  .puente h2{font-size:1.5rem;margin-bottom:10px}
-  .puente p{margin:0 auto;max-width:30em;color:var(--muted);line-height:1.5}
-  .cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+  .puente{padding:34px 24px;border:1px solid rgba(199,253,28,.5);border-radius:28px;text-align:center;background:linear-gradient(135deg,rgba(199,253,28,.13),rgba(255,255,255,.02)),var(--bg)}
+  .puente h2{font-size:clamp(1.7rem,5vw,2.4rem)}
+  .puente p{margin:10px auto 0;max-width:28em;color:var(--muted)}
+  .cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
   .pie{margin-top:36px;text-align:center;color:var(--muted);font-size:.85rem}
 
-  @media (min-width:700px){.pf{padding-top:72px}.ph{width:176px;height:176px}}
+  @media (max-width:520px){.pr{grid-template-columns:1fr}}
+  @media (min-width:860px){
+    .pf{padding-top:72px}
+    .top{flex-direction:row;align-items:center;gap:56px}
+    .txt{flex:1.15}
+    .ph{flex:.85;max-width:none;margin:0}
+    .lin{grid-template-columns:repeat(3,1fr)}
+    .tr{grid-template-columns:1fr 1fr}
+    .pr{grid-template-columns:repeat(4,1fr)}
+  }
   @keyframes pfup{from{opacity:0;transform:translateY(14px)}}
   @media (prefers-reduced-motion:no-preference){
-    .top>*{animation:pfup .6s cubic-bezier(.2,.7,.2,1) backwards}
-    .top>*:nth-child(2){animation-delay:.05s}.top>*:nth-child(3){animation-delay:.1s}.top>*:nth-child(4){animation-delay:.15s}.top>*:nth-child(5){animation-delay:.2s}.top>*:nth-child(6){animation-delay:.25s}.top>*:nth-child(7){animation-delay:.3s}
-    .links .ln{animation:pfup .6s cubic-bezier(.2,.7,.2,1) .4s backwards}
-    .links .ln:nth-child(2){animation-delay:.48s}.links .ln:nth-child(3){animation-delay:.56s}.links .ln:nth-child(4){animation-delay:.64s}
+    .txt>*{animation:pfup .6s cubic-bezier(.2,.7,.2,1) backwards}
+    .txt>*:nth-child(2){animation-delay:.06s}.txt>*:nth-child(3){animation-delay:.12s}.txt>*:nth-child(4){animation-delay:.18s}.txt>*:nth-child(5){animation-delay:.26s}
+    .ph{animation:pfup .8s cubic-bezier(.2,.7,.2,1) .1s backwards}
   }
 </style>
