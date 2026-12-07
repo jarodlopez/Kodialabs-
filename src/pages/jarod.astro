@@ -39,10 +39,10 @@ const wa = enlaces[0];
         <p class="sub">{YO.sub}</p>
         <p class="resumen">{YO.resumen}</p>
         <div class="cta">
-          {enlaces.slice(0, 2).map((e, i) => <a class={i ? "btn line" : "btn"} href={e.url} {...ext(e)}>{e.n}</a>)}
+          {enlaces.slice(0, 2).map((e, i) => <a class={i ? "btn line" : "btn"} href={e.url} {...ext(e)}>{e.ico && <img class="ri" src={`/redes/${e.ico}.svg`} alt="" width="20" height="20" />}{e.n}</a>)}
         </div>
         {enlaces.length > 2 && (
-          <ul class="redes">{enlaces.slice(2).map((e) => <li><a href={e.url} {...ext(e)}>{e.n}<i aria-hidden="true">↗</i></a></li>)}</ul>
+          <ul class="redes">{enlaces.slice(2).map((e) => <li><a href={e.url} {...ext(e)}>{e.ico && <img src={`/redes/${e.ico}.svg`} alt="" width="20" height="20" />}{e.n}<i aria-hidden="true">↗</i></a></li>)}</ul>
         )}
       </div>
       <div class="ph">
@@ -133,9 +133,12 @@ const wa = enlaces[0];
   .sub{margin:4px 0 0;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;font-size:.85rem}
   .resumen{margin:18px 0 0;max-width:34em;color:var(--muted);line-height:1.6}
   .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
-  .redes{list-style:none;margin:18px 0 0;padding:0;display:flex;gap:16px;flex-wrap:wrap}
-  .redes a{display:inline-flex;gap:6px;align-items:center;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:2px;transition:color .2s,border-color .2s}
-  .redes a:hover{color:var(--ink);border-color:var(--lime)}
+  .btn .ri{width:20px;height:20px;margin-right:8px;vertical-align:-4px;filter:brightness(0)}
+  .btn.line .ri{filter:brightness(0) invert(1)}
+  .redes{list-style:none;margin:18px 0 0;padding:0;display:flex;gap:10px;flex-wrap:wrap}
+  .redes a{display:inline-flex;gap:10px;align-items:center;padding:10px 16px;border:1px solid var(--line);border-radius:999px;background:linear-gradient(rgba(255,255,255,.03),rgba(255,255,255,.03)),var(--bg);transition:border-color .2s}
+  .redes a:hover{border-color:var(--lime)}
+  .redes img{width:20px;height:20px;filter:brightness(0) invert(1)}
   .redes i{font-style:normal;color:var(--lime)}
   .ph{position:relative;width:100%;max-width:440px;margin:6px auto 0}
   .frame{position:relative;padding:0;border:1px solid rgba(255,255,255,.55);background:#0b0b0b}

@@ -17,11 +17,11 @@ export const YO = {
 // Enlaces de la página. Los que tengan url vacía no se muestran.
 // Pega aquí tu perfil de LinkedIn e Instagram personal cuando quieras mostrarlos.
 export const ENLACES = [
-  { n: "Hablemos", url: wa("Hola Jarod, vi tu página y quiero hablar contigo"), ext: true },
+  { n: "Hablemos", url: wa("Hola Jarod, vi tu página y quiero hablar contigo"), ext: true, ico: "whatsapp" },
   { n: "Conocer kodialabs", url: "/" },
-  { n: "LinkedIn", url: "", ext: true },
-  { n: "Instagram", url: "", ext: true },
-  { n: "Instagram de kodialabs", url: "https://instagram.com/kodialabs", ext: true },
+  { n: "LinkedIn", url: "https://www.linkedin.com/in/jarodlopezz", ext: true, ico: "linkedin" },
+  { n: "Instagram", url: "", ext: true, ico: "instagram" },
+  { n: "Instagram de kodialabs", url: "https://instagram.com/kodialabs", ext: true, ico: "instagram" },
 ];
 
 // Quién soy
