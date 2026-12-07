@@ -58,6 +58,8 @@ export const HERRAMIENTAS = [
   { n: "GitHub", logo: "github.svg" },
   { n: "Lightroom", logo: "lightroom.svg" },
   { n: "Photoshop", logo: "photoshop.svg" },
+  { n: "Claude", logo: "claude.svg" },
+  { n: "ChatGPT", logo: "chatgpt.svg" },
 ];
 
 // Cómo puedo ayudarte
