@@ -35,7 +35,6 @@ export const DATOS = [
   ["Ubicación", "Managua, Nicaragua"],
   ["Experiencia", "Más de 5 años en ventas digitales y e-commerce"],
   ["Canales", "WhatsApp, redes sociales y llamadas"],
-  ["Idiomas", "Español (nativo) · Inglés (básico)"],
 ];
 
 // Qué hago
