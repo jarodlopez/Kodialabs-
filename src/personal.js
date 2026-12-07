@@ -40,9 +40,9 @@ export const DATOS = [
 
 // Qué hago
 export const AREAS = [
-  { t: "Ventas", d: "Prospecto, califico y doy seguimiento a clientes. Manejo objeciones y cierro ventas por WhatsApp, redes y llamadas, y cuido la relación después de la venta.", p: ["Ventas consultivas", "Prospección de leads", "Manejo de objeciones", "Cierre de ventas", "Atención postventa"] },
-  { t: "Imagen", d: "Fotografía y video bien dirigidos: retratos para personas y contenido para marcas, redes y campañas.", p: ["Fotografía", "Video", "Retratos", "Contenido para marcas"] },
-  { t: "Tecnología", d: "Páginas web, tiendas online, catálogos y CRM a medida para que tu negocio tenga un lugar propio donde vender y dar seguimiento a sus clientes.", p: ["Páginas web", "Tiendas online", "Catálogos", "CRM a medida"] },
+  { t: "Ventas", d: "Desarrollo y ejecuto estrategias comerciales para adquirir, convertir y fidelizar clientes. Gestiono el ciclo de ventas de principio a fin, desde la prospección hasta el cierre y el seguimiento postventa, con comunicación multicanal y relaciones comerciales sostenibles.", p: ["Ventas consultivas", "Desarrollo de negocios", "Prospección de leads", "Gestión de pipeline", "Negociación", "Manejo de objeciones", "Cierre de ventas", "Fidelización de clientes"] },
+  { t: "Imagen", d: "Desarrollo comunicación visual para fortalecer la identidad de marca, elevar la percepción de valor y conectar con las audiencias. Integro dirección creativa, fotografía y producción audiovisual para crear contenido estratégico que potencia la presencia digital de cada marca.", p: ["Dirección creativa", "Fotografía comercial", "Producción audiovisual", "Retrato", "Contenido para marcas", "Storytelling visual", "Contenido para redes", "Producción para campañas"] },
+  { t: "Tecnología", d: "Diseño y desarrollo soluciones tecnológicas para digitalizar operaciones, optimizar procesos comerciales y escalar negocios. Integro desarrollo web, e-commerce y CRM para construir ecosistemas digitales a medida, donde cada empresa centraliza su presencia, gestiona oportunidades y convierte interacciones en ventas.", p: ["Desarrollo web", "E-commerce", "Catálogos interactivos", "CRM personalizado", "Automatización de procesos", "Integración de herramientas", "Optimización de flujos comerciales"] },
 ];
 export const HERRAMIENTAS = ["HubSpot", "Atomchat", "Ucontac", "WhatsApp", "Astro", "Firebase", "Vercel", "GitHub"];
 
