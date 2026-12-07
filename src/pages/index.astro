@@ -13,8 +13,6 @@ const FAQ = [
   ["¿Cuánto cuesta una sesión de fotos o una página web en Managua?", `Los precios son cerrados y en dólares: fotografía para personas desde $${desde("personas")}, para empresas desde $${desde("empresas")} y desarrollo web desde $${desde("digital")}. Cada paquete detalla lo que incluye.`],
   ["¿Cómo reservo y cómo pago?", "Elige tu paquete o haz el diagnóstico, te escribimos por WhatsApp para confirmar fecha y reservas con un anticipo del 50%. El resto se paga el día de la sesión. Puedes pagar en dólares o en córdobas al tipo de cambio oficial del día."],
   ["¿Cuánto tardan en entregar?", "Depende del paquete (los de entrada se entregan en 3 días) y lo acordamos por escrito antes de empezar."],
-  ["¿Y si no me convencen las fotos?", "Incluimos una ronda de ajustes de edición para que quedes conforme."],
-  ["¿Puedo cambiar de paquete después?", "Sí, puedes subir de paquete hasta antes de la sesión pagando solo la diferencia."],
   ["¿Dónde trabajan?", "En Managua, Nicaragua. Si necesitas la sesión fuera de la ciudad, cotizamos los viáticos aparte."],
 ];
 ---
@@ -33,17 +31,6 @@ const FAQ = [
 
   <section id="servicios" style="padding-top:20px">
     <div class="wrap">
-      <div class="orb" aria-hidden="true">
-        <div class="glow lime" style="width:70%;height:60%;left:15%;top:24%;opacity:.5"></div>
-        <i class="ring"></i><i class="ring b"></i>
-        <Ico name="star" style="--x:50%;--y:52%;--w:30%;--r:-4deg;--t:7s" />
-        <Ico name="camera" style="--x:22%;--y:22%;--w:20%;--r:-8deg;--t:6s;--dl:-1s" />
-        <Ico name="video" style="--x:78%;--y:24%;--w:19%;--r:6deg;--t:6.5s;--dl:-3s" />
-        <Ico name="chart" style="--x:9%;--y:58%;--w:14%;--r:-6deg;--t:5.5s;--dl:-2s" />
-        <Ico name="layers" style="--x:92%;--y:60%;--w:14%;--r:8deg;--t:7s;--dl:-4s" />
-        <Ico name="cart" style="--x:25%;--y:86%;--w:18%;--r:5deg;--t:6.2s;--dl:-.5s" />
-        <Ico name="megaphone" style="--x:75%;--y:88%;--w:16%;--r:-7deg;--t:5.8s;--dl:-2.5s" />
-      </div>
       <h2>¿Qué necesitas hoy?</h2>
       <div class="tiles">
         {ORDER.map((k) => {
@@ -57,12 +44,7 @@ const FAQ = [
           );
         })}
       </div>
-    </div>
-  </section>
-
-  <section style="padding-top:0">
-    <div class="wrap">
-      <h2>Agencia creativa en Managua, Nicaragua</h2>
+      <h3 class="kwh">Agencia creativa en Managua, Nicaragua</h3>
       <p class="kwp">Somos una agencia de fotografía, video y desarrollo web con base en Managua. Trabajamos con negocios y personas de Nicaragua, con precio cerrado y fecha de entrega por escrito.</p>
       <ul class="kw">{ORDER.map((k) => <li><a href={`/${k}`}>{SEO[k] ? SEO[k].anchor : S[k].label}</a></li>)}</ul>
     </div>
@@ -125,15 +107,6 @@ const FAQ = [
       </div>
     </section>
   )}
-
-  <section>
-    <div class="wrap">
-      <div class="band">
-        <div><h2>¿No sabes cuál elegir?</h2><p>Responde 4 preguntas y te armamos la oferta que encaja con tu situación. Toma menos de un minuto.</p></div>
-        <a class="btn" href="/diagnostico">Empezar ahora</a>
-      </div>
-    </div>
-  </section>
 
   <section>
     <div class="wrap">
