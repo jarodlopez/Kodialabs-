@@ -28,6 +28,8 @@ export const HERRAMIENTAS = [
   { n: "GitHub", logo: "github.svg" },
   { n: "Vercel", logo: "vercel.svg" },
   { n: "Google Analytics", logo: "googleanalytics.svg" },
+  { n: "Claude", logo: "claude.svg" },
+  { n: "ChatGPT", logo: "chatgpt.svg" },
 ];
 export const wa = (t) => WA + "?text=" + encodeURIComponent(t);
 
