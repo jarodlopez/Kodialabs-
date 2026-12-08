@@ -12,12 +12,33 @@ import { YO } from "../../personal.js";
   imageAlt="Portafolio de Jarod López"
 >
   <div class="pp">
-    <a class="back" href="/jarod">← Volver a mi página</a>
+    <a class="back" id="volver" href="/jarod">← Volver a mi página</a>
     <h1>Portafolio</h1>
     <Portafolio completo />
     <footer class="pie">© 2026 {YO.nombreCompleto} · {YO.ubicacion} · <a href="/">Conocer kodialabs</a></footer>
   </div>
 </Base>
+
+<script>
+  // «Volver» regresa a la página desde la que llegaste (home, un servicio o /jarod). Si abriste el portafolio directo, va a /jarod
+  // (o al servicio, si el enlace trae ?seg=).
+  const a = document.getElementById("volver");
+  if (a) {
+    let ruta = "";
+    try { const r = new URL(document.referrer); if (r.origin === location.origin && r.pathname !== location.pathname) ruta = r.pathname; } catch (_) {}
+    const seg = new URLSearchParams(location.search).get("seg");
+    if (ruta) {
+      const N = { "/": "al inicio", "/empresas": "a Empresas", "/personas": "a Personas", "/digital": "a Web y sistemas" };
+      const nombre = N[ruta] || (ruta.startsWith("/jarod") ? "a mi página" : "atrás");
+      a.textContent = "← Volver " + nombre;
+      a.href = ruta;
+      a.addEventListener("click", (e) => { if (history.length > 1) { e.preventDefault(); history.back(); } });
+    } else if (/^[a-z]+$/.test(seg || "")) {
+      a.href = "/" + seg;
+      a.textContent = "← Volver";
+    }
+  }
+</script>
 
 <style>
   .pp{overflow-x:clip;max-width:1080px;margin:0 auto;padding:40px 22px calc(48px + env(safe-area-inset-bottom,0px));position:relative;z-index:1}
