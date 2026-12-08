@@ -22,6 +22,23 @@ Sin UTM, Google Analytics solo ve el sitio desde donde se hizo clic (`l.instagra
 | Campaña de Web y sistemas | `https://kodialabs-chi.vercel.app/digital?utm_source=instagram&utm_medium=anuncio&utm_campaign=web-y-sistemas` |
 | Firma de correo | `https://kodialabs-chi.vercel.app/?utm_source=correo&utm_medium=firma&utm_campaign=kodialabs` |
 
+## Enlaces cortos automáticos (`vercel.json`)
+
+Para no pegar enlaces largos, `vercel.json` redirige estos atajos a la página correcta con las UTM ya puestas. Pega el atajo en la bio o en el sticker y listo:
+
+| Atajo | Lleva a | Se mide como |
+|---|---|---|
+| `https://kodialabs-chi.vercel.app/ig` | /jarod | instagram / bio (campaña jarod) |
+| `/ig-historia` | /jarod | instagram / historia |
+| `/in` | /jarod | linkedin / bio |
+| `/ig-kodia` | inicio | instagram / bio (campaña kodialabs) |
+| `/fb` | inicio | facebook / post |
+| `/wa` | inicio | whatsapp / estado |
+| `/firma` | inicio | correo / firma |
+| `/web` | /digital | instagram / anuncio (campaña web-y-sistemas) |
+
+Si cambias una UTM, edítala en `vercel.json` y los enlaces ya publicados siguen funcionando. Los redirects son temporales (307) para poder cambiarlos. Para uno nuevo, añade otra entrada en `redirects`.
+
 ## Qué hace el sitio con ellas
 
 - Al entrar con UTM, `Base.astro` las guarda en el navegador (`localStorage`, clave `kl_attr`, 30 días) junto con la referencia y la página de entrada. Si llega otra UTM, reemplaza a la anterior.

@@ -1,0 +1,12 @@
+{
+  "redirects": [
+    { "source": "/ig", "destination": "/jarod?utm_source=instagram&utm_medium=bio&utm_campaign=jarod", "permanent": false },
+    { "source": "/ig-historia", "destination": "/jarod?utm_source=instagram&utm_medium=historia&utm_campaign=jarod", "permanent": false },
+    { "source": "/in", "destination": "/jarod?utm_source=linkedin&utm_medium=bio&utm_campaign=jarod", "permanent": false },
+    { "source": "/ig-kodia", "destination": "/?utm_source=instagram&utm_medium=bio&utm_campaign=kodialabs", "permanent": false },
+    { "source": "/fb", "destination": "/?utm_source=facebook&utm_medium=post&utm_campaign=kodialabs", "permanent": false },
+    { "source": "/wa", "destination": "/?utm_source=whatsapp&utm_medium=estado&utm_campaign=kodialabs", "permanent": false },
+    { "source": "/firma", "destination": "/?utm_source=correo&utm_medium=firma&utm_campaign=kodialabs", "permanent": false },
+    { "source": "/web", "destination": "/digital?utm_source=instagram&utm_medium=anuncio&utm_campaign=web-y-sistemas", "permanent": false }
+  ]
+}
