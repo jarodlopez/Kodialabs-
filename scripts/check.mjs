@@ -48,6 +48,7 @@ if (!fallos.length) {
   if (existsSync(join(D, "sitemap.xml"))) {
     const sm = leer("sitemap.xml");
     ORDER.forEach((s) => ok(sm.includes(`/${s}`), `sitemap sin /${s}`));
+    ["/jarod", "/jarod/portafolio"].forEach((u) => ok(sm.includes(`${u}</loc>`), `sitemap sin ${u}`));
     for (const m of sm.matchAll(/<loc>https?:\/\/[^/]+(\/[^<]*)<\/loc>/g)) ok(existe(m[1]), `sitemap apunta a una página que no existe: ${m[1]}`);
   } else fallos.push("Falta sitemap.xml");
   ok(existsSync(join(D, "robots.txt")), "Falta robots.txt");

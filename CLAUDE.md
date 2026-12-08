@@ -10,13 +10,13 @@ Comandos: `npm run dev` · `npm run build` (salida en `dist/`) · `npm run previ
 |---|---|
 | `src/data.js` | **Fuente única de contenido**: WhatsApp (`WA`), GA4 (`GA_ID`), `LEAD_URL`, `ORDER`, `S` (segmentos y paquetes), `ADD`, `PT`, `RUSH`, `EARLY`, helper `wa(texto)`. |
 | `src/personal.js` | Contenido de la página personal `/jarod` (landing tipo linktree de Jarod): quién es, qué hace, cómo ayuda y enlaces. |
-| `src/pages/jarod.astro` | Página `/jarod` (usa `<Base bare>` y su propio `<style>` con alcance de página). Aún no está en el sitemap. |
+| `src/pages/jarod.astro` | Página `/jarod` (usa `<Base bare>` y su propio `<style>` con alcance de página). Está en el sitemap, igual que `/jarod/portafolio`. |
 | `src/seo.js` | `SITE`, `SEO` (título/desc por segmento), JSON-LD: `negocio`, `crumbs()`, `faq()`. |
 | `src/layouts/Base.astro` | Layout único: `<head>` (meta, OG, Twitter, canonical, robots, JSON-LD, GA), nav, footer, barra fija y botón de chat. El **CSS global** está en `src/styles/base.css` y los scripts en línea (`attr`, `track`, `rv`, `rv-init`, `wa`) en `src/scripts/*.js`, que el layout inserta tal cual con `?raw` + `set:html` (siguen siendo en línea, con el mismo orden y tiempo de carga). |
 | `src/pages/index.astro` | Home: hero, tarjetas de servicios, galería, historia, FAQ (array `FAQ` en el frontmatter), cierre. |
 | `src/pages/[seg].astro` | Una página por segmento de `ORDER` (`/empresas`, `/personas`, `/digital`), con paquetes, pasos y JSON-LD de servicio/ofertas. |
 | `src/pages/diagnostico/[...seg].astro` | Quiz (`/diagnostico` y `/diagnostico/<seg>`). Es `noindex`. |
-| `src/pages/sitemap.xml.js` | Genera `/sitemap.xml` en el build desde `ORDER`, con `lastmod` = fecha del build. |
+| `src/pages/sitemap.xml.js` | Genera `/sitemap.xml` en el build desde `ORDER` más `/jarod` y `/jarod/portafolio` (prioridad 0.6), con `lastmod` = fecha del build. |
 | `src/quiz.js` | Lógica del quiz: `result()` (recomienda paquete), `pdf()` (jsPDF, import dinámico), formulario de lead, envío a `LEAD_URL`, `initQuiz()`. |
 | `docs/` | `LEADS.md` (instalar la hoja de leads) y `leads-apps-script.gs` (código para pegar en Google Apps Script). No se publica. |
 | `src/styles/` | `base.css` (global del sitio), `portafolio.css` (prefijo `.pt-`) y `admin.css` (panel). |
