@@ -71,6 +71,13 @@ const { completo = false } = Astro.props;
   .pt-pc .pt-cv{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;display:block;background:#101012}
   .pt-pc .pt-ph{aspect-ratio:16/10;display:grid;place-items:center;font:700 3rem var(--display);color:var(--lime);background:#101012}
   .pt-pc .pt-bd{padding:14px 16px 16px;display:block}
+  .pt-fv{width:22px;height:22px;border-radius:6px;object-fit:cover;flex:none;background:#101012}
+  .pt-pc b{display:flex;align-items:center;gap:8px}
+  .pt-bf h3{display:flex;align-items:center;gap:10px}.pt-bf h3 .pt-fv{width:32px;height:32px;border-radius:8px}
+  .pt-i .pt-fv{width:24px;height:24px;filter:none;border-radius:6px}
+  .pt-ip{position:relative}.pt-ip>img{height:100%;width:auto;aspect-ratio:16/10;object-fit:cover;object-position:top}
+  .pt-ib{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:8px;padding:30px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.88));color:#fff;font:600 .95rem var(--display);text-align:left}
+  .pt-ib em{font-style:normal;font-weight:400;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--lime);margin-left:auto}
   .pt-tp{display:block;font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--lime)}
   .pt-pc b{display:block;margin:5px 0 4px;font:600 1.2rem var(--display);letter-spacing:-.02em}
   .pt-pc .pt-rs{display:block;color:var(--muted);font-size:.9rem;line-height:1.45}
@@ -120,6 +127,7 @@ const { completo = false } = Astro.props;
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const root = document.getElementById("portafolio");
   const ev = (n, p) => { try { window.gtag && window.gtag("event", n, p); } catch (_) {} };
+  const ico = (p) => (p.icono ? `<img class="pt-fv" src="${esc(p.icono)}" alt="" width="22" height="22" />` : "");
   const seguro = (u) => (/^https?:\/\//i.test(u || "") ? u : "");
 
   async function init() {
@@ -143,8 +151,9 @@ const { completo = false } = Astro.props;
       : null;
     const reveal = (el) => (io ? io.observe(el) : el.classList.add("in"));
 
+    let abrirP = () => {};
     if (ps.length) proyectos(ps);
-    if (gs.length) fotos(gs);
+    if (gs.length || (!completo && ps.length)) fotos(gs);
 
     root.hidden = false;
     const cta = root.querySelector(".pt-cta");
@@ -181,19 +190,20 @@ const { completo = false } = Astro.props;
         const f = (p.fotos || [])[0];
         return `<button type="button" class="pt-pc" data-p="${todos.indexOf(p)}" data-t="${esc((p.tipo || "").trim())}">` +
           (f ? `<img class="pt-cv" src="${esc(thumb(f.u, 720))}" data-o="${esc(f.u)}" alt="${esc(p.nombre)}" loading="lazy" decoding="async" />` : `<span class="pt-ph">${esc(p.nombre.charAt(0))}</span>`) +
-          `<span class="pt-bd">${p.tipo ? `<span class="pt-tp">${esc(p.tipo)}</span>` : ""}<b>${esc(p.nombre)}</b>${p.resumen ? `<span class="pt-rs">${esc(p.resumen)}</span>` : ""}</span></button>`;
+          `<span class="pt-bd">${p.tipo ? `<span class="pt-tp">${esc(p.tipo)}</span>` : ""}<b>${ico(p)}${esc(p.nombre)}</b>${p.resumen ? `<span class="pt-rs">${esc(p.resumen)}</span>` : ""}</span></button>`;
       }).join("");
-      box.hidden = false;
-      box.querySelectorAll(".pt-pc").forEach(reveal);
+      box.hidden = !completo;
+      if (!completo) box.innerHTML = "";
+      if (completo) box.querySelectorAll(".pt-pc").forEach(reveal);
 
       const fi = root.querySelector(".pt-fi"), fb = fi.querySelector(".pt-fb");
       const lis = (a) => (Array.isArray(a) ? a : []).filter(Boolean);
-      const abrir = (p) => {
+      const abrir = abrirP = (p) => {
         const fs = lis(p.fotos), url = seguro(p.url), hice = lis(p.hice), tools = lis(p.tools);
         fb.innerHTML =
           (fs.length ? `<img class="pt-mi" src="${esc(thumb(fs[0].u, 1400))}" data-o="${esc(fs[0].u)}" alt="${esc(p.nombre)}" />` : "") +
           (fs.length > 1 ? `<div class="pt-th">${fs.map((f, i) => `<button type="button" class="${i ? "" : "on"}" data-k="${i}" aria-label="Captura ${i + 1}"><img src="${esc(thumb(f.u, 200))}" data-o="${esc(f.u)}" alt="" /></button>`).join("")}</div>` : "") +
-          `<div class="pt-bf">${p.tipo ? `<span class="pt-tp">${esc(p.tipo)}</span>` : ""}<h3>${esc(p.nombre)}</h3>` +
+          `<div class="pt-bf">${p.tipo ? `<span class="pt-tp">${esc(p.tipo)}</span>` : ""}<h3>${ico(p)}${esc(p.nombre)}</h3>` +
           (p.resumen ? `<p>${esc(p.resumen)}</p>` : "") +
           (tools.length ? `<div class="pt-tools" style="margin-top:12px">${tools.map((t) => `<span>${esc(t)}</span>`).join("")}</div>` : "") +
           (p.reto ? `<h4>Reto</h4><p>${esc(p.reto)}</p>` : "") +
@@ -228,19 +238,35 @@ const { completo = false } = Astro.props;
     // ---------- Galerías de fotos ----------
     function fotos(gl) {
       let gs = gl;
-      // Vista corta: una sola fila con las primeras fotos de cada galería, intercaladas (máx. 12).
+      // Vista corta: una sola fila con los 3 sitios destacados y las primeras fotos de cada galería, intercaladas.
       if (!completo) {
-        const mix = [];
-        for (let r = 0; mix.length < 12 && gs.some((g) => g.fotos[r]); r++) {
-          gs.forEach((g) => { if (g.fotos[r] && mix.length < 12) mix.push({ ...g.fotos[r], g: g.nombre }); });
+        const fot = [];
+        for (let r = 0; fot.length < 12 && gs.some((g) => g.fotos[r]); r++) {
+          gs.forEach((g) => { if (g.fotos[r] && fot.length < 12) fot.push({ ...g.fotos[r], g: g.nombre }); });
         }
+        const dest = ps.filter((p) => p.dest);
+        const sitios = (dest.length ? dest : ps).slice(0, 3).map((p) => ({ pi: ps.indexOf(p), p }));
+        const mix = [];
+        const paso = Math.max(1, Math.floor(fot.length / (sitios.length || 1)) || 1);
+        let k = 0;
+        sitios.forEach((x, i) => { mix.push(x); for (let j = 0; j < paso && k < fot.length; j++) mix.push(fot[k++]); });
+        while (k < fot.length) mix.push(fot[k++]);
+        let n = 0; mix.forEach((x) => { if (!x.p) x._k = n++; });
         gs = [{ nombre: "Portafolio", fotos: mix, vista: true }];
       }
 
-      const item = (f, gi, i, dup) =>
-        `<button type="button" class="pt-i${dup ? " pt-dup" : ""}" data-g="${gi}" data-i="${i}"${dup ? ' tabindex="-1" aria-hidden="true"' : ""}>` +
-        `<img src="${esc(thumb(f.u, 640))}" data-o="${esc(f.u)}" alt="${dup ? "" : esc(f.t || f.g || gs[gi].nombre)}" loading="lazy" decoding="async"` +
-        (f.w && f.h ? ` width="${+f.w}" height="${+f.h}" style="aspect-ratio:${+f.w}/${+f.h}"` : "") + " /></button>";
+      const item = (f, gi, i, dup) => {
+        const a = dup ? ' tabindex="-1" aria-hidden="true"' : "";
+        if (f.p) {
+          const q = f.p, c = (q.fotos || [])[0];
+          return `<button type="button" class="pt-i pt-ip${dup ? " pt-dup" : ""}" data-pr="${f.pi}"${a}>` +
+            (c ? `<img src="${esc(thumb(c.u, 720))}" data-o="${esc(c.u)}" alt="${dup ? "" : esc(q.nombre)}" loading="lazy" decoding="async" />` : "") +
+            `<span class="pt-ib">${ico(q)}${esc(q.nombre)}${q.tipo ? `<em>${esc(q.tipo)}</em>` : ""}</span></button>`;
+        }
+        return `<button type="button" class="pt-i${dup ? " pt-dup" : ""}" data-g="${gi}" data-i="${f._k ?? i}"${a}>` +
+          `<img src="${esc(thumb(f.u, 640))}" data-o="${esc(f.u)}" alt="${dup ? "" : esc(f.t || f.g || gs[gi].nombre)}" loading="lazy" decoding="async"` +
+          (f.w && f.h ? ` width="${+f.w}" height="${+f.h}" style="aspect-ratio:${+f.w}/${+f.h}"` : "") + " /></button>";
+      };
 
       root.querySelector(".pt-list").innerHTML = gs.map((g, gi) => {
         const n = g.fotos.length;
@@ -263,7 +289,7 @@ const { completo = false } = Astro.props;
       const cap = lb.querySelector(".pt-cap");
       let cg = 0, ci = 0;
       const show = (gi, i) => {
-        const fs = gs[gi].fotos;
+        const fs = gs[gi].fotos.filter((x) => !x.p);
         cg = gi; ci = (i + fs.length) % fs.length;
         const f = fs[ci], nom = f.g || gs[gi].nombre;
         im.dataset.o = f.u;
@@ -275,6 +301,7 @@ const { completo = false } = Astro.props;
       root.querySelector(".pt-list").addEventListener("click", (e) => {
         const b = e.target.closest(".pt-i");
         if (!b) return;
+        if (b.dataset.pr !== undefined) { abrirP(ps[+b.dataset.pr]); return; }
         show(+b.dataset.g, +b.dataset.i);
         if (!lb.open) lb.showModal();
         ev("ver_galeria", { galeria: gs[+b.dataset.g].fotos[+b.dataset.i].g || gs[+b.dataset.g].nombre });
