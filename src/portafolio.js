@@ -8,7 +8,32 @@ export const IMGBB_KEY = "B922654effe3a1ab5ac85cc4c23f97b8";
 export const DOC = "settings/store";
 
 // Miniatura optimizada (WebP) vía wsrv.nl, como en Kodiashop. Si falla, la página usa la URL original.
-export const thumb = (u, w) => `https://wsrv.nl/?url=${encodeURIComponent(u)}&w=${w}&output=webp&q=82`;
+export const thumb = (u, w) => u.startsWith("/") ? u : `https://wsrv.nl/?url=${encodeURIComponent(u)}&w=${w}&output=webp&q=82`;
+
+// Proyectos que se muestran mientras no haya ninguno guardado en Firestore (desde /jarod/admin).
+// En cuanto guardes el primero desde el panel, estos dejan de mostrarse y manda lo del panel.
+// Solo datos reales (sin cifras inventadas). Las portadas están en public/proyectos/.
+const f1 = (n) => [{ u: `/proyectos/${n}.jpg`, t: "", w: 1280, h: 800 }];
+export const PROYECTOS_BASE = [
+  { id: "kura", nombre: "Kura Studio", tipo: "Tienda online", dest: true, url: "https://kura-studionic.vercel.app", fotos: f1("kura"),
+    resumen: "Tienda de ropa streetwear con colecciones, checkout y panel de administración.",
+    tools: ["React", "Firebase Firestore", "Tailwind", "Vercel"],
+    reto: "Una tienda con identidad de marca fuerte (streetwear, anime) y lanzamientos por colección.",
+    hice: ["Diseño visual propio: neón, tipografía condensada y colecciones por filtro.", "Búsqueda, carrito y checkout con página de producto.", "Panel de administración y página «Cómo comprar».", "Chat de ayuda en la tienda."],
+    resultado: "Tienda en línea funcionando, con checkout y panel propio." },
+  { id: "kodiashop", nombre: "Kodiashop", tipo: "Tienda online", dest: true, url: "https://kodiashopnicaragua.vercel.app/", fotos: f1("kodiashop"),
+    resumen: "Tienda de tecnología y hogar con carrito, envíos a toda Nicaragua y pedido por WhatsApp.",
+    tools: ["Firebase Firestore", "Vercel", "ImgBB", "WhatsApp"],
+    reto: "Vender productos variados sin pasarela de pago, confirmando cada pedido con el cliente antes de cobrar.",
+    hice: ["Catálogo con categorías, banner de novedades y carrito.", "Panel de administración para productos y ajustes de la tienda.", "Pedido que llega armado a WhatsApp con el detalle del carrito.", "Fotos subidas desde el panel."],
+    resultado: "Tienda funcionando en producción con panel propio." },
+  { id: "kodialabs", nombre: "kodialabs", tipo: "Sitio web", dest: true, url: "https://kodialabs-chi.vercel.app", fotos: f1("kodialabs"),
+    resumen: "Agencia creativa con servicios, quiz de diagnóstico y SEO local para Nicaragua.",
+    tools: ["Astro", "Vercel", "Google Analytics 4", "Google Sheets"],
+    reto: "Presentar fotografía, video y tecnología en un solo sitio claro y que convierta visitas en conversaciones de WhatsApp.",
+    hice: ["Diseño y desarrollo del sitio estático en Astro, con contenido en español.", "Quiz de diagnóstico que recomienda un paquete y genera un PDF.", "Captura de leads a Google Sheets y medición de eventos con GA4.", "SEO local: datos estructurados, sitemap y páginas por servicio."],
+    resultado: "En línea, midiendo clics a WhatsApp y leads." },
+];
 
 const fromValue = (v) => {
   if (!v) return null;
@@ -30,11 +55,11 @@ const fromFields = (f) => { const o = {}; for (const k in f) o[k] = fromValue(f[
 export async function leer() {
   const url = `https://firestore.googleapis.com/v1/projects/${FB.projectId}/databases/(default)/documents/${DOC}?key=${FB.apiKey}`;
   const r = await fetch(url);
-  if (r.status === 404) return { galerias: [], proyectos: [] };
+  if (r.status === 404) return { galerias: [], proyectos: PROYECTOS_BASE };
   if (!r.ok) throw new Error("portafolio " + r.status);
   const j = await r.json();
   const d = fromFields(j.fields || {});
-  return { galerias: Array.isArray(d.portafolio) ? d.portafolio : [], proyectos: Array.isArray(d.proyectos) ? d.proyectos : [] };
+  return { galerias: Array.isArray(d.portafolio) ? d.portafolio : [], proyectos: Array.isArray(d.proyectos) && d.proyectos.length ? d.proyectos : PROYECTOS_BASE };
 }
 
 export async function galerias() { return (await leer()).galerias; }

@@ -115,7 +115,7 @@ const { completo = false } = Astro.props;
 </style>
 
 <script>
-  import { leer, thumb } from "../portafolio.js";
+  import { leer, thumb, PROYECTOS_BASE } from "../portafolio.js";
 
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const root = document.getElementById("portafolio");
@@ -126,7 +126,7 @@ const { completo = false } = Astro.props;
     if (!root) return;
     const completo = root.dataset.modo === "completo";
     let gs = [], ps = [];
-    try { const d = await leer(); gs = d.galerias; ps = d.proyectos; } catch (e) {}
+    try { const d = await leer(); gs = d.galerias; ps = d.proyectos; } catch (e) { ps = PROYECTOS_BASE; }
     gs = gs.filter((g) => g && Array.isArray(g.fotos) && g.fotos.length);
     ps = ps.filter((p) => p && p.nombre);
     if (!gs.length && !ps.length) {

@@ -18,6 +18,8 @@ No hay nada que configurar: usa lo que ya tiene Kodiashop.
 
 `proyectos: [{ id, nombre, tipo, resumen, url, tools: [texto], reto, hice: [texto], resultado, dest, fotos: [{ u, t, w, h }] }]`. La primera imagen es la portada; las demás son capturas dentro de la ficha. El filtro por tipo aparece solo si hay 2 o más tipos distintos. En «Resultado» pon solo datos reales.
 
+Mientras no guardes ningún proyecto en el panel, el sitio muestra 3 incluidos en el código (Kura Studio, Kodiashop y kodialabs, en `src/portafolio.js`, con portadas en `public/proyectos/`). Al guardar el primero desde el panel, mandan los del panel: si quieres conservar esos 3, créalos también ahí.
+
 ## Usar el panel
 
 1. Entra a `https://kodialabs-chi.vercel.app/jarod/admin` con tu correo y contraseña.
