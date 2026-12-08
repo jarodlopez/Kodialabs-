@@ -3,6 +3,8 @@ const { cfg, DOC, IMGBB_KEY, segs } = window.__ADM;
     const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
     const app = $("#app");
     let gs = [], ps = [], unsub = null;
+    // Tarjetas abiertas y cuántas fotos se ven en cada una (todo empieza cerrado para que el panel no crezca sin fin).
+    const abiertas = new Set(), vistas = {}, PAG = 24;
 
     function aviso(t, tipo, ms) {
       const d = document.createElement("div");
@@ -68,32 +70,37 @@ const { cfg, DOC, IMGBB_KEY, segs } = window.__ADM;
       const segsHtml = (it, attr) => '<div class="segs"><span>Aparece en:</span>' + segs.map(([k, n]) => '<label><input type="checkbox" ' + attr + '="' + k + '"' + ((it.seg || []).includes(k) ? " checked" : "") + "> " + esc(n) + "</label>").join("") + "</div>";
       const alternar = (it, k, on) => { const a = new Set(it.seg || []); on ? a.add(k) : a.delete(k); it.seg = [...a]; };
 
+      const peq = (fs) => fs.slice(0, 4).map((f) => '<img src="' + esc(f.u) + '" alt="" loading="lazy">').join("");
+      const cab = (id, n, fs, unidad) => '<button class="b s tg" type="button" data-tg aria-expanded="' + abiertas.has(id) + '" aria-label="' + (abiertas.has(id) ? "Cerrar" : "Abrir") + '">' + (abiertas.has(id) ? "▾" : "▸") + "</button>";
+      const resumen = (id, fs, unidad) => abiertas.has(id) ? "" : '<div class="res"><span>' + fs.length + " " + unidad + (fs.length === 1 ? "" : "s") + '</span><span class="mini">' + peq(fs) + "</span></div>";
+      const mas = (id, n) => n > (vistas[id] || PAG) ? '<div class="mas"><button class="b s" type="button" data-more>Ver más (' + (n - (vistas[id] || PAG)) + " restantes)</button></div>" : "";
+
       const tarjeta = (g, gi) => {
         const fs = g.fotos || [];
         return '<section class="card" data-id="' + esc(g.id) + '">' +
-          '<div class="gh"><input class="in" data-f="nombre" value="' + esc(g.nombre) + '" maxlength="60" aria-label="Nombre de la galería">' +
+          '<div class="gh">' + cab(g.id) + '<input class="in" data-f="nombre" value="' + esc(g.nombre) + '" maxlength="60" aria-label="Nombre de la galería">' +
           '<button class="b s" data-a="gup" type="button"' + (gi === 0 ? " disabled" : "") + ' aria-label="Subir galería">↑</button>' +
           '<button class="b s" data-a="gdown" type="button"' + (gi === gs.length - 1 ? " disabled" : "") + ' aria-label="Bajar galería">↓</button>' +
-          '<button class="b s d" data-a="gdel" type="button">Borrar galería</button></div>' +
-          '<input class="in" data-f="desc" value="' + esc(g.desc || "") + '" maxlength="160" placeholder="Descripción corta (opcional)" aria-label="Descripción">' +
+          '<button class="b s d" data-a="gdel" type="button">Borrar galería</button></div>' + resumen(g.id, fs, "foto") +
+          (abiertas.has(g.id) ? '<div class="cb"><input class="in" data-f="desc" value="' + esc(g.desc || "") + '" maxlength="160" placeholder="Descripción corta (opcional)" aria-label="Descripción">' +
           '<input class="in" data-f="cat" list="cats" value="' + esc(g.cat || "") + '" maxlength="40" placeholder="Categoría (Empresas, Eventos, Quince años…)" aria-label="Categoría" style="margin-top:8px">' + segsHtml(g, "data-gs") +
           '<p class="sub">' + fs.length + (fs.length === 1 ? " foto" : " fotos") + '. En la página se muestran en el orden de aquí.</p>' +
           '<label class="drop" data-drop><span><b>Subir fotos</b></span><span>Toca o arrastra varias a la vez (JPG, PNG, WebP)</span><input type="file" accept="image/*" multiple data-a="subir"></label>' +
-          '<div class="fotos">' + fs.map((f, i) =>
+          '<div class="fotos">' + fs.slice(0, vistas[g.id] || PAG).map((f, i) =>
             '<div class="f" data-i="' + i + '"><img src="' + esc(f.u) + '" alt="" loading="lazy">' +
             '<input class="in" data-ft value="' + esc(f.t || "") + '" maxlength="80" placeholder="Nombre de la foto" aria-label="Nombre de la foto">' +
             '<div class="ac"><button type="button" data-a="fl" aria-label="Mover antes"' + (i === 0 ? " disabled" : "") + '>←</button><button type="button" data-a="fr" aria-label="Mover después"' + (i === fs.length - 1 ? " disabled" : "") + '>→</button><button type="button" class="x" data-a="fx" aria-label="Quitar foto">✕</button></div></div>'
-          ).join("") + '</div></section>';
+          ).join("") + '</div>' + mas(g.id, fs.length) + '</div>' : "") + '</section>';
       };
 
       const proyecto = (p, pi) => {
         const fs = p.fotos || [];
         return '<section class="card" data-pid="' + esc(p.id) + '">' +
-          '<div class="gh"><input class="in" data-pf="nombre" value="' + esc(p.nombre) + '" maxlength="60" aria-label="Nombre del proyecto">' +
+          '<div class="gh">' + cab(p.id) + '<input class="in" data-pf="nombre" value="' + esc(p.nombre) + '" maxlength="60" aria-label="Nombre del proyecto">' +
           '<button class="b s" data-pa="up" type="button"' + (pi === 0 ? " disabled" : "") + ' aria-label="Subir proyecto">↑</button>' +
           '<button class="b s" data-pa="down" type="button"' + (pi === ps.length - 1 ? " disabled" : "") + ' aria-label="Bajar proyecto">↓</button>' +
-          '<button class="b s d" data-pa="del" type="button">Borrar proyecto</button></div>' +
-          '<div class="cols"><input class="in" data-pf="tipo" list="tipos" value="' + esc(p.tipo || "") + '" maxlength="30" placeholder="Tipo (Tienda online, Sitio web…)" aria-label="Tipo">' +
+          '<button class="b s d" data-pa="del" type="button">Borrar proyecto</button></div>' + resumen(p.id, fs, "captura") +
+          (abiertas.has(p.id) ? '<div class="cb"><div class="cols"><input class="in" data-pf="tipo" list="tipos" value="' + esc(p.tipo || "") + '" maxlength="30" placeholder="Tipo (Tienda online, Sitio web…)" aria-label="Tipo">' +
           '<input class="in" data-pf="url" type="url" value="' + esc(p.url || "") + '" placeholder="Enlace https://… (opcional)" aria-label="Enlace"></div>' +
           '<input class="in" data-pf="resumen" value="' + esc(p.resumen || "") + '" maxlength="160" placeholder="Resumen de una línea (se ve en la tarjeta)" aria-label="Resumen">' +
           '<input class="in" data-pf="tools" value="' + esc((p.tools || []).join(", ")) + '" placeholder="Herramientas separadas por coma (React, Firebase…)" aria-label="Herramientas">' +
@@ -104,10 +111,10 @@ const { cfg, DOC, IMGBB_KEY, segs } = window.__ADM;
           segsHtml(p, "data-ps") +
           '<p class="sub">' + fs.length + (fs.length === 1 ? " captura" : " capturas") + '. La primera es la portada.</p>' +
           '<label class="drop" data-pdrop><span><b>Subir capturas o fotos</b></span><span>Toca o arrastra varias (JPG, PNG, WebP)</span><input type="file" accept="image/*" multiple data-pa="subir"></label>' +
-          '<div class="fotos">' + fs.map((f, i) =>
+          '<div class="fotos">' + fs.slice(0, vistas[p.id] || PAG).map((f, i) =>
             '<div class="f" data-i="' + i + '"><img src="' + esc(f.u) + '" alt="" loading="lazy">' +
             '<div class="ac"><button type="button" data-pa="fl" aria-label="Mover antes"' + (i === 0 ? " disabled" : "") + '>←</button><button type="button" data-pa="fr" aria-label="Mover después"' + (i === fs.length - 1 ? " disabled" : "") + '>→</button><button type="button" class="x" data-pa="fx" aria-label="Quitar">✕</button></div></div>'
-          ).join("") + '</div></section>';
+          ).join("") + '</div>' + mas(p.id, fs.length) + '</div>' : "") + '</section>';
       };
       const datoP = (el) => { const s = el.closest("[data-pid]"); return ps.find((p) => p.id === (s && s.dataset.pid)); };
 
@@ -177,6 +184,19 @@ const { cfg, DOC, IMGBB_KEY, segs } = window.__ADM;
           }
         }
       }
+
+      // --- Abrir/cerrar tarjetas y paginar fotos ---
+      app.addEventListener("click", (e) => {
+        const t = e.target.closest("[data-tg],[data-more]");
+        if (!t) return;
+        const sec = t.closest("[data-id],[data-pid]");
+        if (!sec) return;
+        const id = sec.dataset.id || sec.dataset.pid;
+        if (t.matches("[data-tg]")) abiertas.has(id) ? abiertas.delete(id) : abiertas.add(id);
+        else vistas[id] = (vistas[id] || PAG) + PAG;
+        app.__ya = false;
+        render();
+      });
 
       // --- Eventos ---
       app.addEventListener("submit", async (e) => {

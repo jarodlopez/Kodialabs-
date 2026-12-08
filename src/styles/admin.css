@@ -43,5 +43,9 @@
     .rot{display:block;font-size:.78rem;color:var(--mu);margin:2px 0 4px;text-transform:uppercase;letter-spacing:.06em}
     .chk{display:flex;gap:8px;align-items:center;margin:2px 0 8px}.chk input{width:18px;height:18px;accent-color:var(--lime)}
     .segs{display:flex;gap:6px 16px;flex-wrap:wrap;align-items:center;margin:2px 0 10px;color:var(--mu);font-size:.88rem}.segs label{display:flex;gap:6px;align-items:center;color:var(--tx);cursor:pointer}.segs input{width:17px;height:17px;accent-color:var(--lime)}
+.tg{min-width:38px}
+.res{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--mu);font-size:.85rem}
+.mini{display:flex;gap:4px}.mini img{width:36px;height:36px;object-fit:cover;border-radius:6px;background:#000}
+.mas{text-align:center;margin-top:12px}
 .vacio{color:var(--mu);text-align:center;padding:24px}
   
