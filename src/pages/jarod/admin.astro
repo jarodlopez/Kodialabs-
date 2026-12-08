@@ -56,6 +56,11 @@ import { FB, DOC, IMGBB_KEY } from "../../portafolio.js";
     #estado{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:560px;margin:0 auto;z-index:5;display:grid;gap:6px;pointer-events:none}
     #estado div{background:#17171a;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:.9rem;box-shadow:0 8px 30px rgba(0,0,0,.6);pointer-events:auto}
     #estado .e{border-color:rgba(255,107,107,.6);color:#ffd0d0}#estado .o{border-color:rgba(199,253,28,.5)}
+    h2.sec{font-size:1.05rem;margin:26px 0 6px;color:var(--lime);text-transform:uppercase;letter-spacing:.08em}
+    .cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}@media(max-width:560px){.cols{grid-template-columns:1fr}}
+    [data-pid] .in{margin-bottom:10px}[data-pid] .gh .in{margin-bottom:0}[data-pid] textarea.in{resize:vertical;min-height:60px}
+    .rot{display:block;font-size:.78rem;color:var(--mu);margin:2px 0 4px;text-transform:uppercase;letter-spacing:.06em}
+    .chk{display:flex;gap:8px;align-items:center;margin:2px 0 8px}.chk input{width:18px;height:18px;accent-color:var(--lime)}
     .vacio{color:var(--mu);text-align:center;padding:24px}
   </style>
 </head>
@@ -73,7 +78,7 @@ import { FB, DOC, IMGBB_KEY } from "../../portafolio.js";
     const $ = (s, r = document) => r.querySelector(s);
     const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
     const app = $("#app");
-    let gs = [], unsub = null;
+    let gs = [], ps = [], unsub = null;
 
     function aviso(t, tipo, ms) {
       const d = document.createElement("div");
@@ -95,15 +100,19 @@ import { FB, DOC, IMGBB_KEY } from "../../portafolio.js";
       // Todo el portafolio vive en un campo del documento settings/store: [{ id, nombre, desc, fotos: [{ u, t, w, h }] }]
       const guardar = (arr) => ref.set({ portafolio: arr }, { merge: true }).catch((e) => { aviso(msgErr(e), "e"); throw e; });
       const clon = () => JSON.parse(JSON.stringify(gs));
+      // Los proyectos (webs, tiendas, sistemas, estrategias) van en otro campo del mismo documento:
+      // [{ id, nombre, tipo, resumen, url, tools: [texto], reto, hice: [texto], resultado, dest, fotos: [{ u, t, w, h }] }]
+      const guardarP = (arr) => ref.set({ proyectos: arr }, { merge: true }).catch((e) => { aviso(msgErr(e), "e"); throw e; });
+      const clonP = () => JSON.parse(JSON.stringify(ps));
 
       auth.onAuthStateChanged((u) => {
         if (unsub) { unsub(); unsub = null; }
         $("#who").hidden = !u;
-        if (!u) { gs = []; render(); return; }
+        if (!u) { gs = []; ps = []; app.__ya = false; render(); return; }
         $("#mail").textContent = u.email || "";
         unsub = ref.onSnapshot(
-          (s) => { const d = s.exists ? s.data() : {}; gs = Array.isArray(d.portafolio) ? d.portafolio : []; render(); },
-          (e) => { aviso(msgErr(e), "e"); gs = []; render(); }
+          (s) => { const d = s.exists ? s.data() : {}; gs = Array.isArray(d.portafolio) ? d.portafolio : []; ps = Array.isArray(d.proyectos) ? d.proyectos : []; render(); },
+          (e) => { aviso(msgErr(e), "e"); gs = []; ps = []; render(); }
         );
         render();
       });
@@ -116,7 +125,16 @@ import { FB, DOC, IMGBB_KEY } from "../../portafolio.js";
           app.innerHTML = '<form class="card login" data-a="login"><h1>Entra para administrar</h1><p>Usa la misma cuenta que el panel de Kodiashop.</p><div class="nueva"><input class="in" name="correo" type="email" autocomplete="username" placeholder="Correo" required><input class="in" name="clave" type="password" autocomplete="current-password" placeholder="Contraseña" required><button class="b p" type="submit">Entrar</button></div></form>';
           return;
         }
+        // No redibujar mientras se escribe en un campo (evita perder el cursor al llegar una actualización).
+        const ae = document.activeElement;
+        if (ae && app.contains(ae) && ae.matches("input[type=text],input:not([type]),textarea") && app.__ya) return;
+        app.__ya = true;
         app.innerHTML =
+          '<h2 class="sec">Proyectos</h2><p class="sub">Webs, tiendas, sistemas y estrategias. Se ven como tarjetas con su ficha (reto, lo que hice, resultado). La primera imagen es la portada.</p>' +
+          '<form class="card nueva" data-a="nuevop"><b>Nuevo proyecto</b><div class="fila"><input class="in" name="nombre" placeholder="Nombre (ej. Kura Studio)" maxlength="60" required><input class="in" name="tipo" list="tipos" placeholder="Tipo (ej. Tienda online)" maxlength="30"></div><button class="b p" type="submit">Crear proyecto</button></form>' +
+          '<datalist id="tipos"><option value="Sitio web"><option value="Tienda online"><option value="Sistema"><option value="Estrategia"><option value="Fotografía"><option value="Video"></datalist>' +
+          (ps.length ? ps.map(proyecto).join("") : '<div class="vacio">Aún no hay proyectos.</div>') +
+          '<h2 class="sec">Galerías de fotos</h2>' +
           '<form class="card nueva" data-a="nueva"><b>Nueva galería</b><div class="fila"><input class="in" name="nombre" placeholder="Nombre (ej. Bodas, Producto, Retratos)" maxlength="60" required><input class="in" name="desc" placeholder="Descripción corta (opcional)" maxlength="160"></div><button class="b p" type="submit">Crear galería</button></form>' +
           (gs.length ? gs.map(tarjeta).join("") : '<div class="vacio">Aún no hay galerías. Crea la primera arriba.</div>');
       }
@@ -137,6 +155,30 @@ import { FB, DOC, IMGBB_KEY } from "../../portafolio.js";
             '<div class="ac"><button type="button" data-a="fl" aria-label="Mover antes"' + (i === 0 ? " disabled" : "") + '>←</button><button type="button" data-a="fr" aria-label="Mover después"' + (i === fs.length - 1 ? " disabled" : "") + '>→</button><button type="button" class="x" data-a="fx" aria-label="Quitar foto">✕</button></div></div>'
           ).join("") + '</div></section>';
       };
+
+      const proyecto = (p, pi) => {
+        const fs = p.fotos || [];
+        return '<section class="card" data-pid="' + esc(p.id) + '">' +
+          '<div class="gh"><input class="in" data-pf="nombre" value="' + esc(p.nombre) + '" maxlength="60" aria-label="Nombre del proyecto">' +
+          '<button class="b s" data-pa="up" type="button"' + (pi === 0 ? " disabled" : "") + ' aria-label="Subir proyecto">↑</button>' +
+          '<button class="b s" data-pa="down" type="button"' + (pi === ps.length - 1 ? " disabled" : "") + ' aria-label="Bajar proyecto">↓</button>' +
+          '<button class="b s d" data-pa="del" type="button">Borrar proyecto</button></div>' +
+          '<div class="cols"><input class="in" data-pf="tipo" list="tipos" value="' + esc(p.tipo || "") + '" maxlength="30" placeholder="Tipo (Tienda online, Sitio web…)" aria-label="Tipo">' +
+          '<input class="in" data-pf="url" type="url" value="' + esc(p.url || "") + '" placeholder="Enlace https://… (opcional)" aria-label="Enlace"></div>' +
+          '<input class="in" data-pf="resumen" value="' + esc(p.resumen || "") + '" maxlength="160" placeholder="Resumen de una línea (se ve en la tarjeta)" aria-label="Resumen">' +
+          '<input class="in" data-pf="tools" value="' + esc((p.tools || []).join(", ")) + '" placeholder="Herramientas separadas por coma (React, Firebase…)" aria-label="Herramientas">' +
+          '<label class="rot">Reto</label><textarea class="in" data-pf="reto" rows="2" maxlength="400" placeholder="¿Qué necesitaba el cliente?">' + esc(p.reto || "") + '</textarea>' +
+          '<label class="rot">Lo que hice (una cosa por línea)</label><textarea class="in" data-pf="hice" rows="4" maxlength="900" placeholder="Una acción por línea">' + esc((p.hice || []).join("\n")) + '</textarea>' +
+          '<label class="rot">Resultado (solo datos reales)</label><textarea class="in" data-pf="resultado" rows="2" maxlength="400" placeholder="Qué se logró, con cifras reales si las tienes">' + esc(p.resultado || "") + '</textarea>' +
+          '<label class="chk"><input type="checkbox" data-pf="dest"' + (p.dest ? " checked" : "") + '> Mostrar en /jarod (máx. 3 destacados)</label>' +
+          '<p class="sub">' + fs.length + (fs.length === 1 ? " captura" : " capturas") + '. La primera es la portada.</p>' +
+          '<label class="drop" data-pdrop><span><b>Subir capturas o fotos</b></span><span>Toca o arrastra varias (JPG, PNG, WebP)</span><input type="file" accept="image/*" multiple data-pa="subir"></label>' +
+          '<div class="fotos">' + fs.map((f, i) =>
+            '<div class="f" data-i="' + i + '"><img src="' + esc(f.u) + '" alt="" loading="lazy">' +
+            '<div class="ac"><button type="button" data-pa="fl" aria-label="Mover antes"' + (i === 0 ? " disabled" : "") + '>←</button><button type="button" data-pa="fr" aria-label="Mover después"' + (i === fs.length - 1 ? " disabled" : "") + '>→</button><button type="button" class="x" data-pa="fx" aria-label="Quitar">✕</button></div></div>'
+          ).join("") + '</div></section>';
+      };
+      const datoP = (el) => { const s = el.closest("[data-pid]"); return ps.find((p) => p.id === (s && s.dataset.pid)); };
 
       const dato = (el) => { const s = el.closest("[data-id]"); return gs.find((g) => g.id === (s && s.dataset.id)); };
 
@@ -187,6 +229,24 @@ import { FB, DOC, IMGBB_KEY } from "../../portafolio.js";
         }
       }
 
+      async function subirP(id, files) {
+        for (const f of files) {
+          const nota = aviso("Subiendo " + f.name + "…", "", 0);
+          try {
+            const foto = await subirImgbb(await comprimir(f));
+            const arr = clonP(), p = arr.find((x) => x.id === id);
+            if (!p) throw new Error("El proyecto ya no existe");
+            p.fotos = (p.fotos || []).concat([foto]);
+            ps = arr;
+            await guardarP(arr);
+            nota.remove(); aviso("Listo: " + f.name, "o");
+          } catch (e) {
+            nota.remove();
+            aviso(f.name + ": " + ((e && e.message) || e), "e");
+          }
+        }
+      }
+
       // --- Eventos ---
       app.addEventListener("submit", async (e) => {
         const fm = e.target.closest("form[data-a]");
@@ -198,6 +258,14 @@ import { FB, DOC, IMGBB_KEY } from "../../portafolio.js";
             const c = er.code || "";
             aviso(/invalid|wrong-password|user-not-found/.test(c) ? "Correo o contraseña incorrectos." : c === "auth/too-many-requests" ? "Demasiados intentos. Espera unos minutos." : "No se pudo entrar: " + (c || er.message), "e");
           }
+          return;
+        }
+        if (fm.dataset.a === "nuevop") {
+          const nombre = fm.nombre.value.trim();
+          if (!nombre) return;
+          const arr = clonP();
+          arr.push({ id: idn(), nombre, tipo: fm.tipo.value.trim(), resumen: "", url: "", tools: [], reto: "", hice: [], resultado: "", dest: false, fotos: [] });
+          try { await guardarP(arr); aviso("Proyecto creado", "o"); } catch (_) {}
           return;
         }
         const nombre = fm.nombre.value.trim();
@@ -250,6 +318,68 @@ import { FB, DOC, IMGBB_KEY } from "../../portafolio.js";
           }
           guardar(arr).catch(() => {});
         }
+      });
+
+      // --- Proyectos ---
+      const lineas = (v) => v.split("\n").map((x) => x.trim()).filter(Boolean);
+      app.addEventListener("change", (e) => {
+        const t = e.target, p = datoP(t);
+        if (!p) return;
+        const arr = clonP(), q = arr.find((x) => x.id === p.id);
+        if (t.matches("[data-pf]")) {
+          const k = t.dataset.pf;
+          if (k === "dest") {
+            if (t.checked && arr.filter((x) => x.dest).length >= 3) { t.checked = false; aviso("Ya hay 3 destacados. Quita uno primero.", "e"); return; }
+            q.dest = t.checked;
+          } else if (k === "tools") q.tools = t.value.split(",").map((x) => x.trim()).filter(Boolean);
+          else if (k === "hice") q.hice = lineas(t.value);
+          else {
+            const v = t.value.trim();
+            if (k === "nombre" && !v) { t.value = p.nombre; return; }
+            if (k === "url" && v && !/^https?:\/\//i.test(v)) { aviso("El enlace debe empezar con https://", "e"); t.value = p.url || ""; return; }
+            q[k] = v;
+          }
+          guardarP(arr).catch(() => {});
+        } else if (t.matches("input[type=file]") && t.files.length) {
+          subirP(p.id, [...t.files]); t.value = "";
+        }
+      });
+      app.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-pa]");
+        if (!b || b.tagName === "INPUT") return;
+        const p = datoP(b);
+        if (!p) return;
+        const a = b.dataset.pa, arr = clonP(), i = arr.findIndex((x) => x.id === p.id);
+        if (a === "del") {
+          if (!confirm('¿Borrar el proyecto "' + p.nombre + '" de la página?\n(Las imágenes siguen en ImgBB.)')) return;
+          arr.splice(i, 1);
+          guardarP(arr).then(() => aviso("Proyecto borrado", "o")).catch(() => {});
+        } else if (a === "up" || a === "down") {
+          const j = a === "up" ? i - 1 : i + 1;
+          if (j < 0 || j >= arr.length) return;
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+          guardarP(arr).catch(() => {});
+        } else if (a === "fl" || a === "fr" || a === "fx") {
+          const k = +b.closest("[data-i]").dataset.i, fs = arr[i].fotos;
+          if (a === "fx") {
+            if (!confirm("¿Quitar esta imagen del proyecto?\n(El archivo sigue en ImgBB.)")) return;
+            fs.splice(k, 1);
+          } else {
+            const j = a === "fl" ? k - 1 : k + 1;
+            if (j < 0 || j >= fs.length) return;
+            [fs[k], fs[j]] = [fs[j], fs[k]];
+          }
+          guardarP(arr).catch(() => {});
+        }
+      });
+      app.addEventListener("dragover", (e) => { const d = e.target.closest("[data-pdrop]"); if (d) { e.preventDefault(); d.classList.add("on"); } });
+      app.addEventListener("dragleave", (e) => { const d = e.target.closest("[data-pdrop]"); if (d) d.classList.remove("on"); });
+      app.addEventListener("drop", (e) => {
+        const d = e.target.closest("[data-pdrop]");
+        if (!d) return;
+        e.preventDefault(); d.classList.remove("on");
+        const p = datoP(d), fs = [...e.dataTransfer.files].filter((f) => f.type.startsWith("image/"));
+        if (p && fs.length) subirP(p.id, fs);
       });
 
       // Arrastrar y soltar

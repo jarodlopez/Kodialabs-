@@ -11,9 +11,11 @@ const { completo = false } = Astro.props;
       <svg class="pt-sp s1" width="34" height="34" viewBox="-22 -22 44 44" aria-hidden="true"><path d="M0 -20Q2.4 -2.4 20 0Q2.4 2.4 0 20Q-2.4 2.4 -20 0Q-2.4 -2.4 0 -20Z" fill="#c7fd1c"></path></svg>
       <svg class="pt-sp s2" width="22" height="22" viewBox="-22 -22 44 44" aria-hidden="true"><path d="M0 -20Q2.4 -2.4 20 0Q2.4 2.4 0 20Q-2.4 2.4 -20 0Q-2.4 -2.4 0 -20Z" fill="#fff1e0"></path></svg>
       <h2 class="pt-tag">Portafolio</h2>
-      <p class="pt-lead">Una muestra de mi trabajo. Toca una foto para verla grande.</p>
+      <p class="pt-lead">Una muestra de mi trabajo. Toca un proyecto para ver los detalles.</p>
     </>
   )}
+  <div class="pt-chips" hidden></div>
+  <div class="pt-proj" hidden></div>
   <div class="pt-list"></div>
   <p class="pt-vacio" hidden>Estoy preparando mi portafolio. Vuelve pronto.</p>
   {!completo && <div class="pt-cta" hidden><a class="btn" href="/jarod/portafolio" data-todo>Ver portafolio completo</a></div>}
@@ -23,6 +25,10 @@ const { completo = false } = Astro.props;
     <img alt="" />
     <button class="pt-nav pt-n" type="button" aria-label="Foto siguiente">›</button>
     <p class="pt-cap"></p>
+  </dialog>
+  <dialog class="pt-fi" aria-label="Detalle del proyecto">
+    <button class="pt-x" type="button" aria-label="Cerrar">×</button>
+    <div class="pt-fb"></div>
   </dialog>
 </section>
 
@@ -51,6 +57,40 @@ const { completo = false } = Astro.props;
   .pt-i{flex:none;height:clamp(190px,36vw,300px);padding:0;border:1px solid rgba(255,255,255,.16);border-radius:14px;overflow:hidden;background:#0b0b0b;cursor:zoom-in;transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .2s}
   .pt-i img{display:block;height:100%;width:auto;filter:contrast(1.03)}
   .pt-i:hover,.pt-i:focus-visible{transform:translateY(-8px) rotate(-.8deg);border-color:var(--lime)}
+  /* Proyectos */
+  .pt-sub{margin:34px 0 0;font:700 .8rem var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--lime)}
+  .pt.full .pt-sub:first-child{margin-top:8px}
+  .pt-chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+  .pt-chips button{padding:8px 16px;border-radius:99px;border:1px solid rgba(199,253,28,.4);background:none;color:var(--ink);font:inherit;font-size:.9rem;cursor:pointer;transition:background .2s,color .2s}
+  .pt-chips button.on,.pt-chips button:hover{background:var(--lime);color:var(--limeink);border-color:var(--lime)}
+  .pt-proj{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px;margin-top:16px}
+  .pt-pc{display:block;text-align:left;padding:0;border:1px solid rgba(255,255,255,.16);border-radius:16px;overflow:hidden;background:var(--bg);color:var(--ink);font:inherit;cursor:pointer;opacity:0;transform:translateY(30px);transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .2s}
+  .pt-pc.in{animation:pt-up .7s cubic-bezier(.2,.7,.2,1) forwards}
+  .pt-pc:hover,.pt-pc:focus-visible{transform:translateY(-6px);border-color:var(--lime)}
+  .pt-pc[hidden]{display:none}
+  .pt-pc .pt-cv{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;display:block;background:#101012}
+  .pt-pc .pt-ph{aspect-ratio:16/10;display:grid;place-items:center;font:700 3rem var(--display);color:var(--lime);background:#101012}
+  .pt-pc .pt-bd{padding:14px 16px 16px;display:block}
+  .pt-tp{display:block;font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--lime)}
+  .pt-pc b{display:block;margin:5px 0 4px;font:600 1.2rem var(--display);letter-spacing:-.02em}
+  .pt-pc .pt-rs{display:block;color:var(--muted);font-size:.9rem;line-height:1.45}
+  .pt-fi{border:1px solid rgba(199,253,28,.4);border-radius:18px;padding:0;width:min(94vw,780px);max-height:92dvh;background:#0d0d0f;color:var(--ink);overflow:auto}
+  .pt-fi::backdrop{background:rgba(0,0,0,.8)}
+  .pt-fi[open]{animation:pt-pop .3s cubic-bezier(.2,.7,.2,1)}
+  .pt-fi .pt-x{position:sticky;top:10px;float:right;margin:10px 10px -56px 0;z-index:2}
+  .pt-fi .pt-mi{width:100%;display:block;max-height:60dvh;object-fit:cover;object-position:top;background:#101012}
+  .pt-th{display:flex;gap:8px;padding:10px 20px 0;overflow-x:auto}
+  .pt-th button{flex:none;width:76px;height:50px;padding:0;border:1px solid rgba(255,255,255,.2);border-radius:8px;overflow:hidden;background:#000;cursor:pointer}
+  .pt-th button.on{border-color:var(--lime)}
+  .pt-th img{width:100%;height:100%;object-fit:cover;display:block}
+  .pt-bf{padding:18px 20px 24px}
+  .pt-bf h3{margin:4px 0 10px;font:600 clamp(1.6rem,6vw,2.1rem) var(--display);letter-spacing:-.04em;line-height:1}
+  .pt-tools{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 4px}
+  .pt-tools span{border:1px solid rgba(199,253,28,.45);border-radius:99px;padding:3px 11px;font-size:.8rem}
+  .pt-bf h4{margin:18px 0 6px;font:700 .75rem var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--lime)}
+  .pt-bf p,.pt-bf li{color:#d0d0d0;line-height:1.55;margin:0}
+  .pt-bf ul{margin:0;padding-left:20px;display:grid;gap:5px}
+  .pt-bf .btn{margin-top:20px;display:inline-block}
   /* Visor */
   .pt-lb{border:0;padding:0;width:100vw;max-width:none;height:100dvh;max-height:none;background:rgba(6,6,6,.96);color:#fff}
   .pt-lb::backdrop{background:rgba(0,0,0,.85)}
@@ -70,109 +110,191 @@ const { completo = false } = Astro.props;
     .pt-g{opacity:1;transform:none}.pt-g.in{animation:none}
     .pt-track{animation:none;width:auto}.pt-row{overflow-x:auto;-webkit-mask:none;mask:none;padding-bottom:8px}
     .pt-dup{display:none}.pt-i:hover{transform:none}
+    .pt-pc{opacity:1;transform:none}.pt-pc.in{animation:none}
   }
 </style>
 
 <script>
-  import { galerias, thumb } from "../portafolio.js";
+  import { leer, thumb } from "../portafolio.js";
 
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const root = document.getElementById("portafolio");
+  const ev = (n, p) => { try { window.gtag && window.gtag("event", n, p); } catch (_) {} };
+  const seguro = (u) => (/^https?:\/\//i.test(u || "") ? u : "");
 
   async function init() {
     if (!root) return;
     const completo = root.dataset.modo === "completo";
-    let gs;
-    try { gs = await galerias(); } catch (e) { gs = []; }
+    let gs = [], ps = [];
+    try { const d = await leer(); gs = d.galerias; ps = d.proyectos; } catch (e) {}
     gs = gs.filter((g) => g && Array.isArray(g.fotos) && g.fotos.length);
-    if (!gs.length) {
+    ps = ps.filter((p) => p && p.nombre);
+    if (!gs.length && !ps.length) {
       if (completo) root.querySelector(".pt-vacio").hidden = false;
       return;
     }
-    // Vista corta: una sola fila con las primeras fotos de cada galería, intercaladas (máx. 12).
-    if (!completo) {
-      const mix = [];
-      for (let r = 0; mix.length < 12 && gs.some((g) => g.fotos[r]); r++) {
-        gs.forEach((g) => { if (g.fotos[r] && mix.length < 12) mix.push({ ...g.fotos[r], g: g.nombre }); });
-      }
-      gs = [{ nombre: "Portafolio", fotos: mix, vista: true }];
-    }
-
-    const item = (f, gi, i, dup) =>
-      `<button type="button" class="pt-i${dup ? " pt-dup" : ""}" data-g="${gi}" data-i="${i}"${dup ? ' tabindex="-1" aria-hidden="true"' : ""}>` +
-      `<img src="${esc(thumb(f.u, 640))}" data-o="${esc(f.u)}" alt="${dup ? "" : esc(f.t || f.g || gs[gi].nombre)}" loading="lazy" decoding="async"` +
-      (f.w && f.h ? ` width="${+f.w}" height="${+f.h}" style="aspect-ratio:${+f.w}/${+f.h}"` : "") + " /></button>";
-
-    root.querySelector(".pt-list").innerHTML = gs.map((g, gi) => {
-      const n = g.fotos.length;
-      const reps = Math.max(1, Math.ceil(8 / n));
-      const base = [];
-      for (let r = 0; r < reps; r++) g.fotos.forEach((f, i) => base.push([f, i]));
-      const half = base.map(([f, i]) => item(f, gi, i, false)).join("");
-      const copy = base.map(([f, i]) => item(f, gi, i, true)).join("");
-      const dur = Math.max(28, base.length * 4.5);
-      return `<article class="pt-g">` +
-        (g.vista ? "" : `<div class="pt-gh"><h3>${esc(g.nombre)}</h3><span>${n} ${n === 1 ? "foto" : "fotos"}</span></div>`) +
-        (g.desc ? `<p class="pt-d">${esc(g.desc)}</p>` : "") +
-        `<div class="pt-row${gi % 2 ? " rev" : ""}"><div class="pt-track" style="--d:${dur}s">${half}${copy}</div></div></article>`;
-    }).join("");
-    root.hidden = false;
-    const cta = root.querySelector(".pt-cta");
-    if (cta) {
-      cta.hidden = false;
-      cta.querySelector("a").addEventListener("click", () => { try { window.gtag && window.gtag("event", "click_portafolio_completo"); } catch (_) {} });
-    }
-
-    // Si ImgBB/wsrv falla con la miniatura, usa la URL original.
+    // Si una miniatura falla (ImgBB/wsrv), usa la URL original.
     root.addEventListener("error", (e) => {
       const im = e.target;
       if (im && im.tagName === "IMG" && im.dataset.o && im.src !== im.dataset.o) im.src = im.dataset.o;
     }, true);
+    const io = "IntersectionObserver" in window
+      ? new IntersectionObserver((es) => es.forEach((x) => { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }), { threshold: 0.12 })
+      : null;
+    const reveal = (el) => (io ? io.observe(el) : el.classList.add("in"));
 
-    // Aparición al hacer scroll
-    const gsEls = root.querySelectorAll(".pt-g");
-    if ("IntersectionObserver" in window) {
-      const io = new IntersectionObserver((es) => es.forEach((x) => { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }), { threshold: 0.12 });
-      gsEls.forEach((el) => io.observe(el));
-    } else gsEls.forEach((el) => el.classList.add("in"));
+    if (ps.length) proyectos(ps);
+    if (gs.length) fotos(gs);
 
-    // Visor
-    const lb = root.querySelector(".pt-lb");
-    const im = lb.querySelector("img");
-    const cap = lb.querySelector(".pt-cap");
-    let cg = 0, ci = 0;
-    const show = (gi, i) => {
-      const fs = gs[gi].fotos;
-      cg = gi; ci = (i + fs.length) % fs.length;
-      const f = fs[ci], nom = f.g || gs[gi].nombre;
-      im.dataset.o = f.u;
-      im.src = thumb(f.u, 1600);
-      im.alt = f.t || nom;
-      cap.textContent = (f.t ? f.t + " · " : "") + nom + " · " + (ci + 1) + " / " + fs.length;
-      [ci + 1, ci - 1].forEach((k) => { const g = fs[(k + fs.length) % fs.length]; if (g) new Image().src = thumb(g.u, 1600); });
-    };
-    root.addEventListener("click", (e) => {
-      const b = e.target.closest(".pt-i");
-      if (!b) return;
-      show(+b.dataset.g, +b.dataset.i);
-      if (!lb.open) lb.showModal();
-      try { window.gtag && window.gtag("event", "ver_galeria", { galeria: gs[+b.dataset.g].fotos[+b.dataset.i].g || gs[+b.dataset.g].nombre }); } catch (_) {}
-    });
-    lb.querySelector(".pt-x").addEventListener("click", () => lb.close());
-    lb.querySelector(".pt-p").addEventListener("click", () => show(cg, ci - 1));
-    lb.querySelector(".pt-n").addEventListener("click", () => show(cg, ci + 1));
-    lb.addEventListener("click", (e) => { if (e.target === lb) lb.close(); });
-    lb.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowLeft") show(cg, ci - 1);
-      if (e.key === "ArrowRight") show(cg, ci + 1);
-    });
-    let x0 = null;
-    lb.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
-    lb.addEventListener("touchend", (e) => {
-      if (x0 === null) return;
-      const dx = e.changedTouches[0].clientX - x0; x0 = null;
-      if (Math.abs(dx) > 50) show(cg, ci + (dx < 0 ? 1 : -1));
-    });
+    root.hidden = false;
+    const cta = root.querySelector(".pt-cta");
+    if (cta) {
+      cta.hidden = false;
+      cta.querySelector("a").addEventListener("click", () => ev("click_portafolio_completo"));
+    }
+
+    // ---------- Proyectos ----------
+    function proyectos(todos) {
+      // Vista corta: 3 destacados (los marcados; si no hay, los primeros).
+      let lista = todos;
+      if (!completo) {
+        const dest = todos.filter((p) => p.dest);
+        lista = (dest.length ? dest : todos).slice(0, 3);
+      }
+      const box = root.querySelector(".pt-proj");
+      const tipos = [...new Set(todos.map((p) => (p.tipo || "").trim()).filter(Boolean))];
+      if (completo) {
+        const ch = root.querySelector(".pt-chips");
+        if (tipos.length > 1) {
+          ch.innerHTML = ["Todos", ...tipos].map((t, i) => `<button type="button" class="${i ? "" : "on"}" data-t="${i ? esc(t) : ""}">${esc(t)}</button>`).join("");
+          ch.hidden = false;
+          ch.addEventListener("click", (e) => {
+            const b = e.target.closest("button");
+            if (!b) return;
+            ch.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b));
+            box.querySelectorAll(".pt-pc").forEach((c) => { c.hidden = !!b.dataset.t && c.dataset.t !== b.dataset.t; });
+            ev("filtro_portafolio", { tipo: b.dataset.t || "todos" });
+          });
+        }
+      }
+      box.innerHTML = lista.map((p) => {
+        const f = (p.fotos || [])[0];
+        return `<button type="button" class="pt-pc" data-p="${todos.indexOf(p)}" data-t="${esc((p.tipo || "").trim())}">` +
+          (f ? `<img class="pt-cv" src="${esc(thumb(f.u, 720))}" data-o="${esc(f.u)}" alt="${esc(p.nombre)}" loading="lazy" decoding="async" />` : `<span class="pt-ph">${esc(p.nombre.charAt(0))}</span>`) +
+          `<span class="pt-bd">${p.tipo ? `<span class="pt-tp">${esc(p.tipo)}</span>` : ""}<b>${esc(p.nombre)}</b>${p.resumen ? `<span class="pt-rs">${esc(p.resumen)}</span>` : ""}</span></button>`;
+      }).join("");
+      box.hidden = false;
+      box.querySelectorAll(".pt-pc").forEach(reveal);
+
+      const fi = root.querySelector(".pt-fi"), fb = fi.querySelector(".pt-fb");
+      const lis = (a) => (Array.isArray(a) ? a : []).filter(Boolean);
+      const abrir = (p) => {
+        const fs = lis(p.fotos), url = seguro(p.url), hice = lis(p.hice), tools = lis(p.tools);
+        fb.innerHTML =
+          (fs.length ? `<img class="pt-mi" src="${esc(thumb(fs[0].u, 1400))}" data-o="${esc(fs[0].u)}" alt="${esc(p.nombre)}" />` : "") +
+          (fs.length > 1 ? `<div class="pt-th">${fs.map((f, i) => `<button type="button" class="${i ? "" : "on"}" data-k="${i}" aria-label="Captura ${i + 1}"><img src="${esc(thumb(f.u, 200))}" data-o="${esc(f.u)}" alt="" /></button>`).join("")}</div>` : "") +
+          `<div class="pt-bf">${p.tipo ? `<span class="pt-tp">${esc(p.tipo)}</span>` : ""}<h3>${esc(p.nombre)}</h3>` +
+          (p.resumen ? `<p>${esc(p.resumen)}</p>` : "") +
+          (tools.length ? `<div class="pt-tools" style="margin-top:12px">${tools.map((t) => `<span>${esc(t)}</span>`).join("")}</div>` : "") +
+          (p.reto ? `<h4>Reto</h4><p>${esc(p.reto)}</p>` : "") +
+          (hice.length ? `<h4>Lo que hice</h4><ul>${hice.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>` : "") +
+          (p.resultado ? `<h4>Resultado</h4><p>${esc(p.resultado)}</p>` : "") +
+          (url ? `<a class="btn" href="${esc(url)}" target="_blank" rel="noopener" data-sitio>Ver el sitio ↗</a>` : "") + `</div>`;
+        fb.querySelectorAll(".pt-th button").forEach((b) => b.addEventListener("click", () => {
+          const f = fs[+b.dataset.k], mi = fb.querySelector(".pt-mi");
+          mi.dataset.o = f.u; mi.src = thumb(f.u, 1400);
+          fb.querySelectorAll(".pt-th button").forEach((x) => x.classList.toggle("on", x === b));
+        }));
+        const a = fb.querySelector("[data-sitio]");
+        if (a) a.addEventListener("click", () => ev("click_sitio_proyecto", { proyecto: p.nombre }));
+        fi.scrollTop = 0;
+        if (!fi.open) fi.showModal();
+        ev("ver_proyecto", { proyecto: p.nombre, tipo: p.tipo || "" });
+      };
+      box.addEventListener("click", (e) => {
+        const c = e.target.closest(".pt-pc");
+        if (c) abrir(todos[+c.dataset.p]);
+      });
+      fi.querySelector(".pt-x").addEventListener("click", () => fi.close());
+      fi.addEventListener("click", (e) => { if (e.target === fi) fi.close(); });
+
+      // Rótulos de sección cuando hay proyectos y galerías
+      if (completo && gs.length) {
+        box.insertAdjacentHTML("beforebegin", '<h2 class="pt-sub">Proyectos</h2>');
+        root.querySelector(".pt-list").insertAdjacentHTML("beforebegin", '<h2 class="pt-sub">Fotografía y video</h2>');
+      }
+    }
+
+    // ---------- Galerías de fotos ----------
+    function fotos(gl) {
+      let gs = gl;
+      // Vista corta: una sola fila con las primeras fotos de cada galería, intercaladas (máx. 12).
+      if (!completo) {
+        const mix = [];
+        for (let r = 0; mix.length < 12 && gs.some((g) => g.fotos[r]); r++) {
+          gs.forEach((g) => { if (g.fotos[r] && mix.length < 12) mix.push({ ...g.fotos[r], g: g.nombre }); });
+        }
+        gs = [{ nombre: "Portafolio", fotos: mix, vista: true }];
+      }
+
+      const item = (f, gi, i, dup) =>
+        `<button type="button" class="pt-i${dup ? " pt-dup" : ""}" data-g="${gi}" data-i="${i}"${dup ? ' tabindex="-1" aria-hidden="true"' : ""}>` +
+        `<img src="${esc(thumb(f.u, 640))}" data-o="${esc(f.u)}" alt="${dup ? "" : esc(f.t || f.g || gs[gi].nombre)}" loading="lazy" decoding="async"` +
+        (f.w && f.h ? ` width="${+f.w}" height="${+f.h}" style="aspect-ratio:${+f.w}/${+f.h}"` : "") + " /></button>";
+
+      root.querySelector(".pt-list").innerHTML = gs.map((g, gi) => {
+        const n = g.fotos.length;
+        const reps = Math.max(1, Math.ceil(8 / n));
+        const base = [];
+        for (let r = 0; r < reps; r++) g.fotos.forEach((f, i) => base.push([f, i]));
+        const half = base.map(([f, i]) => item(f, gi, i, false)).join("");
+        const copy = base.map(([f, i]) => item(f, gi, i, true)).join("");
+        const dur = Math.max(28, base.length * 4.5);
+        return `<article class="pt-g">` +
+          (g.vista ? "" : `<div class="pt-gh"><h3>${esc(g.nombre)}</h3><span>${n} ${n === 1 ? "foto" : "fotos"}</span></div>`) +
+          (g.desc ? `<p class="pt-d">${esc(g.desc)}</p>` : "") +
+          `<div class="pt-row${gi % 2 ? " rev" : ""}"><div class="pt-track" style="--d:${dur}s">${half}${copy}</div></div></article>`;
+      }).join("");
+      root.querySelectorAll(".pt-g").forEach(reveal);
+
+      // Visor
+      const lb = root.querySelector(".pt-lb");
+      const im = lb.querySelector("img");
+      const cap = lb.querySelector(".pt-cap");
+      let cg = 0, ci = 0;
+      const show = (gi, i) => {
+        const fs = gs[gi].fotos;
+        cg = gi; ci = (i + fs.length) % fs.length;
+        const f = fs[ci], nom = f.g || gs[gi].nombre;
+        im.dataset.o = f.u;
+        im.src = thumb(f.u, 1600);
+        im.alt = f.t || nom;
+        cap.textContent = (f.t ? f.t + " · " : "") + nom + " · " + (ci + 1) + " / " + fs.length;
+        [ci + 1, ci - 1].forEach((k) => { const g = fs[(k + fs.length) % fs.length]; if (g) new Image().src = thumb(g.u, 1600); });
+      };
+      root.querySelector(".pt-list").addEventListener("click", (e) => {
+        const b = e.target.closest(".pt-i");
+        if (!b) return;
+        show(+b.dataset.g, +b.dataset.i);
+        if (!lb.open) lb.showModal();
+        ev("ver_galeria", { galeria: gs[+b.dataset.g].fotos[+b.dataset.i].g || gs[+b.dataset.g].nombre });
+      });
+      lb.querySelector(".pt-x").addEventListener("click", () => lb.close());
+      lb.querySelector(".pt-p").addEventListener("click", () => show(cg, ci - 1));
+      lb.querySelector(".pt-n").addEventListener("click", () => show(cg, ci + 1));
+      lb.addEventListener("click", (e) => { if (e.target === lb) lb.close(); });
+      lb.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowLeft") show(cg, ci - 1);
+        if (e.key === "ArrowRight") show(cg, ci + 1);
+      });
+      let x0 = null;
+      lb.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+      lb.addEventListener("touchend", (e) => {
+        if (x0 === null) return;
+        const dx = e.changedTouches[0].clientX - x0; x0 = null;
+        if (Math.abs(dx) > 50) show(cg, ci + (dx < 0 ? 1 : -1));
+      });
+    }
   }
   init();
 </script>

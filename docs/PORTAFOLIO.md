@@ -1,6 +1,11 @@
 # Portafolio de /jarod
 
-En `/jarod` aparece una vista corta (una fila con lo mejor de tus galerías y el botón «Ver portafolio completo», solo cuando hay fotos). Todas las galerías están en **`/jarod/portafolio`**, y se administran en **`/jarod/admin`**.
+El portafolio tiene dos tipos de contenido, ambos administrados en **`/jarod/admin`**:
+
+- **Proyectos** (webs, tiendas, sistemas, estrategias): tarjetas con portada y una ficha (Reto, Lo que hice, Resultado, herramientas y enlace). Campo `proyectos` del documento.
+- **Galerías de fotos**: filas de fotos que se desplazan solas. Campo `portafolio` del documento.
+
+En `/jarod` aparece una vista corta: hasta 3 proyectos **destacados** (los marcados «Mostrar en /jarod»; si no marcas ninguno, los primeros 3), una fila con fotos de las galerías y el botón «Ver portafolio completo». Todo está en **`/jarod/portafolio`**, con filtros por tipo.
 
 No hay nada que configurar: usa lo que ya tiene Kodiashop.
 
@@ -9,9 +14,14 @@ No hay nada que configurar: usa lo que ya tiene Kodiashop.
 - **Fotos:** se comprimen en el navegador (máx. 1600 px, JPG calidad 80%, hasta 1,5 MB) y se suben a ImgBB (cuenta gratuita de Kodiashop). La clave de ImgBB está en `src/portafolio.js`, a propósito, porque es el plan gratuito.
 - **Lectura pública** en `src/portafolio.js` (por REST, sin SDK).
 
+## Proyectos
+
+`proyectos: [{ id, nombre, tipo, resumen, url, tools: [texto], reto, hice: [texto], resultado, dest, fotos: [{ u, t, w, h }] }]`. La primera imagen es la portada; las demás son capturas dentro de la ficha. El filtro por tipo aparece solo si hay 2 o más tipos distintos. En «Resultado» pon solo datos reales.
+
 ## Usar el panel
 
 1. Entra a `https://kodialabs-chi.vercel.app/jarod/admin` con tu correo y contraseña.
+1b. **Proyectos:** «Nuevo proyecto» (nombre y tipo), llena los campos (se guardan al salir de cada uno), sube capturas, ordénalas con ← → y marca «Mostrar en /jarod» (máx. 3). Para las capturas de una web, sube la imagen de la página tal cual.
 2. **Crear galería** (nombre y descripción opcional).
 3. **Subir fotos** (toca o arrastra varias). Verás un aviso por cada foto.
 4. Escribe el **nombre de cada foto** (se ve al abrirla), muévela con ← →, quítala con ✕. Ordena las galerías con ↑ ↓.

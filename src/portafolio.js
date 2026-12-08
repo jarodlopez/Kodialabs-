@@ -23,13 +23,18 @@ const fromValue = (v) => {
 };
 const fromFields = (f) => { const o = {}; for (const k in f) o[k] = fromValue(f[k]); return o; };
 
-// Lee las galerías (lectura pública, sin SDK). Devuelve [{ id, nombre, desc, fotos: [{ u, t, w, h }] }] en el orden guardado.
-export async function galerias() {
+// Lee el documento (lectura pública, sin SDK) y devuelve { galerias, proyectos }.
+//  galerias:  [{ id, nombre, desc, fotos: [{ u, t, w, h }] }]
+//  proyectos: [{ id, nombre, tipo, resumen, url, tools: [texto], reto, hice: [texto], resultado, dest, fotos: [{ u, t, w, h }] }]
+// Los dos arreglos conservan el orden guardado. La primera foto de un proyecto es su portada.
+export async function leer() {
   const url = `https://firestore.googleapis.com/v1/projects/${FB.projectId}/databases/(default)/documents/${DOC}?key=${FB.apiKey}`;
   const r = await fetch(url);
-  if (r.status === 404) return [];
+  if (r.status === 404) return { galerias: [], proyectos: [] };
   if (!r.ok) throw new Error("portafolio " + r.status);
   const j = await r.json();
-  const p = fromFields(j.fields || {}).portafolio;
-  return Array.isArray(p) ? p : [];
+  const d = fromFields(j.fields || {});
+  return { galerias: Array.isArray(d.portafolio) ? d.portafolio : [], proyectos: Array.isArray(d.proyectos) ? d.proyectos : [] };
 }
+
+export async function galerias() { return (await leer()).galerias; }
