@@ -14,6 +14,10 @@ No hay nada que configurar: usa lo que ya tiene Kodiashop.
 - **Fotos:** se comprimen en el navegador (máx. 1600 px, JPG calidad 80%, hasta 1,5 MB) y se suben a ImgBB (cuenta gratuita de Kodiashop). La clave de ImgBB está en `src/portafolio.js`, a propósito, porque es el plan gratuito.
 - **Lectura pública** en `src/portafolio.js` (por REST, sin SDK).
 
+## En qué páginas aparece (segmento)
+
+Cada galería y cada proyecto tiene las casillas **Aparece en**: Empresas, Personas, Web y sistemas. Lo marcado se muestra como una fila corta en esa página de servicio (con un botón a `/jarod/portafolio` ya filtrado). Lo que no marques solo se ve en `/jarod`, en la home y en el portafolio completo. Si una página no tiene nada marcado, no muestra portafolio.
+
 ## Categorías de galerías
 
 Cada galería tiene un campo opcional **Categoría** (Empresas, Eventos, Quince años…; elige una sugerida o escribe otra). Si hay 2 o más categorías distintas, `/jarod/portafolio` muestra botones para filtrar las galerías.

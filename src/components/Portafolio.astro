@@ -4,17 +4,18 @@
 //  - completo: todas las galerías (página /jarod/portafolio).
 // Las galerías se administran en /jarod/admin y viven en Firestore.
 import "../styles/portafolio.css";
-const { completo = false } = Astro.props;
+const { completo = false, seg = "", voz = "yo" } = Astro.props;
 ---
-<section class={completo ? "pt full" : "pt"} id="portafolio" data-modo={completo ? "completo" : "vista"} hidden={!completo}>
+<section class={completo ? "pt full" : "pt"} id="portafolio" data-modo={completo ? "completo" : "vista"} data-seg={seg} hidden={!completo}>
   {!completo && (
     <>
       <svg class="pt-sp s1" width="34" height="34" viewBox="-22 -22 44 44" aria-hidden="true"><path d="M0 -20Q2.4 -2.4 20 0Q2.4 2.4 0 20Q-2.4 2.4 -20 0Q-2.4 -2.4 0 -20Z" fill="#c7fd1c"></path></svg>
       <svg class="pt-sp s2" width="22" height="22" viewBox="-22 -22 44 44" aria-hidden="true"><path d="M0 -20Q2.4 -2.4 20 0Q2.4 2.4 0 20Q-2.4 2.4 -20 0Q-2.4 -2.4 0 -20Z" fill="#fff1e0"></path></svg>
       <h2 class="pt-tag">Portafolio</h2>
-      <p class="pt-lead">Una muestra de mi trabajo. Toca un proyecto para ver los detalles.</p>
+      <p class="pt-lead">{voz === "nosotros" ? "Una muestra de nuestro trabajo. Toca un proyecto o una foto para verlo en grande." : "Una muestra de mi trabajo. Toca un proyecto para ver los detalles."}</p>
     </>
   )}
+  <p class="pt-nota" hidden></p>
   <div class="pt-body">
     <div class="pt-fo" hidden>
       <h3 class="pt-sub" hidden>Fotografía y video</h3>

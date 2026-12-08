@@ -1,4 +1,4 @@
-const { cfg, DOC, IMGBB_KEY } = window.__ADM;
+const { cfg, DOC, IMGBB_KEY, segs } = window.__ADM;
     const $ = (s, r = document) => r.querySelector(s);
     const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
     const app = $("#app");
@@ -64,6 +64,10 @@ const { cfg, DOC, IMGBB_KEY } = window.__ADM;
           (gs.length ? gs.map(tarjeta).join("") : '<div class="vacio">Aún no hay galerías. Crea la primera arriba.</div>');
       }
 
+      // «Aparece en»: en qué páginas de servicio sale (Empresas, Personas, Web y sistemas). Sin marcar, solo en /jarod.
+      const segsHtml = (it, attr) => '<div class="segs"><span>Aparece en:</span>' + segs.map(([k, n]) => '<label><input type="checkbox" ' + attr + '="' + k + '"' + ((it.seg || []).includes(k) ? " checked" : "") + "> " + esc(n) + "</label>").join("") + "</div>";
+      const alternar = (it, k, on) => { const a = new Set(it.seg || []); on ? a.add(k) : a.delete(k); it.seg = [...a]; };
+
       const tarjeta = (g, gi) => {
         const fs = g.fotos || [];
         return '<section class="card" data-id="' + esc(g.id) + '">' +
@@ -72,7 +76,7 @@ const { cfg, DOC, IMGBB_KEY } = window.__ADM;
           '<button class="b s" data-a="gdown" type="button"' + (gi === gs.length - 1 ? " disabled" : "") + ' aria-label="Bajar galería">↓</button>' +
           '<button class="b s d" data-a="gdel" type="button">Borrar galería</button></div>' +
           '<input class="in" data-f="desc" value="' + esc(g.desc || "") + '" maxlength="160" placeholder="Descripción corta (opcional)" aria-label="Descripción">' +
-          '<input class="in" data-f="cat" list="cats" value="' + esc(g.cat || "") + '" maxlength="40" placeholder="Categoría (Empresas, Eventos, Quince años…)" aria-label="Categoría" style="margin-top:8px">' +
+          '<input class="in" data-f="cat" list="cats" value="' + esc(g.cat || "") + '" maxlength="40" placeholder="Categoría (Empresas, Eventos, Quince años…)" aria-label="Categoría" style="margin-top:8px">' + segsHtml(g, "data-gs") +
           '<p class="sub">' + fs.length + (fs.length === 1 ? " foto" : " fotos") + '. En la página se muestran en el orden de aquí.</p>' +
           '<label class="drop" data-drop><span><b>Subir fotos</b></span><span>Toca o arrastra varias a la vez (JPG, PNG, WebP)</span><input type="file" accept="image/*" multiple data-a="subir"></label>' +
           '<div class="fotos">' + fs.map((f, i) =>
@@ -97,6 +101,7 @@ const { cfg, DOC, IMGBB_KEY } = window.__ADM;
           '<label class="rot">Lo que hice (una cosa por línea)</label><textarea class="in" data-pf="hice" rows="4" maxlength="900" placeholder="Una acción por línea">' + esc((p.hice || []).join("\n")) + '</textarea>' +
           '<label class="rot">Resultado (solo datos reales)</label><textarea class="in" data-pf="resultado" rows="2" maxlength="400" placeholder="Qué se logró, con cifras reales si las tienes">' + esc(p.resultado || "") + '</textarea>' +
           '<label class="chk"><input type="checkbox" data-pf="dest"' + (p.dest ? " checked" : "") + '> Mostrar en /jarod (máx. 3 destacados)</label>' +
+          segsHtml(p, "data-ps") +
           '<p class="sub">' + fs.length + (fs.length === 1 ? " captura" : " capturas") + '. La primera es la portada.</p>' +
           '<label class="drop" data-pdrop><span><b>Subir capturas o fotos</b></span><span>Toca o arrastra varias (JPG, PNG, WebP)</span><input type="file" accept="image/*" multiple data-pa="subir"></label>' +
           '<div class="fotos">' + fs.map((f, i) =>
@@ -209,6 +214,9 @@ const { cfg, DOC, IMGBB_KEY } = window.__ADM;
           if (t.dataset.f === "nombre" && !v) { t.value = g.nombre; return; }
           const arr = clon(); arr.find((x) => x.id === g.id)[t.dataset.f] = v;
           guardar(arr).catch(() => {});
+        } else if (t.matches("[data-gs]")) {
+          const arr = clon(); alternar(arr.find((x) => x.id === g.id), t.dataset.gs, t.checked);
+          guardar(arr).catch(() => {});
         } else if (t.matches("[data-ft]")) {
           const i = +t.closest("[data-i]").dataset.i, arr = clon(), gg = arr.find((x) => x.id === g.id);
           if (gg.fotos[i]) { gg.fotos[i].t = t.value.trim(); guardar(arr).catch(() => {}); }
@@ -265,6 +273,9 @@ const { cfg, DOC, IMGBB_KEY } = window.__ADM;
             if (k === "url" && v && !/^https?:\/\//i.test(v)) { aviso("El enlace debe empezar con https://", "e"); t.value = p.url || ""; return; }
             q[k] = v;
           }
+          guardarP(arr).catch(() => {});
+        } else if (t.matches("[data-ps]")) {
+          alternar(q, t.dataset.ps, t.checked);
           guardarP(arr).catch(() => {});
         } else if (t.matches("input[type=file]") && t.files.length) {
           subirP(p.id, [...t.files]); t.value = "";

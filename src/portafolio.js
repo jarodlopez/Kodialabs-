@@ -15,19 +15,19 @@ export const thumb = (u, w) => u.startsWith("/") ? u : `https://wsrv.nl/?url=${e
 // Solo datos reales (sin cifras inventadas). Las portadas están en public/proyectos/.
 const f1 = (n) => [{ u: `/proyectos/${n}.jpg`, t: "", w: 1280, h: 800 }];
 export const PROYECTOS_BASE = [
-  { id: "kura", nombre: "Kura Studio", tipo: "Tienda online", dest: true, url: "https://kura-studionic.vercel.app", icono: "/proyectos/kura-icon.png", fotos: f1("kura"),
+  { id: "kura", nombre: "Kura Studio", tipo: "Tienda online", dest: true, seg: ["digital"], url: "https://kura-studionic.vercel.app", icono: "/proyectos/kura-icon.png", fotos: f1("kura"),
     resumen: "Tienda de ropa streetwear con colecciones, checkout y panel de administración.",
     tools: ["React", "Firebase Firestore", "Tailwind", "Vercel"],
     reto: "Una tienda con identidad de marca fuerte (streetwear, anime) y lanzamientos por colección.",
     hice: ["Diseño visual propio: neón, tipografía condensada y colecciones por filtro.", "Búsqueda, carrito y checkout con página de producto.", "Panel de administración y página «Cómo comprar».", "Chat de ayuda en la tienda."],
     resultado: "Tienda en línea funcionando, con checkout y panel propio." },
-  { id: "kodiashop", nombre: "Kodiashop", tipo: "Tienda online", dest: true, url: "https://kodiashopnicaragua.vercel.app/", icono: "/proyectos/kodiashop-icon.png", fotos: f1("kodiashop"),
+  { id: "kodiashop", nombre: "Kodiashop", tipo: "Tienda online", dest: true, seg: ["digital"], url: "https://kodiashopnicaragua.vercel.app/", icono: "/proyectos/kodiashop-icon.png", fotos: f1("kodiashop"),
     resumen: "Tienda de tecnología y hogar con carrito, envíos a toda Nicaragua y pedido por WhatsApp.",
     tools: ["Firebase Firestore", "Vercel", "ImgBB", "WhatsApp"],
     reto: "Vender productos variados sin pasarela de pago, confirmando cada pedido con el cliente antes de cobrar.",
     hice: ["Catálogo con categorías, banner de novedades y carrito.", "Panel de administración para productos y ajustes de la tienda.", "Pedido que llega armado a WhatsApp con el detalle del carrito.", "Fotos subidas desde el panel."],
     resultado: "Tienda funcionando en producción con panel propio." },
-  { id: "kodialabs", nombre: "kodialabs", tipo: "Sitio web", dest: true, url: "https://kodialabs-chi.vercel.app", icono: "/proyectos/kodialabs-icon.svg", fotos: f1("kodialabs"),
+  { id: "kodialabs", nombre: "kodialabs", tipo: "Sitio web", dest: true, seg: ["digital"], url: "https://kodialabs-chi.vercel.app", icono: "/proyectos/kodialabs-icon.svg", fotos: f1("kodialabs"),
     resumen: "Agencia creativa con servicios, quiz de diagnóstico y SEO local para Nicaragua.",
     tools: ["Astro", "Vercel", "Google Analytics 4", "Google Sheets"],
     reto: "Presentar fotografía, video y tecnología en un solo sitio claro y que convierta visitas en conversaciones de WhatsApp.",
@@ -49,8 +49,8 @@ const fromValue = (v) => {
 const fromFields = (f) => { const o = {}; for (const k in f) o[k] = fromValue(f[k]); return o; };
 
 // Lee el documento (lectura pública, sin SDK) y devuelve { galerias, proyectos }.
-//  galerias:  [{ id, nombre, desc, fotos: [{ u, t, w, h }] }]
-//  proyectos: [{ id, nombre, tipo, resumen, url, icono (favicon, opcional), tools: [texto], reto, hice: [texto], resultado, dest, fotos: [{ u, t, w, h }] }]
+//  galerias:  [{ id, nombre, desc, cat, seg: ["empresas"|"personas"|"digital"], fotos: [{ u, t, w, h }] }]
+//  proyectos: [{ id, nombre, tipo, resumen, url, icono (favicon, opcional), seg: ["empresas"|"personas"|"digital"], tools: [texto], reto, hice: [texto], resultado, dest, fotos: [{ u, t, w, h }] }]
 // Los dos arreglos conservan el orden guardado. La primera foto de un proyecto es su portada.
 export async function leer() {
   const url = `https://firestore.googleapis.com/v1/projects/${FB.projectId}/databases/(default)/documents/${DOC}?key=${FB.apiKey}`;

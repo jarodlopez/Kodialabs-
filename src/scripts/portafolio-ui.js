@@ -11,8 +11,17 @@
     const completo = root.dataset.modo === "completo";
     let gs = [], ps = [];
     try { const d = await leer(); gs = d.galerias; ps = d.proyectos; } catch (e) { ps = PROYECTOS_BASE; }
-    gs = gs.filter((g) => g && Array.isArray(g.fotos) && g.fotos.length);
-    ps = ps.filter((p) => p && p.nombre);
+    // Segmento: en las páginas de servicio (data-seg) solo lo marcado para ese segmento; en el portafolio completo, ?seg=empresas|personas|digital.
+    const NOM = { empresas: "Empresas", personas: "Personas", digital: "Web y sistemas" };
+    const seg = root.dataset.seg || (completo ? new URLSearchParams(location.search).get("seg") || "" : "");
+    const delSeg = (x) => !seg || (Array.isArray(x.seg) && x.seg.includes(seg));
+    gs = gs.filter((g) => g && Array.isArray(g.fotos) && g.fotos.length && delSeg(g));
+    ps = ps.filter((p) => p && p.nombre && delSeg(p));
+    if (completo && seg && NOM[seg]) {
+      const nota = root.querySelector(".pt-nota");
+      nota.innerHTML = `Mostrando trabajos de <b>${esc(NOM[seg])}</b>.<a href="/jarod/portafolio">Ver todo</a>`;
+      nota.hidden = false;
+    }
     if (!gs.length && !ps.length) {
       if (completo) root.querySelector(".pt-vacio").hidden = false;
       return;
@@ -54,7 +63,9 @@
     const cta = root.querySelector(".pt-cta");
     if (cta) {
       cta.hidden = false;
-      cta.querySelector("a").addEventListener("click", () => ev("click_portafolio_completo"));
+      const a = cta.querySelector("a");
+      if (root.dataset.seg) a.href = "/jarod/portafolio?seg=" + encodeURIComponent(root.dataset.seg);
+      a.addEventListener("click", () => ev("click_portafolio_completo", { desde: root.dataset.seg || "jarod" }));
     }
 
     // ---------- Proyectos ----------

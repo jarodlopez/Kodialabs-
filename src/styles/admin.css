@@ -42,5 +42,6 @@
     [data-pid] .in{margin-bottom:10px}[data-pid] .gh .in{margin-bottom:0}[data-pid] textarea.in{resize:vertical;min-height:60px}
     .rot{display:block;font-size:.78rem;color:var(--mu);margin:2px 0 4px;text-transform:uppercase;letter-spacing:.06em}
     .chk{display:flex;gap:8px;align-items:center;margin:2px 0 8px}.chk input{width:18px;height:18px;accent-color:var(--lime)}
-    .vacio{color:var(--mu);text-align:center;padding:24px}
+    .segs{display:flex;gap:6px 16px;flex-wrap:wrap;align-items:center;margin:2px 0 10px;color:var(--mu);font-size:.88rem}.segs label{display:flex;gap:6px;align-items:center;color:var(--tx);cursor:pointer}.segs input{width:17px;height:17px;accent-color:var(--lime)}
+.vacio{color:var(--mu);text-align:center;padding:24px}
   

@@ -36,6 +36,7 @@
   .pt-pc .pt-cv{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;display:block;background:#101012}
   .pt-pc .pt-ph{aspect-ratio:16/10;display:grid;place-items:center;font:700 3rem var(--display);color:var(--lime);background:#101012}
   .pt-pc .pt-bd{padding:14px 16px 16px;display:block}
+  .pt-nota{margin:0 0 6px;color:var(--muted)}.pt-nota a{color:var(--lime);margin-left:8px}
   .pt-body{display:flex;flex-direction:column}
   .pt-fo{order:1}.pt-tgw{order:2}.pt-sw{order:3}
   .pt[data-modo=vista] .pt-sw{order:1}.pt[data-modo=vista] .pt-fo{order:2}

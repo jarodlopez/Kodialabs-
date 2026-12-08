@@ -3,6 +3,7 @@
 // Entra con correo y contraseña (la misma cuenta de Firebase que el panel de Kodiashop).
 // No usa el layout principal a propósito: sin menú, sin Analytics y sin indexar.
 import { FB, DOC, IMGBB_KEY } from "../../portafolio.js";
+import { ORDER, S } from "../../data.js";
 import jsadmin from "../../scripts/admin.js?raw";
 import "../../styles/admin.css";
 ---
@@ -29,7 +30,7 @@ import "../../styles/admin.css";
   </main>
   <div id="estado" role="status" aria-live="polite"></div>
 
-  <script is:inline define:vars={{ cfg: FB, DOC, IMGBB_KEY }}>window.__ADM = { cfg, DOC, IMGBB_KEY };</script>
+  <script is:inline define:vars={{ cfg: FB, DOC, IMGBB_KEY, segs: ORDER.map((k) => [k, S[k].label]) }}>window.__ADM = { cfg, DOC, IMGBB_KEY, segs };</script>
   <script is:inline set:html={jsadmin}></script>
 </body>
 </html>

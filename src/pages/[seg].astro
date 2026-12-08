@@ -3,6 +3,7 @@ import Base from "../layouts/Base.astro";
 import { ORDER, S, wa } from "../data.js";
 import { foto } from "../fotos.js";
 import Ico from "../components/Ico.astro";
+import Portafolio from "../components/Portafolio.astro";
 import { SEO, SITE, negocio, crumbs, faq } from "../seo.js";
 
 export function getStaticPaths() {
@@ -149,6 +150,7 @@ const ahorro = (x) => (typeof x.anual === "number" ? `$${(x.p * 12).toLocaleStri
           </div>
         </>
       )}
+      <Portafolio seg={seg} voz="nosotros" />
       {s.pasos && <h2 style="margin-top:72px">Cómo trabajamos</h2>}
       <ol class="steps">
         {(s.pasos || [["Cuéntanos tu caso", "Responde unas preguntas rápidas."], ["Recibe tu oferta", "Un paquete pensado para ti."], ["Sesión", "Te guiamos para verte natural."], ["Recibe tu resultado", "Entrega lista y a tiempo."]]).map(([t, d]) => <li><b>{t}</b><span>{d}</span></li>)}
