@@ -131,7 +131,7 @@ export const S = {
     // Precios iniciales sugeridos: p = precio inicial (base del quiz y del "Desde"), hi = tope del rango (sin tope = "Desde"), r = texto a mostrar.
     // Cada producto se describe por sí solo (no son paquetes acumulativos). Textos de "incluye" y plazos de los 4 nuevos: borrador por confirmar.
     pk: [
-      { n: "Landing express", p: 99, hi: 149, r: "$99–149", u: "5 días", items: ["Página única con hasta 4 secciones", "Diseño adaptado a celular", "Botón de WhatsApp y datos de contacto", "Una ronda de ajustes", "Publicada en línea (dominio y hosting aparte)"] },
+      { n: "Plan básico", p: 40, r: "Desde $40", u: "al mes", items: ["Página web o tienda pequeña sobre plantilla, lista para usar", "Diseño adaptado a celular", "Pedidos y contacto por WhatsApp", "Hosting y mantenimiento básico incluidos", "Soporte por WhatsApp", "Alcance y límites se definen al cotizar"] },
       { n: "Landing page", p: 150, hi: 250, r: "$150–250", u: "7 días", items: ["Landing de 1 página a medida", "Diseño adaptado a celular", "Formulario y botón de WhatsApp", "Publicada en línea (dominio y hosting aparte)"] },
       { n: "Website corporativo", p: 300, hi: 500, r: "$300–500", u: "2 semanas", items: ["Sitio de varias páginas (inicio, servicios, nosotros, contacto)", "Diseño adaptado a celular", "Formulario y botón de WhatsApp", "Optimización básica para Google"] },
       { n: "Website con CMS", p: 500, hi: 800, r: "$500–800", u: "3 semanas", feat: 1, items: ["Todo lo de un website corporativo", "Panel para editar tú mismo textos, fotos y páginas", "Sección de blog o novedades", "Capacitación para usar el panel"] },
