@@ -122,8 +122,8 @@ export const S = {
     ],
     sc: ["Una página para captar clientes", "Un catálogo o tienda para vender", "Un sistema para organizar mi negocio", "No lo sé todavía"],
     scp: [1, 4, 5], // producto recomendado para cada respuesta de tamaño (índices de pk)
-    // Planes mensuales de mantenimiento (borrador del estudio de mercado de dic. 2026; confirmar precios y límites con costos reales)
-    planes: [
+    // OCULTO a propósito (puede asustar clientes). Planes de mantenimiento, borrador del estudio de mercado de dic. 2026. Para mostrarlos, renombra `planesOcultos` a `planes`.
+    planesOcultos: [
       { n: "Essential", p: 25, lim: "Hasta 30 min de soporte al mes", items: ["Monitoreo básico del sitio", "Revisión de disponibilidad", "Soporte por correo"] },
       { n: "Growth", p: 49, lim: "Hasta 1 h de trabajo al mes", feat: 1, items: ["Todo lo de Essential", "Copias de seguridad cuando aplique", "Actualizaciones y cambios menores"] },
       { n: "Business", p: 99, lim: "Hasta 2 h de trabajo al mes", items: ["Prioridad en la atención", "Monitoreo reforzado", "Reporte mensual", "Mejoras pequeñas"] }
