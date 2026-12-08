@@ -320,3 +320,10 @@ body:not(:has(.pf))::before{content:"";position:fixed;inset:0;z-index:0;pointer-
 .fl .c0{right:12%;top:12%;--dx:10px;--dy:14px}.fl .c1{right:5%;top:30%;--dx:-12px;--dy:10px}.fl .c2{right:16%;top:46%;--dx:14px;--dy:-8px}.fl .c3{right:26%;top:24%;--dx:-8px;--dy:12px}.fl .c4{right:7%;top:62%;--dx:10px;--dy:10px}.fl .c5{right:22%;top:72%;--dx:-10px;--dy:-8px}.fl .c6{right:32%;top:50%;--dx:8px;--dy:12px}}
 @keyframes drift{0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(var(--dx),calc(var(--dy) * -1)) rotate(5deg)}50%{transform:translate(calc(var(--dx) * -1),var(--dy)) rotate(-4deg)}75%{transform:translate(calc(var(--dx) * .6),calc(var(--dy) * .8)) rotate(3deg)}}
 @media (prefers-reduced-motion:no-preference){.fl .chip{animation:drift 8s ease-in-out infinite}.fl .c1{animation-delay:-2s}.fl .c2{animation-delay:-4s}.fl .c3{animation-delay:-6s}.fl .c4{animation-delay:-1s}.fl .c5{animation-delay:-3s}.fl .c6{animation-delay:-5s}}
+
+/* Fundador, cerca del pie */
+.fund{display:flex;flex-direction:column;align-items:center;gap:10px;margin:44px auto 8px;width:max-content;max-width:100%;text-align:center;color:var(--ink);transition:transform .3s}
+.fund img{width:72px;height:72px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:2px solid var(--lime);padding:2px;background:var(--bg)}
+.fund b{display:block;font:600 1rem var(--display);letter-spacing:-.01em}
+.fund em{display:block;font-style:normal;color:var(--muted);font-size:.88rem;margin-top:2px}
+.fund:hover{transform:translateY(-3px)}
