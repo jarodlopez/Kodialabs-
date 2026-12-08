@@ -128,19 +128,62 @@ export const S = {
       { n: "Growth", p: 49, lim: "Hasta 1 h de trabajo al mes", feat: 1, items: ["Todo lo de Essential", "Copias de seguridad cuando aplique", "Actualizaciones y cambios menores"] },
       { n: "Business", p: 99, lim: "Hasta 2 h de trabajo al mes", items: ["Prioridad en la atención", "Monitoreo reforzado", "Reporte mensual", "Mejoras pequeñas"] }
     ],
-    pasos: [["Cuéntanos tu caso", "Responde unas preguntas rápidas."], ["Recibe tu propuesta", "Un plan pensado para ti."], ["Montaje", "Armamos tu sitio o tu tienda."], ["Lanzamiento", "Publicamos y te acompañamos."]],
+    pasos: [["Cuéntanos tu caso", "Qué vendes, a quién y cómo te escriben hoy."], ["Diseñamos tu embudo", "Una web pensada para convertir visitas en mensajes y pedidos."], ["Lanzamos", "Publicamos, conectamos Google y dejamos la analítica lista."], ["Medimos contigo", "Te mostramos qué funciona para que decidas qué mejorar."]],
     grupos: [
       { id: "landing", t: "Landing page", nota: "Pago único en dólares (USD). Incluye hosting por 1 año." },
-      { id: "tienda", t: "Tienda online en membresía", nota: "Pago mensual en dólares (USD), según la cantidad de productos. Permanencia mínima de 6 meses. Dominio y licencias aparte. Por ahora los pedidos se cierran por WhatsApp; los pagos en línea aún no están incluidos. Nosotros diseñamos tu sitio para convertir, pero el tráfico depende de tu negocio." }
+      { id: "tienda", t: "Tienda online en membresía", nota: "Pago en dólares (USD), según la cantidad de productos. Permanencia mínima de 6 meses. Dominio y licencias aparte. Por ahora los pedidos se cierran por WhatsApp; los pagos en línea aún no están incluidos. Pagando el año completo recibes 2 meses gratis; el pago anual no se reembolsa si cancelas antes, y lo aclaramos antes de pagar." }
     ],
-    // p = precio inicial (base del quiz y del "Desde"), r = texto del precio, u = unidad/plazo, mes = se cobra cada mes, g = grupo.
-    // Textos de "incluye": borrador por confirmar con costos reales.
+    // p = precio inicial (base del quiz y del "Desde"), r = texto del precio, u = unidad/plazo, mes = se cobra cada mes, g = grupo,
+    // anual = precio del año (2 meses gratis), para = para quién es, items = ventajas clave de la tarjeta,
+    // det = detalle agrupado (desplegable), no = lo que no incluye, lanz = cupos de lanzamiento.
+    // Textos de "incluye": por confirmar con costos reales.
     pk: [
-      { g: "landing", n: "Landing page", p: 90, r: "Desde $90", u: "pago único", items: ["Página única con hasta 5 secciones", "Diseño adaptado a celular", "Botón de WhatsApp y formulario", "Hosting incluido por 1 año", "Una ronda de ajustes", "Entrega en 5–7 días (dominio aparte)"] },
-      { g: "tienda", n: "Emprende", p: 40, r: "$40", u: "al mes", mes: 1, lim: "Hasta 10 productos", items: ["Catálogo que vende por WhatsApp: el cliente arma su carrito y te llega el pedido con el total", "Páginas esenciales: inicio, catálogo, quiénes somos y contacto", "Diseñado como embudo de ventas para convertir visitas en pedidos", "Listo para Google: SEO básico, indexación y analítica instalada", "Diseño adaptado a celular", "Hosting incluido", "Actualizaciones de productos por solicitud, con límite mensual"] },
-      { g: "tienda", n: "Crece", p: 65, r: "$65", u: "al mes", mes: 1, feat: 1, lim: "Hasta 50 productos", items: ["Todo lo de Emprende", "Panel para editar productos y precios tú mismo", "Cupones y promociones", "Buscador y filtros", "Reporte mensual de visitas y clics a WhatsApp", "Carga de tus primeros 20 productos", "Opcional: agente virtual con IA que atiende consultas y agenda citas"] },
-      { g: "tienda", n: "Pro", p: 95, r: "$95", u: "al mes", mes: 1, lim: "Hasta 150 productos", items: ["Todo lo de Crece", "Pedidos registrados en tu panel (el pago se coordina por WhatsApp)", "Control básico de inventario", "Hasta 2 usuarios administradores", "Avisos de nuevos pedidos", "Carga de tus primeros 50 productos", "Soporte prioritario"] },
-      { g: "tienda", n: "Negocio", p: 150, r: "Desde $150", u: "al mes", mes: 1, lim: "Más de 150 productos", items: ["Todo lo de Pro", "Integraciones a medida", "Varios usuarios y permisos", "Pagos en línea: próximamente", "Soporte con plazo de respuesta acordado", "Alcance definido al cotizar"] }
+      { g: "landing", n: "Landing page", p: 120, r: "Desde $120", u: "pago único", para: "Para quien necesita presencia y recibir consultas, sin catálogo.", items: ["Página única con hasta 5 secciones", "Diseño adaptado a celular", "Botón de WhatsApp y formulario", "Hosting incluido por 1 año"],
+        det: [["Tu página", ["Una página con hasta 5 secciones: propuesta de valor, beneficios, servicios, prueba social y contacto", "Diseño adaptado a celular", "Botón de WhatsApp y formulario de contacto"]], ["Google y medición", ["Listo para Google: título, descripción y mapa del sitio", "Analítica básica instalada"]], ["Entrega", ["Hosting incluido por 1 año", "Una ronda de ajustes", "Entrega en 5–7 días (dominio aparte)"]]],
+        no: ["Dominio", "Redacción de textos ni fotos", "Catálogo de productos ni blog"] },
+      { g: "tienda", n: "Emprende", p: 40, r: "$40", u: "al mes", mes: 1, anual: 400, lim: "Hasta 10 productos", para: "Para un negocio chico que quiere vender por WhatsApp sin complicarse.", items: ["Hasta 10 productos, con 2 fotos por producto", "Catálogo que vende por WhatsApp con el total del carrito", "Embudo de ventas diseñado para convertir", "Listo para Google y con analítica instalada", "Hosting incluido y soporte en hasta 48 h"],
+        det: [["Tu tienda", ["Catálogo de hasta 10 productos, con 2 fotos por producto", "Hasta 3 categorías", "El cliente arma su carrito y te llega el pedido por WhatsApp con la lista y el total", "Banner de portada fijo"]], ["Páginas", ["Inicio, catálogo, quiénes somos y contacto", "Diseño adaptado a celular", "Incluye \"Hecho por kodialabs\" en el pie"]], ["Para vender", ["Embudo de ventas: promesa clara, productos destacados, respuestas a dudas y botón fijo de WhatsApp"]], ["Google y medición", ["SEO básico e indexación en Google", "Analítica instalada (visitas y clics a WhatsApp)"]], ["Soporte", ["Hosting incluido", "Respuesta en hasta 48 h", "Actualizaciones de productos por solicitud: hasta 2 cambios al mes"]]],
+        no: ["Panel para editar tú mismo", "Variantes (talla, color) ni filtros", "Registro de pedidos", "Pagos en línea"] },
+      { g: "tienda", n: "Crece", p: 65, r: "$65", u: "al mes", mes: 1, anual: 650, feat: 1, lim: "Hasta 50 productos", para: "Para un negocio que ya vende y quiere manejar su catálogo solo.", items: ["Hasta 50 productos, con 5 fotos y variantes", "Panel para editar tú mismo", "Cupones, promociones y carrusel de portada", "Buscador, filtros y reporte mensual", "Soporte en hasta 24 h"],
+        det: [["Tu tienda", ["Todo lo de Emprende", "Hasta 50 productos, con 5 fotos por producto", "Variantes (talla, color)", "Categorías ilimitadas, buscador y filtros", "Carga de tus primeros 20 productos"]], ["Tú tienes el control", ["Panel para editar productos, precios y fotos tú mismo", "Cupones y promociones", "Banner de portada en carrusel con promociones", "Hasta 2 páginas adicionales"]], ["Tu marca", ["Sin la marca \"Hecho por kodialabs\" en el pie"]], ["Google y medición", ["Reporte mensual: visitas, productos más vistos y clics a WhatsApp"]], ["Soporte", ["Respuesta en hasta 24 h", "Opcional: agente virtual con IA que atiende consultas y agenda citas (bajo consulta)"]]],
+        no: ["Registro de pedidos", "Pagos en línea"] },
+      { g: "tienda", n: "Pro", p: 95, r: "$95", u: "al mes", mes: 1, anual: 950, lim: "Hasta 150 productos", para: "Para un negocio con volumen que quiere orden en sus pedidos.", items: ["Hasta 150 productos, con 8 fotos", "Pedidos registrados en tu panel, con estados", "Control básico de inventario", "Hasta 2 usuarios administradores", "Soporte prioritario"],
+        det: [["Tu tienda", ["Todo lo de Crece", "Hasta 150 productos, con 8 fotos por producto", "Carga de tus primeros 50 productos"]], ["Pedidos y stock", ["Pedidos registrados en tu panel, con estados (nuevo, confirmado, entregado); el pago se coordina por WhatsApp", "Control básico de inventario", "Avisos de nuevos pedidos"]], ["Equipo", ["Hasta 2 usuarios administradores"]], ["Soporte", ["Soporte prioritario"]]],
+        no: ["Pagos en línea (próximamente)", "Caja para ventas en el local"] },
+      { g: "tienda", n: "Ultra", p: 200, r: "Desde $200", u: "al mes", mes: 1, anual: "Desde $2,000", lanz: 1, lim: "Más de 150 productos", para: "Para un negocio con tienda física que vende en el local y en línea.", items: ["Inventario unificado: un solo stock para web y local", "Caja (punto de venta) con cierre diario", "Hasta 3 usuarios con roles", "Reportes por día, producto y caja", "10 fotos o más por producto, y video"],
+        det: [["Tu tienda", ["Todo lo de Pro", "Más de 150 productos, con 10 fotos o más por producto y video"]], ["Tienda física", ["Inventario unificado: un solo stock para la web y el local", "Caja para cobrar en el local, con apertura y cierre de caja diario", "Reportes de ventas por día, por producto y por caja"]], ["Equipo", ["Hasta 3 usuarios con roles (cajero y administrador)"]], ["Soporte", ["Integraciones a medida", "Soporte con plazo de respuesta acordado", "Alcance definido al cotizar"]]],
+        no: ["Facturación ni impresora fiscal", "Pagos en línea (próximamente)", "Equipos (impresora, lector, computadora)"] }
+    ],
+    // Tabla "Comparar planes": [fila, [Emprende, Crece, Pro, Ultra]]
+    comparar: [
+      ["Productos", ["10", "50", "150", "Más de 150"]],
+      ["Fotos por producto", ["2", "5", "8", "10 o más y video"]],
+      ["Variantes (talla, color)", ["—", "Sí", "Sí", "Sí"]],
+      ["Categorías y filtros", ["Hasta 3, sin filtros", "Ilimitadas, con buscador y filtros", "Sí", "Sí"]],
+      ["Quién edita", ["Nosotros (2 cambios al mes)", "Tú, desde tu panel", "Tú, desde tu panel", "Tú, desde tu panel"]],
+      ["Banner de portada", ["1 fijo", "Carrusel con promociones", "Carrusel", "Carrusel"]],
+      ["Cupones y promociones", ["—", "Sí", "Sí", "Sí"]],
+      ["Marca \"Hecho por kodialabs\"", ["Sí", "No", "No", "No"]],
+      ["Reportes", ["Analítica instalada", "Mensual", "Mensual", "Por día, producto y caja"]],
+      ["Pedidos registrados", ["—", "—", "Sí", "Sí"]],
+      ["Inventario", ["—", "—", "Básico", "Unificado web y local"]],
+      ["Caja (punto de venta)", ["—", "—", "—", "Sí"]],
+      ["Usuarios", ["—", "1", "2", "3 con roles"]],
+      ["Respuesta de soporte", ["Hasta 48 h", "Hasta 24 h", "Prioritario", "Plazo acordado"]],
+      ["Carga inicial de productos", ["La haces tú", "20", "50", "A convenir"]]
+    ],
+    reparto: {
+      nosotros: ["Diseñar tu tienda como un embudo de ventas", "Dejarla lista para Google, con analítica y botón de WhatsApp", "Mantenerla funcionando y respondiendo rápido", "Mostrarte los números para que decidas qué mejorar"],
+      tu: ["Traer el tráfico: redes, anuncios y recomendaciones", "Tener tus productos, fotos y precios", "Atender los pedidos que lleguen por WhatsApp", "Contar con tus cuentas y tu dominio a tu nombre"]
+    },
+    faqs: [
+      ["¿Hay permanencia?", "Sí, la membresía tiene una permanencia mínima de 6 meses. Después puedes cancelar cuando quieras."],
+      ["¿Prometen más ventas o más visitas?", "No. Diseñamos tu sitio como un embudo de ventas, listo para Google y con analítica, pero el tráfico depende de tu negocio. Te mostramos los números para que sepas qué funciona."],
+      ["¿Puedo cobrar con tarjeta en la tienda?", "Por ahora no: los pedidos se cierran por WhatsApp. Los pagos en línea son un próximo paso y aún no están incluidos."],
+      ["¿El dominio está incluido?", "No, el dominio y las licencias van aparte. El dominio queda a tu nombre."],
+      ["¿Puedo subir de plan cuando mi catálogo crezca?", "Sí, en cualquier momento. Te pasamos al plan nuevo sin rehacer tu tienda."],
+      ["¿Cómo funciona el pago anual?", "Pagas el año completo por adelantado y recibes 2 meses gratis. Si cancelas antes de terminar el año no se reembolsa; lo aclaramos antes de pagar."],
+      ["¿Qué pasa si cancelo?", "Conservas tu dominio y tu contenido: tus fotos, textos y lista de productos."]
     ],
     // Proyectos a medida: sin precio, cada uno se cotiza según su alcance.
     otros: [

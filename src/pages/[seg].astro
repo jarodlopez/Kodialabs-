@@ -3,7 +3,7 @@ import Base from "../layouts/Base.astro";
 import { ORDER, S, wa } from "../data.js";
 import { foto } from "../fotos.js";
 import Ico from "../components/Ico.astro";
-import { SEO, SITE, negocio, crumbs } from "../seo.js";
+import { SEO, SITE, negocio, crumbs, faq } from "../seo.js";
 
 export function getStaticPaths() {
   return ORDER.map((k) => ({ params: { seg: k } }));
@@ -37,6 +37,9 @@ const schema = [
     },
   },
 ];
+if (s.faqs) schema.push(faq(s.faqs));
+const anualTxt = (x) => (typeof x.anual === "number" ? `$${x.anual.toLocaleString("en-US")}` : x.anual);
+const ahorro = (x) => (typeof x.anual === "number" ? `$${(x.p * 12).toLocaleString("en-US")}` : null);
 ---
 <Base title={seo.title} desc={`${seo.desc} Desde $${desde} USD${desdeMes ? " al mes" : ""}.`} seg={seg} schema={schema}>
   <section class="hero">
@@ -58,19 +61,52 @@ const schema = [
         <>
           {gr.id ? <h2 style={gi ? "margin-top:72px" : undefined}>{gr.t}</h2> : <h2>{gr.t}</h2>}
           <p class="note">{gr.nota}</p>
-          <div class="cards">
+          {gr.id === "tienda" && (
+            <div class="per-bar">
+              <div class="per" role="group" aria-label="Frecuencia de pago">
+                <button type="button" class="on" data-per="m" aria-pressed="true">Mensual</button>
+                <button type="button" data-per="a" aria-pressed="false">Anual <em>2 meses gratis</em></button>
+              </div>
+            </div>
+          )}
+          <div class={`cards${gr.id === "tienda" ? " c4" : ""}`} data-per={gr.id === "tienda" ? "m" : undefined}>
             {s.pk.map((x, i) => ({ x, i })).filter(({ x }) => !gr.id || x.g === gr.id).map(({ x, i }) => (
               <article class={`card${x.feat ? " feat" : ""}`}>
                 <h3>{x.n}</h3>
-                <div class="price">{x.r || `$${x.p}`}<small>{x.u}</small></div>
+                {x.para && <p class="para">{x.para}</p>}
+                {x.anual ? (
+                  <div class="price"><span class="pm">{x.r || `$${x.p}`}<small>{x.u}</small></span><span class="pa">{ahorro(x) && <s>{ahorro(x)}</s>}{anualTxt(x)}<small>al año</small></span></div>
+                ) : (
+                  <div class="price">{x.r || `$${x.p}`}<small>{x.u}</small></div>
+                )}
+                {x.anual && <span class="delta pa">2 meses gratis</span>}
                 {x.lim && <span class="delta">{x.lim}</span>}
-                {!rango && <span class="delta">{i ? `+$${x.p - s.pk[i - 1].p} vs. ${s.pk[i - 1].n.toLowerCase()}` : "Para empezar"}</span>}
-                {!x.lim && <p class="sub">{i && !rango ? `Todo lo de ${s.pk[i - 1].n.toLowerCase()}, y además:` : "Incluye:"}</p>}
+                {x.lanz && <span class="delta">Cupos de lanzamiento</span>}
+                {!rango && !x.lim && !x.para && <span class="delta">{i ? `+$${x.p - s.pk[i - 1].p} vs. ${s.pk[i - 1].n.toLowerCase()}` : "Para empezar"}</span>}
+                {!x.lim && !x.para && <p class="sub">{i && !rango ? `Todo lo de ${s.pk[i - 1].n.toLowerCase()}, y además:` : "Incluye:"}</p>}
                 <ul>{(x.items || x.extra).map((t) => <li class={x.extra ? "new" : undefined}>{t}</li>)}</ul>
-                <a class={`btn${x.feat ? "" : " line"}`} href={wa(`Hola kodialabs, quiero ${x.mes ? "el plan" : rango ? "cotizar" : "el paquete"} ${x.n} para ${s.label.toLowerCase()}`)}>{x.mes ? `Quiero ${x.n}` : rango ? `Cotizar ${x.n}` : `Reservar ${x.n.toLowerCase()}`}</a>
+                {x.det && (
+                  <details class="more">
+                    <summary>Ver todo lo que incluye</summary>
+                    {x.det.map(([t, l]) => (<><h4>{t}</h4><ul>{l.map((y) => <li>{y}</li>)}</ul></>))}
+                    {x.no && (<><h4>No incluye</h4><ul class="no">{x.no.map((y) => <li>{y}</li>)}</ul></>)}
+                  </details>
+                )}
+                <a class={`btn${x.feat ? "" : " line"}`} data-wm={wa(`Hola kodialabs, quiero ${x.mes ? "el plan" : rango || x.lanz ? "cotizar" : "el paquete"} ${x.n} para ${s.label.toLowerCase()}`)} data-wa={x.mes ? wa(`Hola kodialabs, quiero el plan ${x.n} con pago anual para ${s.label.toLowerCase()}`) : undefined} href={wa(`Hola kodialabs, quiero ${x.mes ? "el plan" : rango || x.lanz ? "cotizar" : "el paquete"} ${x.n} para ${s.label.toLowerCase()}`)}>{x.lanz ? `Cotizar ${x.n}` : x.mes ? `Quiero ${x.n}` : rango ? `Cotizar ${x.n}` : `Reservar ${x.n.toLowerCase()}`}</a>
               </article>
             ))}
           </div>
+          {gr.id === "tienda" && s.comparar && (
+            <details class="cmp">
+              <summary class="btn line">Comparar planes</summary>
+              <div class="cmpw">
+                <table>
+                  <thead><tr><th></th>{s.pk.filter((x) => x.g === "tienda").map((x) => <th>{x.n}</th>)}</tr></thead>
+                  <tbody>{s.comparar.map(([t, v]) => <tr><th scope="row">{t}</th>{v.map((c) => <td>{c}</td>)}</tr>)}</tbody>
+                </table>
+              </div>
+            </details>
+          )}
         </>
       ))}
       {s.otros && (
@@ -105,9 +141,26 @@ const schema = [
           </div>
         </>
       )}
+      {s.reparto && (
+        <>
+          <h2 style="margin-top:72px">Qué hacemos y qué depende de ti</h2>
+          <p class="note">Te lo decimos de frente: nosotros ponemos el diseño y la estructura; el tráfico depende de tu negocio.</p>
+          <div class="cards two">
+            <article class="card"><h3>Lo hacemos nosotros</h3><ul>{s.reparto.nosotros.map((t) => <li>{t}</li>)}</ul></article>
+            <article class="card"><h3>Depende de ti</h3><ul>{s.reparto.tu.map((t) => <li>{t}</li>)}</ul></article>
+          </div>
+        </>
+      )}
+      {s.pasos && <h2 style="margin-top:72px">Cómo trabajamos</h2>}
       <ol class="steps">
         {(s.pasos || [["Cuéntanos tu caso", "Responde unas preguntas rápidas."], ["Recibe tu oferta", "Un paquete pensado para ti."], ["Sesión", "Te guiamos para verte natural."], ["Recibe tu resultado", "Entrega lista y a tiempo."]]).map(([t, d]) => <li><b>{t}</b><span>{d}</span></li>)}
       </ol>
+      {s.faqs && (
+        <>
+          <h2 style="margin-top:72px">Preguntas frecuentes</h2>
+          <div class="faq">{s.faqs.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+        </>
+      )}
     </div>
   </section>
 
@@ -122,4 +175,11 @@ const schema = [
       </div>
     </div>
   </section>
+<script is:inline>
+(function(){var c=document.querySelector(".cards[data-per]");if(!c)return;var bs=document.querySelectorAll(".per button");
+bs.forEach(function(b){b.addEventListener("click",function(){var a=b.getAttribute("data-per")==="a";c.setAttribute("data-per",a?"a":"m");
+bs.forEach(function(x){var on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-pressed",on?"true":"false")});
+c.querySelectorAll("a.btn[data-wm]").forEach(function(l){l.href=(a&&l.getAttribute("data-wa"))||l.getAttribute("data-wm")});
+try{window.gtag&&gtag("event","toggle_pago",{modo:a?"anual":"mensual"})}catch(e){}})})})();
+</script>
 </Base>
