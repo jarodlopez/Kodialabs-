@@ -84,6 +84,7 @@ const { cfg, DOC, IMGBB_KEY, segs } = window.__ADM;
           '<button class="b s d" data-a="gdel" type="button">Borrar galería</button></div>' + resumen(g.id, fs, "foto") +
           (abiertas.has(g.id) ? '<div class="cb"><input class="in" data-f="desc" value="' + esc(g.desc || "") + '" maxlength="160" placeholder="Descripción corta (opcional)" aria-label="Descripción">' +
           '<input class="in" data-f="cat" list="cats" value="' + esc(g.cat || "") + '" maxlength="40" placeholder="Categoría (Empresas, Eventos, Quince años…)" aria-label="Categoría" style="margin-top:8px">' + segsHtml(g, "data-gs") +
+          '<label class="chk"><input type="checkbox" data-gi' + (g.inicio !== false ? " checked" : "") + '> Mostrar en el carrusel de /jarod y la home</label>' +
           '<p class="sub">' + fs.length + (fs.length === 1 ? " foto" : " fotos") + '. En la página se muestran en el orden de aquí.</p>' +
           '<label class="drop" data-drop><span><b>Subir fotos</b></span><span>Toca o arrastra varias a la vez (JPG, PNG, WebP)</span><input type="file" accept="image/*" multiple data-a="subir"></label>' +
           '<div class="fotos">' + fs.slice(0, vistas[g.id] || PAG).map((f, i) =>
@@ -233,6 +234,9 @@ const { cfg, DOC, IMGBB_KEY, segs } = window.__ADM;
           const v = t.value.trim();
           if (t.dataset.f === "nombre" && !v) { t.value = g.nombre; return; }
           const arr = clon(); arr.find((x) => x.id === g.id)[t.dataset.f] = v;
+          guardar(arr).catch(() => {});
+        } else if (t.matches("[data-gi]")) {
+          const arr = clon(); arr.find((x) => x.id === g.id).inicio = t.checked;
           guardar(arr).catch(() => {});
         } else if (t.matches("[data-gs]")) {
           const arr = clon(); alternar(arr.find((x) => x.id === g.id), t.dataset.gs, t.checked);

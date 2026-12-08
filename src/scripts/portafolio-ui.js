@@ -15,7 +15,8 @@
     const NOM = { empresas: "Empresas", personas: "Personas", digital: "Web y sistemas" };
     const seg = root.dataset.seg || (completo ? new URLSearchParams(location.search).get("seg") || "" : "");
     const delSeg = (x) => !seg || (Array.isArray(x.seg) && x.seg.includes(seg));
-    gs = gs.filter((g) => g && Array.isArray(g.fotos) && g.fotos.length && delSeg(g));
+    // En el carrusel de /jarod y la home (vista sin segmento) se omiten las galerías con «inicio» en false (se ven igual en el portafolio completo y en su segmento).
+    gs = gs.filter((g) => g && Array.isArray(g.fotos) && g.fotos.length && delSeg(g) && (completo || seg || g.inicio !== false));
     ps = ps.filter((p) => p && p.nombre && delSeg(p));
     if (completo && seg && NOM[seg]) {
       const nota = root.querySelector(".pt-nota");
