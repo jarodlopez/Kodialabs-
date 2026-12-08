@@ -29,6 +29,8 @@ const newOrder = () => {
   return "KL-" + String(t.getFullYear()).slice(2) + p(t.getMonth() + 1) + p(t.getDate()) + "-" + [...r].map((v) => c[v % c.length]).join("");
 };
 
+// Origen del visitante (UTM y referencia), guardado por Base.astro. Sin datos personales.
+const atr = () => { try { const o = JSON.parse(localStorage.getItem("kl_attr")) || {}; return { fuente: o.utm_source || "", medio: o.utm_medium || "", campana: o.utm_campaign || "", contenido: o.utm_content || "", origen: o.ref || "", entrada: o.entrada || "" }; } catch (e) { return {}; } };
 const desdeTxt = (x) => (x.r && /^desde/i.test(x.r) ? "Desde " : "");
 
 export function result(Q) {
@@ -136,10 +138,11 @@ export function initQuiz(el) {
           nombre: L.nombre, whatsapp: "+" + L.wa, correo: L.correo, empresa: L.empresa,
           servicio: s.label, uso: s.uso[a.uso], preocupacion: s.pain[a.pain][0], tamano: s.sc[a.sc], plazo: WHEN[a.when],
           paquete: x.n, extra: ad ? ad[0] : "", ajuste: adj, total: tot, urgente: a.when === 0, pagina: location.pathname,
+          ...atr(),
         });
       }
       // Evento de conversión en Google Analytics (sin datos personales)
-      try { if (window.gtag) window.gtag("event", "generate_lead", { value: tot, currency: "USD", servicio: s.label }); } catch (e) {}
+      try { if (window.gtag) window.gtag("event", "generate_lead", { value: tot, currency: "USD", servicio: s.label, fuente: atr().fuente || atr().origen || "directo", campana: atr().campana || "" }); } catch (e) {}
     }
     const bd = `<div class="bd"><div><span>${x.r ? "" : "Paquete "}${x.n}</span><span>${desdeTxt(x)}$${x.p}${x.mes ? " al mes" : ""}</span></div>${ad ? `<div><span>${ad[0]}</span><span>+$${ad[1]}</span></div>` : ""}${adj ? `<div><span>${al}</span><span>${adj > 0 ? "+" : "–"}$${Math.abs(adj)}</span></div>` : ""}<div class="tot"><span>Total</span><span>${desdeTxt(x)}$${tot}${x.mes ? " al mes" : ""}</span></div></div>`;
     const li = (x.items || x.extra).map((t) => `<li${x.extra ? ' class="new"' : ""}>${t}</li>`).join("");

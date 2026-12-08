@@ -33,6 +33,12 @@ const COL = [
   ["total", "Total USD", "n"],
   ["pagina", "Página", "t"],
   ["notas", "Notas (seguimiento)", "t"],
+  ["fuente", "Fuente (utm_source)", "t"],
+  ["medio", "Medio (utm_medium)", "t"],
+  ["campana", "Campaña (utm_campaign)", "t"],
+  ["contenido", "Contenido (utm_content)", "t"],
+  ["origen", "Referencia", "t"],
+  ["entrada", "Página de entrada", "t"],
 ];
 
 function doGet() {

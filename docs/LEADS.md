@@ -23,7 +23,7 @@ curl -L -X POST "URL_/exec" -d '{"orden":"KL-PRUEBA","nombre":"Prueba","whatsapp
 
 ## Columnas
 
-Fecha · Orden · Estado (siempre "Nuevo"; cámbialo a mano: Contactado, Cerrado…) · Nombre · WhatsApp · Correo · Empresa · Servicio · Uso · Preocupación · Tamaño · Plazo · Paquete · Extra · Ajuste USD · Total USD · Página · Notas (seguimiento).
+Fecha · Orden · Estado (siempre "Nuevo"; cámbialo a mano: Contactado, Cerrado…) · Nombre · WhatsApp · Correo · Empresa · Servicio · Uso · Preocupación · Tamaño · Plazo · Paquete · Extra · Ajuste USD · Total USD · Página · Notas (seguimiento) · Fuente · Medio · Campaña · Contenido · Referencia · Página de entrada. Las últimas seis dicen de dónde llegó el cliente (ver `docs/UTM.md`). Si ya tenías la hoja armada, pega el script nuevo, vuelve a implementar y escribe esos seis encabezados a la derecha de «Notas (seguimiento)» (columnas S a X).
 
 ## Cosas a tener en cuenta
 

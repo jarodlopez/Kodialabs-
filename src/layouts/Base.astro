@@ -42,6 +42,11 @@ const cta = "/diagnostico" + (seg ? "/" + seg : "");
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
   {schema.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <script is:inline>/*attr*/(function(){try{var K="kl_attr",q=new URLSearchParams(location.search),n=Date.now(),o=null;try{o=JSON.parse(localStorage.getItem(K))}catch(e){}
+var u={};["utm_source","utm_medium","utm_campaign","utm_content","utm_term"].forEach(function(k){var v=q.get(k);if(v)u[k]=v.slice(0,80)});
+var h="";try{h=document.referrer?new URL(document.referrer).hostname:""}catch(e){}if(h===location.hostname)h="";
+if(Object.keys(u).length){u.ref=h;u.entrada=location.pathname;u.t=n;localStorage.setItem(K,JSON.stringify(u))}
+else if(!o||n-o.t>2592e6){localStorage.setItem(K,JSON.stringify({ref:h,entrada:location.pathname,t:n}))}}catch(e){}})();</script>
   {GA_ID && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}></script>}
   {GA_ID && <script is:inline set:html={`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","${GA_ID}");`}></script>}
   <script is:inline>/*rv*/document.documentElement.classList.add("js");setTimeout(function(){if(!window.__rv)document.documentElement.classList.remove("js")},4000);</script>
