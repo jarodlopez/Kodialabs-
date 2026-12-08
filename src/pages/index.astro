@@ -67,7 +67,7 @@ const FAQ = [
         <h2>Algunas marcas que han confiado en nosotros</h2>
         <ul class="marcas">
           {MARCAS.map((m) => {
-            const img = <img class={m.color ? "color" : undefined} src={`/marcas/${m.logo}`} alt={`Logo de ${m.n}`} height="44" loading="lazy" decoding="async" />;
+            const img = <img class={m.color ? "color" : undefined} src={`/marcas/${m.logo}`} alt={`Logo de ${m.n}`} height="44" style={m.alto ? `height:${m.alto}px` : undefined} loading="lazy" decoding="async" />;
             return <li>{m.url ? <a href={m.url} target="_blank" rel="noopener nofollow" aria-label={m.n}>{img}</a> : img}</li>;
           })}
         </ul>

@@ -13,9 +13,12 @@ export const ORDER = ["empresas", "personas", "digital"];
 export const RUSH = { pct: 0.15, min: 10 };      // reserva en menos de 2 semanas: +15%, mínimo $10
 export const EARLY = { pct: 0.10, minPrice: 100 }; // "más adelante": -10%, solo en paquetes de $100 o más
 // Marcas que han confiado en kodialabs. La sección "Algunas marcas que han confiado en nosotros" solo aparece si hay al menos una.
-// Cada marca: { n: "Nombre", logo: "archivo.svg" (guárdalo en public/marcas/), url: "https://..." (opcional), color: true (opcional: conserva los colores del logo) }
+// Cada marca: { n: "Nombre", logo: "archivo.svg" (guárdalo en public/marcas/), url: "https://..." (opcional), color: true (opcional: conserva los colores del logo), alto: 68 (opcional: alto en px, útil para logos cuadrados) }
 // Por defecto los logos se muestran en blanco, como un muro de marcas sobre fondo oscuro.
-export const MARCAS = [];
+export const MARCAS = [
+  { n: "Smoosh", logo: "smoosh.png", color: true },
+  { n: "Kura Studio", logo: "kura-studio.png", alto: 68 },
+];
 // Tecnología con la que trabaja kodialabs (carrusel "Marcas y tecnología con las que trabajamos").
 // Cada una: { n: "Nombre", logo: "archivo.svg" (en public/tech/) }. Solo incluye lo que realmente uses. Los logos se muestran en blanco.
 export const HERRAMIENTAS = [
