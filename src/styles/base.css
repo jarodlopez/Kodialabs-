@@ -326,4 +326,5 @@ body:not(:has(.pf))::before{content:"";position:fixed;inset:0;z-index:0;pointer-
 .fund img{width:72px;height:72px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:2px solid var(--lime);padding:2px;background:var(--bg)}
 .fund b{display:block;font:600 1rem var(--display);letter-spacing:-.01em}
 .fund em{display:block;font-style:normal;color:var(--muted);font-size:.88rem;margin-top:2px}
+.fund i{display:block;font-style:normal;margin-top:8px;font:600 .72rem var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--lime)}
 .fund:hover{transform:translateY(-3px)}
