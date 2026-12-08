@@ -2,7 +2,7 @@
 
 Sitio web de kodialabs (fotografía, video y tecnología, Managua, Nicaragua). Astro 5 en modo estático, sin framework de UI y sin CSS externo. Contenido en español (`lang="es"`, locale `es_NI`). Despliegue: Vercel (https://kodialabs-chi.vercel.app); al hacer push a `main` el sitio se actualizó solo (conexión no verificada en el panel de Vercel).
 
-Comandos: `npm run dev` · `npm run build` (salida en `dist/`) · `npm run preview`. No hay tests ni linter: comprueba con `npm run build`.
+Comandos: `npm run dev` · `npm run build` (salida en `dist/`) · `npm run preview` · **`npm test`** (build + `scripts/check.mjs`: páginas, `<title>`, JSON-LD válido, sintaxis de los scripts en línea, textos «undefined», enlaces/recursos internos, sitemap, noindex del admin y datos de `data.js`/portafolio; sin dependencias). Corre `npm test` antes de subir a `main`. No hay linter.
 
 ## Mapa de archivos
 
@@ -12,13 +12,16 @@ Comandos: `npm run dev` · `npm run build` (salida en `dist/`) · `npm run previ
 | `src/personal.js` | Contenido de la página personal `/jarod` (landing tipo linktree de Jarod): quién es, qué hace, cómo ayuda y enlaces. |
 | `src/pages/jarod.astro` | Página `/jarod` (usa `<Base bare>` y su propio `<style>` con alcance de página). Aún no está en el sitemap. |
 | `src/seo.js` | `SITE`, `SEO` (título/desc por segmento), JSON-LD: `negocio`, `crumbs()`, `faq()`. |
-| `src/layouts/Base.astro` | Layout único: `<head>` (meta, OG, Twitter, canonical, robots, JSON-LD, GA), nav, footer, barra fija, botón de chat, scripts inline y **todo el CSS** (`<style is:global>`). |
+| `src/layouts/Base.astro` | Layout único: `<head>` (meta, OG, Twitter, canonical, robots, JSON-LD, GA), nav, footer, barra fija y botón de chat. El **CSS global** está en `src/styles/base.css` y los scripts en línea (`attr`, `track`, `rv`, `rv-init`, `wa`) en `src/scripts/*.js`, que el layout inserta tal cual con `?raw` + `set:html` (siguen siendo en línea, con el mismo orden y tiempo de carga). |
 | `src/pages/index.astro` | Home: hero, tarjetas de servicios, galería, historia, FAQ (array `FAQ` en el frontmatter), cierre. |
 | `src/pages/[seg].astro` | Una página por segmento de `ORDER` (`/empresas`, `/personas`, `/digital`), con paquetes, pasos y JSON-LD de servicio/ofertas. |
 | `src/pages/diagnostico/[...seg].astro` | Quiz (`/diagnostico` y `/diagnostico/<seg>`). Es `noindex`. |
 | `src/pages/sitemap.xml.js` | Genera `/sitemap.xml` en el build desde `ORDER`, con `lastmod` = fecha del build. |
 | `src/quiz.js` | Lógica del quiz: `result()` (recomienda paquete), `pdf()` (jsPDF, import dinámico), formulario de lead, envío a `LEAD_URL`, `initQuiz()`. |
 | `docs/` | `LEADS.md` (instalar la hoja de leads) y `leads-apps-script.gs` (código para pegar en Google Apps Script). No se publica. |
+| `src/styles/` | `base.css` (global del sitio), `portafolio.css` (prefijo `.pt-`) y `admin.css` (panel). |
+| `src/scripts/` | JS en archivos propios: `attr.js`, `track.js`, `rv.js`, `rv-init.js`, `wa.js` (en línea desde `Base`), `portafolio-ui.js` (lo empaqueta Astro) y `admin.js` (en línea; recibe la configuración por `window.__ADM`). |
+| `scripts/check.mjs` | Comprobaciones de `npm test`. |
 | `src/fotos.js` | `foto(nombre)` y `galeria()`: buscan imágenes en `public/` por nombre. |
 | `src/components/Ico.astro` | Íconos SVG de "vidrio". Uso: `<Ico name="camera" size="sm" />`. |
 | `public/` | Estáticos: `foto-*.jpg`, `logo.png`, `og.jpg` (1200x630), `favicon.svg`, `robots.txt`. |
@@ -30,7 +33,7 @@ Comandos: `npm run dev` · `npm run build` (salida en `dist/`) · `npm run previ
 - **Número de WhatsApp / GA / URL de leads**: constantes al inicio de `src/data.js`.
 - **Mostrar u ocultar un servicio**: `ORDER` en `data.js`. `bodas` y `eventos` existen en `S` pero están ocultos a propósito (no hay portafolio); al agregarlos a `ORDER` aparecen en nav, home, sitemap y rutas. Si se reactivan, añade su entrada en `SEO` de `seo.js` y su ícono en `ICON` de `index.astro` y en el mapa inline de `Ico` en `[seg].astro` (si no, usa `layers`).
 - **Fotos**: se agregan en `public/` con estos nombres exactos (jpg/jpeg/webp/png) y aparecen solas: `foto-hero`, `foto-empresas`, `foto-personas`, `foto-digital`, `foto-galeria-1` … `foto-galeria-6`. Si falta una, ese bloque simplemente no se muestra (la galería "Trabajo reciente" hoy no aparece por eso).
-- **Estilos**: todo en `<style is:global>` de `Base.astro`. Variables en `:root` (`--bg`, `--ink`, `--muted`, `--lime`, `--line`, `--display`). Hay un `@media (max-width:700px)` dentro del bloque que oculta el botón principal duplicado del hero en móvil.
+- **Estilos**: todo en `src/styles/base.css` (lo importa `Base.astro`). Variables en `:root` (`--bg`, `--ink`, `--muted`, `--lime`, `--line`, `--display`). Hay un `@media (max-width:700px)` dentro del bloque que oculta el botón principal duplicado del hero en móvil.
   - **Fondo de profundidad**: 2 luces lima muy tenues en los costados (`<i class="lava l1">` y `l2` dentro de `.bg`, fijo), con grano fino (`.bg::after`), movimiento lento de 72–96 s y paralaje al hacer scroll (`lavaS1..2`); parece luz detrás de un cristal esmerilado. Mantenlo sutil: nada de grandes manchas verdes (el cliente rechazó esa versión por poco profesional). Se detiene con `prefers-reduced-motion`.
   - **Home limpio**: se quitaron a propósito el orbe de íconos, la banda "¿No sabes cuál elegir?", el botón "Escríbenos" del nav y los botones de segmentos del nav en el inicio (siguen en las demás páginas). Los llamados fijos son solo la barra inferior y el chat. El bloque "Agencia creativa en Managua, Nicaragua" va dentro de la sección de servicios y el FAQ tiene 5 preguntas. No los vuelvas a añadir sin que el dueño lo pida.
   - **Efectos del home (como /jarod)**: etiquetas de sección lima sólidas (los `h2` de las secciones tras el hero), separadores punteados lima, cuadrícula tenue de fondo en todas las páginas menos `/jarod`, que tiene la suya (`body:not(:has(.pf))::before`), chips de tecnología flotantes en el hero (`.fl`, solo ≥900px y con foto de hero; `drift` se detiene con `prefers-reduced-motion`) y esquinas lima al pasar el cursor por las tarjetas de servicio. Las tres "píldoras" de palabras clave se quitaron a propósito: ahora son enlaces dentro del párrafo "Agencia creativa en Managua" (`.kwp a`), que conserva el enlazado interno SEO. No las vuelvas a convertir en botones.
