@@ -29,6 +29,8 @@ const newOrder = () => {
   return "KL-" + String(t.getFullYear()).slice(2) + p(t.getMonth() + 1) + p(t.getDate()) + "-" + [...r].map((v) => c[v % c.length]).join("");
 };
 
+const desdeTxt = (x) => (x.r && /^desde/i.test(x.r) ? "Desde " : "");
+
 export function result(Q) {
   const s = S[Q.seg], a = Q.a;
   const i = a.sc < 3 ? (s.scp ? s.scp[a.sc] : a.sc) : PT[Q.seg][a.pain];
@@ -36,14 +38,14 @@ export function result(Q) {
   let ad = ADD[Q.seg][a.pain];
   if (ad && i > ad[2]) ad = null;
   let adj = 0, al = "";
-  if (a.when === 0) {
+  if (a.when === 0 && !x.mes) {
     adj = Math.max(RUSH.min, Math.round(x.p * RUSH.pct)); al = "Prioridad de agenda (menos de 2 semanas)";
     // La urgencia nunca debe dejar el total igual o por encima del paquete siguiente
     const nx = s.pk[i + 1];
     if (nx) adj = Math.max(0, Math.min(adj, nx.p - 1 - x.p - (ad ? ad[1] : 0)));
     if (!adj) al = "";
   }
-  if (a.when === 2 && x.p >= EARLY.minPrice) { adj = -Math.round(x.p * EARLY.pct); al = "Descuento por reservar con anticipación"; }
+  if (a.when === 2 && !x.mes && x.p >= EARLY.minPrice) { adj = -Math.round(x.p * EARLY.pct); al = "Descuento por reservar con anticipación"; }
   const tot = x.p + (ad ? ad[1] : 0) + adj;
   return { s, a, i, x, ad, adj, al, tot, seg: Q.seg };
 }
@@ -72,9 +74,9 @@ export function pdf(J, R, logo) {
   const rows = [[s.label + " · " + (x.r ? "" : "Paquete ") + x.n + " (" + x.u + ")", x.p]];
   if (R.ad) rows.push([R.ad[0], R.ad[1]]);
   if (R.adj) rows.push([R.al, R.adj]);
-  rows.forEach((r) => { y += 8; ens(8); tx(r[0], 15, 11, K, 0); tx((r[1] < 0 ? "–" : "") + (x.r && r === rows[0] ? "Desde " : "") + "$" + Math.abs(r[1]), W - 15, 11, K, 0, { align: "right" }); });
+  rows.forEach((r) => { y += 8; ens(8); tx(r[0], 15, 11, K, 0); tx((r[1] < 0 ? "–" : "") + (r === rows[0] ? desdeTxt(x) : "") + "$" + Math.abs(r[1]), W - 15, 11, K, 0, { align: "right" }); });
   y += 5; d.setDrawColor(210, 205, 200); d.setLineWidth(0.2); d.line(15, y, W - 15, y);
-  y += 9; d.setFillColor(L[0], L[1], L[2]); d.roundedRect(W - 15 - 44, y - 8.5, 44, 12.5, 3, 3, "F"); tx("TOTAL", 15, 12, K, 1); tx((x.r ? "Desde " : "") + "$" + R.tot, W - 15 - 4, 18, K, 1, { align: "right" });
+  y += 9; d.setFillColor(L[0], L[1], L[2]); d.roundedRect(W - 15 - 44, y - 8.5, 44, 12.5, 3, 3, "F"); tx("TOTAL", 15, 12, K, 1); tx(desdeTxt(x) + "$" + R.tot, W - 15 - 4, 18, K, 1, { align: "right" });
   y += 14; ens(14); tx("QUÉ INCLUYE", 15, 8, G, 1);
   const inc = [];
   if (pv && !x.r) inc.push("Todo lo del paquete " + pv.n + ", y además:");
@@ -88,7 +90,8 @@ export function pdf(J, R, logo) {
   y += 2; tx("Condiciones", 20, 10, K, 1);
   y += 6; tx("Cotización válida por 7 días. La fecha se reserva con un anticipo del 50%.", 20, 9.5, [70, 70, 70], 0);
   y += 5.5; tx("Pago en dólares o en córdobas al tipo de cambio oficial del BCN del día.", 20, 9.5, [70, 70, 70], 0);
-  if (x.r) { y += 5.5; tx("Precio inicial sugerido (rango " + x.r + "): el valor final se confirma tras definir el alcance.", 20, 9.5, [70, 70, 70], 0); }
+  if (x.mes) { y += 5.5; tx("Membresía mensual con permanencia mínima de 6 meses. Dominio y licencias aparte.", 20, 9.5, [70, 70, 70], 0); }
+  else if (x.r) { y += 5.5; tx("Precio inicial sugerido: el valor final se confirma tras definir el alcance.", 20, 9.5, [70, 70, 70], 0); }
   y += 5.5; tx("No incluye viáticos fuera de Managua.", 20, 9.5, [70, 70, 70], 0);
   y += 5.5; tx("Para confirmar, comparte tu número de orden por WhatsApp.", 20, 9.5, [70, 70, 70], 0);
   d.setPage(d.getNumberOfPages()); y = 285;
@@ -138,9 +141,9 @@ export function initQuiz(el) {
       // Evento de conversión en Google Analytics (sin datos personales)
       try { if (window.gtag) window.gtag("event", "generate_lead", { value: tot, currency: "USD", servicio: s.label }); } catch (e) {}
     }
-    const bd = `<div class="bd"><div><span>${x.r ? "" : "Paquete "}${x.n}</span><span>${x.r ? "Desde " : ""}$${x.p}</span></div>${ad ? `<div><span>${ad[0]}</span><span>+$${ad[1]}</span></div>` : ""}${adj ? `<div><span>${al}</span><span>${adj > 0 ? "+" : "–"}$${Math.abs(adj)}</span></div>` : ""}<div class="tot"><span>Total</span><span>${x.r ? "Desde " : ""}$${tot}</span></div></div>`;
+    const bd = `<div class="bd"><div><span>${x.r ? "" : "Paquete "}${x.n}</span><span>${desdeTxt(x)}$${x.p}${x.mes ? " al mes" : ""}</span></div>${ad ? `<div><span>${ad[0]}</span><span>+$${ad[1]}</span></div>` : ""}${adj ? `<div><span>${al}</span><span>${adj > 0 ? "+" : "–"}$${Math.abs(adj)}</span></div>` : ""}<div class="tot"><span>Total</span><span>${desdeTxt(x)}$${tot}${x.mes ? " al mes" : ""}</span></div></div>`;
     const li = (x.items || x.extra).map((t) => `<li${x.extra ? ' class="new"' : ""}>${t}</li>`).join("");
-    return `<button class="linkbtn" data-back>← Cambiar respuestas</button><h2 style="margin-top:18px">Tu oferta</h2><p class="lead" style="margin-top:16px">${a.sc === 3 ? "Como aún no tenías claro el tamaño, la armamos según lo que más te preocupa." : "Armada según lo que nos contaste."}</p><div class="res"><article class="card feat"><h3>${x.n}</h3><div class="price">${x.r ? "Desde " : ""}$${tot}<small>${x.r ? "precio inicial · " : "total · "}${x.u}</small></div>${bd}<p class="sub">${i && !x.r ? "Todo lo de " + s.pk[i - 1].n.toLowerCase() + ", y además:" : "Incluye:"}</p><ul>${li}</ul><a class="btn" href="${wa(m)}">Pedir esta oferta</a><button class="btn line" style="width:100%;margin-top:12px;cursor:pointer" data-dl>Descargar cotización en PDF</button><p class="sm" id="dlmsg" role="status">Cotización N.º ${Q.ord} para ${esc(L.nombre)} · válida por 7 días. Sin compromiso.</p></article><p class="why"><b style="font-weight:500">Para lo que te preocupa:</b> ${s.pain[a.pain][1]}</p><div class="cta-row"><a class="btn line" href="/${Q.seg}">Ver todos los paquetes</a></div></div>`;
+    return `<button class="linkbtn" data-back>← Cambiar respuestas</button><h2 style="margin-top:18px">Tu oferta</h2><p class="lead" style="margin-top:16px">${a.sc === 3 ? "Como aún no tenías claro el tamaño, la armamos según lo que más te preocupa." : "Armada según lo que nos contaste."}</p><div class="res"><article class="card feat"><h3>${x.n}</h3><div class="price">${desdeTxt(x)}$${tot}<small>${x.mes ? x.u : (x.r ? "precio inicial · " : "total · ") + x.u}</small></div>${bd}<p class="sub">${i && !x.r ? "Todo lo de " + s.pk[i - 1].n.toLowerCase() + ", y además:" : "Incluye:"}</p><ul>${li}</ul><a class="btn" href="${wa(m)}">Pedir esta oferta</a><button class="btn line" style="width:100%;margin-top:12px;cursor:pointer" data-dl>Descargar cotización en PDF</button><p class="sm" id="dlmsg" role="status">Cotización N.º ${Q.ord} para ${esc(L.nombre)} · válida por 7 días. Sin compromiso.</p></article><p class="why"><b style="font-weight:500">Para lo que te preocupa:</b> ${s.pain[a.pain][1]}</p><div class="cta-row"><a class="btn line" href="/${Q.seg}">Ver todos los paquetes</a></div></div>`;
   }
 
   const draw = () => { el.innerHTML = view(); window.scrollTo(0, 0); };

@@ -110,9 +110,9 @@ export const S = {
     ]
   },
   digital: {
-    label: "Web y sistemas", tile: "t4", short: "Landing, tienda, catálogo y CRM.",
+    label: "Web y sistemas", tile: "t4", short: "Landing, tienda online y proyectos a medida.",
     h: "Tu negocio, siempre abierto.",
-    lead: "Landing pages, tiendas online, catálogos web y herramientas a medida, como un CRM para dar seguimiento a tus clientes.",
+    lead: "Landing pages, tiendas online en membresía y proyectos web a medida, como un CRM para dar seguimiento a tus clientes.",
     uso: ["Captar clientes", "Vender online", "Mostrar mi catálogo", "Organizar mi equipo y clientes"],
     pain: [
       ["Pierdo clientes por no dar seguimiento", "Un CRM con seguimiento y recordatorios para que nadie se quede sin respuesta."],
@@ -120,23 +120,34 @@ export const S = {
       ["Manejo todo en Excel y WhatsApp", "Un sistema donde clientes, ventas y tareas viven en un solo lugar."],
       ["Todavía no tengo web", "Te la entregamos publicada y lista para recibir clientes."]
     ],
-    sc: ["Una página para captar clientes", "Un catálogo o tienda para vender", "Un sistema para organizar mi negocio", "No lo sé todavía"],
-    scp: [1, 4, 5], // producto recomendado para cada respuesta de tamaño (índices de pk)
-    // OCULTO a propósito (puede asustar clientes). Planes de mantenimiento, borrador del estudio de mercado de dic. 2026. Para mostrarlos, renombra `planesOcultos` a `planes`.
+    sc: ["Una página para captar clientes", "Una tienda online pequeña", "Una tienda online grande", "No lo sé todavía"],
+    scp: [0, 2, 3], // producto recomendado para cada respuesta de tamaño (índices de pk)
+    // Mantenimiento mensual: OCULTO a propósito (puede asustar clientes). Para mostrarlo, renombra `planesOcultos` a `planes`.
     planesOcultos: [
       { n: "Essential", p: 25, lim: "Hasta 30 min de soporte al mes", items: ["Monitoreo básico del sitio", "Revisión de disponibilidad", "Soporte por correo"] },
       { n: "Growth", p: 49, lim: "Hasta 1 h de trabajo al mes", feat: 1, items: ["Todo lo de Essential", "Copias de seguridad cuando aplique", "Actualizaciones y cambios menores"] },
       { n: "Business", p: 99, lim: "Hasta 2 h de trabajo al mes", items: ["Prioridad en la atención", "Monitoreo reforzado", "Reporte mensual", "Mejoras pequeñas"] }
     ],
-    // Precios iniciales sugeridos: p = precio inicial (base del quiz y del "Desde"), hi = tope del rango (sin tope = "Desde"), r = texto a mostrar.
-    // Cada producto se describe por sí solo (no son paquetes acumulativos). Textos de "incluye" y plazos de los 4 nuevos: borrador por confirmar.
+    pasos: [["Cuéntanos tu caso", "Responde unas preguntas rápidas."], ["Recibe tu propuesta", "Un plan pensado para ti."], ["Montaje", "Armamos tu sitio o tu tienda."], ["Lanzamiento", "Publicamos y te acompañamos."]],
+    grupos: [
+      { id: "landing", t: "Landing page", nota: "Pago único en dólares (USD). Incluye hosting por 1 año." },
+      { id: "tienda", t: "Tienda online en membresía", nota: "Pago mensual en dólares (USD), según la cantidad de productos. Permanencia mínima de 6 meses. Dominio y licencias aparte. El cobro con tarjeta se agrega cuando tu negocio ya tiene su afiliación bancaria." }
+    ],
+    // p = precio inicial (base del quiz y del "Desde"), r = texto del precio, u = unidad/plazo, mes = se cobra cada mes, g = grupo.
+    // Textos de "incluye": borrador por confirmar con costos reales.
     pk: [
-      { n: "Plan básico", p: 40, r: "Desde $40", u: "al mes", items: ["Página web o tienda pequeña sobre plantilla, lista para usar", "Diseño adaptado a celular", "Pedidos y contacto por WhatsApp", "Hosting y mantenimiento básico incluidos", "Soporte por WhatsApp", "Alcance y límites se definen al cotizar"] },
-      { n: "Landing page", p: 150, hi: 250, r: "$150–250", u: "7 días", items: ["Landing de 1 página a medida", "Diseño adaptado a celular", "Formulario y botón de WhatsApp", "Publicada en línea (dominio y hosting aparte)"] },
-      { n: "Website corporativo", p: 300, hi: 500, r: "$300–500", u: "2 semanas", items: ["Sitio de varias páginas (inicio, servicios, nosotros, contacto)", "Diseño adaptado a celular", "Formulario y botón de WhatsApp", "Optimización básica para Google"] },
-      { n: "Website con CMS", p: 500, hi: 800, r: "$500–800", u: "3 semanas", feat: 1, items: ["Todo lo de un website corporativo", "Panel para editar tú mismo textos, fotos y páginas", "Sección de blog o novedades", "Capacitación para usar el panel"] },
-      { n: "Ecommerce", p: 700, hi: 1200, r: "$700–1,200", u: "3–4 semanas", items: ["Tienda online con catálogo de productos", "Pedidos por WhatsApp y enlace de pago", "Panel para editar tú mismo", "Buscador y filtros"] },
-      { n: "Web app / MVP", p: 1000, r: "Desde $1,000", u: "4–6 semanas", items: ["Sistema a medida, como un CRM de seguimiento de clientes", "Usuarios, roles y reportes", "Recordatorios automáticos", "Capacitación a tu equipo", "Alcance final confirmado tras un diagnóstico"] }
+      { g: "landing", n: "Landing page", p: 90, r: "Desde $90", u: "pago único", items: ["Página única con hasta 5 secciones", "Diseño adaptado a celular", "Botón de WhatsApp y formulario", "Hosting incluido por 1 año", "Una ronda de ajustes", "Entrega en 5–7 días (dominio aparte)"] },
+      { g: "tienda", n: "Emprende", p: 40, r: "$40", u: "al mes", mes: 1, lim: "Hasta 10 productos", items: ["Tienda con catálogo de productos", "Pedidos por WhatsApp", "Diseño adaptado a celular", "Hosting y mantenimiento básico incluidos", "Soporte por WhatsApp", "Tú subes tus productos"] },
+      { g: "tienda", n: "Crece", p: 65, r: "$65", u: "al mes", mes: 1, feat: 1, lim: "Hasta 50 productos", items: ["Todo lo de Emprende", "Panel para editar tú mismo", "Cupones y promociones", "Buscador y filtros", "Reporte mensual de pedidos", "Carga de tus primeros 20 productos", "Opcional: agente virtual con IA que atiende consultas y agenda citas"] },
+      { g: "tienda", n: "Pro", p: 95, r: "$95", u: "al mes", mes: 1, lim: "Hasta 150 productos", items: ["Todo lo de Crece", "Hasta 2 usuarios administradores", "Control básico de inventario", "Avisos de nuevos pedidos", "Carga de tus primeros 50 productos", "Soporte prioritario"] },
+      { g: "tienda", n: "Negocio", p: 150, r: "Desde $150", u: "al mes", mes: 1, lim: "Más de 150 productos", items: ["Todo lo de Pro", "Integraciones a medida", "Varios usuarios y permisos", "Soporte con plazo de respuesta acordado", "Alcance definido al cotizar"] }
+    ],
+    // Proyectos a medida: sin precio, cada uno se cotiza según su alcance.
+    otros: [
+      { n: "Website corporativo", d: "Sitio de varias páginas para presentar tu empresa, con diseño de marca y optimización básica para Google." },
+      { n: "Website con CMS", d: "Sitio que tú mismo puedes editar: textos, fotos, páginas y blog." },
+      { n: "Tienda a medida", d: "Ecommerce con funciones propias: catálogos grandes, integraciones y flujos especiales." },
+      { n: "Web app / sistema a medida", d: "Herramientas a la medida de tu operación, como un CRM, reportes o paneles internos." }
     ]
   }
 };
@@ -147,7 +158,7 @@ export const ADD = {
   personas: [null, ["Retoque premium", 15, 9], ["Asesoría de estilo", 15, 1], ["Búsqueda de locación", 15, 9]],
   bodas: [["Segundo fotógrafo", 180, 0], ["Entrega prioritaria", 95, 1], null, ["Sesión de pareja previa", 90, 0]],
   eventos: [["Galería compartida", 25, 0], ["Entrega en 48 h", 35, 0], null, ["Reel del evento", 75, 1]],
-  digital: [["Recordatorios automáticos", 95, 4], ["Auditoría de conversión", 65, 9], ["Migración de tus datos", 120, 4], ["Dominio y hosting (1er año)", 60, 9]]
+  digital: [null, null, null, null]
 };
 // Paquete recomendado cuando el cliente responde "No lo sé todavía", según su preocupación
-export const PT = { empresas: [0, 1, 1, 1], personas: [0, 1, 1, 0], bodas: [2, 1, 1, 1], eventos: [1, 1, 0, 2], digital: [5, 1, 5, 2] };
+export const PT = { empresas: [0, 1, 1, 1], personas: [0, 1, 1, 0], bodas: [2, 1, 1, 1], eventos: [1, 1, 0, 2], digital: [2, 0, 2, 0] };

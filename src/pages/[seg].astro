@@ -13,6 +13,7 @@ const s = S[seg];
 const img = foto(seg);
 const seo = SEO[seg] || { title: `${s.label} | kodialabs`, desc: s.lead, service: s.label };
 const desde = Math.min(...s.pk.map((x) => x.p));
+const desdeMes = s.pk.find((x) => x.p === desde)?.mes;
 const rango = s.pk.some((x) => x.r);
 const schema = [
   crumbs([["Inicio", "/"], [s.label, "/" + seg]]),
@@ -37,7 +38,7 @@ const schema = [
   },
 ];
 ---
-<Base title={seo.title} desc={`${seo.desc} Desde $${desde} USD.`} seg={seg} schema={schema}>
+<Base title={seo.title} desc={`${seo.desc} Desde $${desde} USD${desdeMes ? " al mes" : ""}.`} seg={seg} schema={schema}>
   <section class="hero">
     <div class="wrap">
       <div class="segtop">
@@ -53,20 +54,40 @@ const schema = [
 
   <section style="padding-top:8px">
     <div class="wrap">
-      <h2>Paquetes para {s.label.toLowerCase()}</h2>
-      <p class="note">{rango ? "Precios iniciales sugeridos en dólares (USD). El valor final depende del alcance y se confirma tras un diagnóstico." : "Precios en dólares (USD). Cada paquete incluye todo lo del anterior y suma más."}</p>
-      <div class="cards">
-        {s.pk.map((x, i) => (
-          <article class={`card${x.feat ? " feat" : ""}`}>
-            <h3>{x.n}</h3>
-            <div class="price">{x.r || `$${x.p}`}<small>{x.u}</small></div>
-            {!rango && <span class="delta">{i ? `+$${x.p - s.pk[i - 1].p} vs. ${s.pk[i - 1].n.toLowerCase()}` : "Para empezar"}</span>}
-            <p class="sub">{i && !rango ? `Todo lo de ${s.pk[i - 1].n.toLowerCase()}, y además:` : "Incluye:"}</p>
-            <ul>{(x.items || x.extra).map((t) => <li class={x.extra ? "new" : undefined}>{t}</li>)}</ul>
-            <a class={`btn${x.feat ? "" : " line"}`} href={wa(`Hola kodialabs, quiero ${rango ? "cotizar" : "el paquete"} ${x.n} para ${s.label.toLowerCase()}`)}>{rango ? `Cotizar ${x.n}` : `Reservar ${x.n.toLowerCase()}`}</a>
-          </article>
-        ))}
-      </div>
+      {(s.grupos || [{ id: null, t: `Paquetes para ${s.label.toLowerCase()}`, nota: rango ? "Precios iniciales sugeridos en dólares (USD). El valor final depende del alcance y se confirma tras un diagnóstico." : "Precios en dólares (USD). Cada paquete incluye todo lo del anterior y suma más." }]).map((gr, gi) => (
+        <>
+          {gr.id ? <h2 style={gi ? "margin-top:72px" : undefined}>{gr.t}</h2> : <h2>{gr.t}</h2>}
+          <p class="note">{gr.nota}</p>
+          <div class="cards">
+            {s.pk.map((x, i) => ({ x, i })).filter(({ x }) => !gr.id || x.g === gr.id).map(({ x, i }) => (
+              <article class={`card${x.feat ? " feat" : ""}`}>
+                <h3>{x.n}</h3>
+                <div class="price">{x.r || `$${x.p}`}<small>{x.u}</small></div>
+                {x.lim && <span class="delta">{x.lim}</span>}
+                {!rango && <span class="delta">{i ? `+$${x.p - s.pk[i - 1].p} vs. ${s.pk[i - 1].n.toLowerCase()}` : "Para empezar"}</span>}
+                {!x.lim && <p class="sub">{i && !rango ? `Todo lo de ${s.pk[i - 1].n.toLowerCase()}, y además:` : "Incluye:"}</p>}
+                <ul>{(x.items || x.extra).map((t) => <li class={x.extra ? "new" : undefined}>{t}</li>)}</ul>
+                <a class={`btn${x.feat ? "" : " line"}`} href={wa(`Hola kodialabs, quiero ${x.mes ? "el plan" : rango ? "cotizar" : "el paquete"} ${x.n} para ${s.label.toLowerCase()}`)}>{x.mes ? `Quiero ${x.n}` : rango ? `Cotizar ${x.n}` : `Reservar ${x.n.toLowerCase()}`}</a>
+              </article>
+            ))}
+          </div>
+        </>
+      ))}
+      {s.otros && (
+        <>
+          <h2 style="margin-top:72px">Otros proyectos a medida</h2>
+          <p class="note">Cada proyecto tiene su medida. Cuéntanos qué necesitas y te preparamos una propuesta.</p>
+          <div class="cards">
+            {s.otros.map((x) => (
+              <article class="card">
+                <h3>{x.n}</h3>
+                <p class="sub" style="margin-top:14px">{x.d}</p>
+                <a class="btn line" href={wa(`Hola kodialabs, quiero cotizar un proyecto: ${x.n}`)}>Cotizar proyecto</a>
+              </article>
+            ))}
+          </div>
+        </>
+      )}
       {s.planes && (
         <>
           <h2 style="margin-top:72px">Planes mensuales</h2>
@@ -85,10 +106,7 @@ const schema = [
         </>
       )}
       <ol class="steps">
-        <li><b>Cuéntanos tu caso</b><span>Responde unas preguntas rápidas.</span></li>
-        <li><b>Recibe tu oferta</b><span>Un paquete pensado para ti.</span></li>
-        <li><b>Sesión</b><span>Te guiamos para verte natural.</span></li>
-        <li><b>Recibe tu resultado</b><span>Entrega lista y a tiempo.</span></li>
+        {(s.pasos || [["Cuéntanos tu caso", "Responde unas preguntas rápidas."], ["Recibe tu oferta", "Un paquete pensado para ti."], ["Sesión", "Te guiamos para verte natural."], ["Recibe tu resultado", "Entrega lista y a tiempo."]]).map(([t, d]) => <li><b>{t}</b><span>{d}</span></li>)}
       </ol>
     </div>
   </section>
