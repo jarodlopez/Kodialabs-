@@ -1,12 +1,12 @@
 # Portafolio de /jarod
 
-Muestra tus galerías en `/jarod` (sección «Portafolio», que aparece sola cuando hay al menos una galería con fotos) y se administra en **`/jarod/admin`**.
+En `/jarod` aparece una vista corta (una fila con lo mejor de tus galerías y el botón «Ver portafolio completo», solo cuando hay fotos). Todas las galerías están en **`/jarod/portafolio`**, y se administran en **`/jarod/admin`**.
 
 No hay nada que configurar: usa lo que ya tiene Kodiashop.
 
 - **Entrar:** con el correo y la contraseña de Firebase de Kodiashop (la misma cuenta del panel de Kodiashop).
 - **Datos:** el campo `portafolio` del documento `settings/store` de Firestore (el mismo documento que ya guarda el panel de Kodiashop, con sus mismos permisos): `[{ id, nombre, desc, fotos: [{ u, t, w, h }] }]`. El orden del arreglo es el orden en la página.
-- **Fotos:** se comprimen en el navegador (máx. 2000 px, JPG) y se suben a ImgBB (cuenta gratuita de Kodiashop). La clave de ImgBB está en `src/portafolio.js`, a propósito, porque es el plan gratuito.
+- **Fotos:** se comprimen en el navegador (máx. 1600 px, JPG calidad 80%, hasta 1,5 MB) y se suben a ImgBB (cuenta gratuita de Kodiashop). La clave de ImgBB está en `src/portafolio.js`, a propósito, porque es el plan gratuito.
 - **Lectura pública** en `src/portafolio.js` (por REST, sin SDK).
 
 ## Usar el panel

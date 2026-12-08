@@ -1,0 +1,29 @@
+---
+// Portafolio completo de Jarod: todas las galerías. Desde /jarod se llega con el botón "Ver portafolio completo".
+import Base from "../../layouts/Base.astro";
+import Portafolio from "../../components/Portafolio.astro";
+import { YO } from "../../personal.js";
+---
+<Base
+  bare
+  title="Portafolio | Jarod López"
+  desc="Portafolio de trabajos de Jarod López, fundador de kodialabs en Managua, Nicaragua: fotografía, video y proyectos digitales."
+  image={YO.og}
+  imageAlt="Portafolio de Jarod López"
+>
+  <div class="pp">
+    <a class="back" href="/jarod">← Volver a mi página</a>
+    <h1>Portafolio</h1>
+    <Portafolio completo />
+    <footer class="pie">© 2026 {YO.nombreCompleto} · {YO.ubicacion} · <a href="/">Conocer kodialabs</a></footer>
+  </div>
+</Base>
+
+<style>
+  .pp{overflow-x:clip;max-width:1080px;margin:0 auto;padding:40px 22px calc(48px + env(safe-area-inset-bottom,0px));position:relative;z-index:1}
+  .back{display:inline-block;color:var(--muted);font-size:.95rem;margin-bottom:22px;transition:color .2s}
+  .back:hover{color:var(--lime)}
+  h1{margin:0 0 6px;font-size:clamp(3rem,14vw,6rem);line-height:.9;text-transform:uppercase;letter-spacing:-.04em;color:var(--lime)}
+  .pie{margin-top:70px;padding-top:22px;border-top:1px dotted rgba(199,253,28,.35);color:var(--muted);font-size:.85rem;text-align:center}
+  .pie a{color:var(--lime)}
+</style>

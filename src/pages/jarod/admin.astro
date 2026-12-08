@@ -143,17 +143,17 @@ import { FB, DOC, IMGBB_KEY } from "../../portafolio.js";
       // --- Comprimir antes de subir (la página carga más rápido) ---
       async function comprimir(file) {
         const bmp = await createImageBitmap(file, { imageOrientation: "from-image" });
-        const k = Math.min(1, 2000 / Math.max(bmp.width, bmp.height));
+        const k = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
         const w = Math.round(bmp.width * k), h = Math.round(bmp.height * k);
         const c = document.createElement("canvas");
         c.width = w; c.height = h;
         const x = c.getContext("2d");
         x.fillStyle = "#fff"; x.fillRect(0, 0, w, h);
         x.drawImage(bmp, 0, 0, w, h);
-        let q = 0.86, blob;
+        let q = 0.8, blob;
         for (;;) {
           blob = await new Promise((r) => c.toBlob(r, "image/jpeg", q));
-          if (!blob || blob.size <= 3_000_000 || q <= 0.5) break;
+          if (!blob || blob.size <= 1_500_000 || q <= 0.5) break;
           q -= 0.08;
         }
         if (!blob) throw new Error("No se pudo procesar la imagen");

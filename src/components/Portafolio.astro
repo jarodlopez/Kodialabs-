@@ -1,13 +1,22 @@
 ---
-// Portafolio de /jarod. Se oculta solo hasta que carga al menos una galería con fotos
-// (las galerías se administran en /jarod/admin y viven en Firestore).
+// Portafolio de /jarod. Dos modos:
+//  - vista (por defecto): una sola fila con lo mejor de las galerías y un botón a /jarod/portafolio. Se oculta si no hay fotos.
+//  - completo: todas las galerías (página /jarod/portafolio).
+// Las galerías se administran en /jarod/admin y viven en Firestore.
+const { completo = false } = Astro.props;
 ---
-<section class="pt" id="portafolio" hidden>
-  <svg class="pt-sp s1" width="34" height="34" viewBox="-22 -22 44 44" aria-hidden="true"><path d="M0 -20Q2.4 -2.4 20 0Q2.4 2.4 0 20Q-2.4 2.4 -20 0Q-2.4 -2.4 0 -20Z" fill="#c7fd1c"></path></svg>
-  <svg class="pt-sp s2" width="22" height="22" viewBox="-22 -22 44 44" aria-hidden="true"><path d="M0 -20Q2.4 -2.4 20 0Q2.4 2.4 0 20Q-2.4 2.4 -20 0Q-2.4 -2.4 0 -20Z" fill="#fff1e0"></path></svg>
-  <h2 class="pt-tag">Portafolio</h2>
-  <p class="pt-lead">Algunos de mis trabajos. Toca una foto para verla grande.</p>
+<section class={completo ? "pt full" : "pt"} id="portafolio" data-modo={completo ? "completo" : "vista"} hidden={!completo}>
+  {!completo && (
+    <>
+      <svg class="pt-sp s1" width="34" height="34" viewBox="-22 -22 44 44" aria-hidden="true"><path d="M0 -20Q2.4 -2.4 20 0Q2.4 2.4 0 20Q-2.4 2.4 -20 0Q-2.4 -2.4 0 -20Z" fill="#c7fd1c"></path></svg>
+      <svg class="pt-sp s2" width="22" height="22" viewBox="-22 -22 44 44" aria-hidden="true"><path d="M0 -20Q2.4 -2.4 20 0Q2.4 2.4 0 20Q-2.4 2.4 -20 0Q-2.4 -2.4 0 -20Z" fill="#fff1e0"></path></svg>
+      <h2 class="pt-tag">Portafolio</h2>
+      <p class="pt-lead">Una muestra de mi trabajo. Toca una foto para verla grande.</p>
+    </>
+  )}
   <div class="pt-list"></div>
+  <p class="pt-vacio" hidden>Estoy preparando mi portafolio. Vuelve pronto.</p>
+  {!completo && <div class="pt-cta" hidden><a class="btn" href="/jarod/portafolio" data-todo>Ver portafolio completo</a></div>}
   <dialog class="pt-lb" aria-label="Visor de fotos">
     <button class="pt-x" type="button" aria-label="Cerrar">×</button>
     <button class="pt-nav pt-p" type="button" aria-label="Foto anterior">‹</button>
@@ -24,7 +33,12 @@
   .pt-lead{margin:0 0 8px;color:var(--muted);max-width:34em}
   .pt-sp{position:absolute;pointer-events:none;opacity:.9}
   .pt-sp.s1{right:4px;top:18px}.pt-sp.s2{right:56px;top:64px}
+  .pt.full{margin-top:0;border-top:0;padding-top:0}
+  .pt-vacio{color:var(--muted);padding:24px 0}
+  .pt-cta{margin-top:26px}
   .pt-g{margin-top:44px;opacity:0;transform:translateY(40px)}
+  .pt.full .pt-g:first-child{margin-top:8px}
+  .pt:not(.full) .pt-g{margin-top:22px}
   .pt-g.in{animation:pt-up .8s cubic-bezier(.2,.7,.2,1) forwards}
   .pt-gh{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:10px}
   .pt-gh h3{margin:0;font:600 clamp(1.5rem,5.4vw,2.2rem) var(--display);letter-spacing:-.04em;line-height:1}
@@ -67,14 +81,26 @@
 
   async function init() {
     if (!root) return;
+    const completo = root.dataset.modo === "completo";
     let gs;
-    try { gs = await galerias(); } catch (e) { return; }
+    try { gs = await galerias(); } catch (e) { gs = []; }
     gs = gs.filter((g) => g && Array.isArray(g.fotos) && g.fotos.length);
-    if (!gs.length) return;
+    if (!gs.length) {
+      if (completo) root.querySelector(".pt-vacio").hidden = false;
+      return;
+    }
+    // Vista corta: una sola fila con las primeras fotos de cada galería, intercaladas (máx. 12).
+    if (!completo) {
+      const mix = [];
+      for (let r = 0; mix.length < 12 && gs.some((g) => g.fotos[r]); r++) {
+        gs.forEach((g) => { if (g.fotos[r] && mix.length < 12) mix.push({ ...g.fotos[r], g: g.nombre }); });
+      }
+      gs = [{ nombre: "Portafolio", fotos: mix, vista: true }];
+    }
 
     const item = (f, gi, i, dup) =>
       `<button type="button" class="pt-i${dup ? " pt-dup" : ""}" data-g="${gi}" data-i="${i}"${dup ? ' tabindex="-1" aria-hidden="true"' : ""}>` +
-      `<img src="${esc(thumb(f.u, 640))}" data-o="${esc(f.u)}" alt="${dup ? "" : esc(f.t || gs[gi].nombre)}" loading="lazy" decoding="async"` +
+      `<img src="${esc(thumb(f.u, 640))}" data-o="${esc(f.u)}" alt="${dup ? "" : esc(f.t || f.g || gs[gi].nombre)}" loading="lazy" decoding="async"` +
       (f.w && f.h ? ` width="${+f.w}" height="${+f.h}" style="aspect-ratio:${+f.w}/${+f.h}"` : "") + " /></button>";
 
     root.querySelector(".pt-list").innerHTML = gs.map((g, gi) => {
@@ -85,11 +111,17 @@
       const half = base.map(([f, i]) => item(f, gi, i, false)).join("");
       const copy = base.map(([f, i]) => item(f, gi, i, true)).join("");
       const dur = Math.max(28, base.length * 4.5);
-      return `<article class="pt-g"><div class="pt-gh"><h3>${esc(g.nombre)}</h3><span>${n} ${n === 1 ? "foto" : "fotos"}</span></div>` +
+      return `<article class="pt-g">` +
+        (g.vista ? "" : `<div class="pt-gh"><h3>${esc(g.nombre)}</h3><span>${n} ${n === 1 ? "foto" : "fotos"}</span></div>`) +
         (g.desc ? `<p class="pt-d">${esc(g.desc)}</p>` : "") +
         `<div class="pt-row${gi % 2 ? " rev" : ""}"><div class="pt-track" style="--d:${dur}s">${half}${copy}</div></div></article>`;
     }).join("");
     root.hidden = false;
+    const cta = root.querySelector(".pt-cta");
+    if (cta) {
+      cta.hidden = false;
+      cta.querySelector("a").addEventListener("click", () => { try { window.gtag && window.gtag("event", "click_portafolio_completo"); } catch (_) {} });
+    }
 
     // Si ImgBB/wsrv falla con la miniatura, usa la URL original.
     root.addEventListener("error", (e) => {
@@ -112,11 +144,11 @@
     const show = (gi, i) => {
       const fs = gs[gi].fotos;
       cg = gi; ci = (i + fs.length) % fs.length;
-      const f = fs[ci];
+      const f = fs[ci], nom = f.g || gs[gi].nombre;
       im.dataset.o = f.u;
       im.src = thumb(f.u, 1600);
-      im.alt = f.t || gs[gi].nombre;
-      cap.textContent = (f.t ? f.t + " · " : "") + gs[gi].nombre + " · " + (ci + 1) + " / " + fs.length;
+      im.alt = f.t || nom;
+      cap.textContent = (f.t ? f.t + " · " : "") + nom + " · " + (ci + 1) + " / " + fs.length;
       [ci + 1, ci - 1].forEach((k) => { const g = fs[(k + fs.length) % fs.length]; if (g) new Image().src = thumb(g.u, 1600); });
     };
     root.addEventListener("click", (e) => {
@@ -124,7 +156,7 @@
       if (!b) return;
       show(+b.dataset.g, +b.dataset.i);
       if (!lb.open) lb.showModal();
-      try { window.gtag && window.gtag("event", "ver_galeria", { galeria: gs[+b.dataset.g].nombre }); } catch (_) {}
+      try { window.gtag && window.gtag("event", "ver_galeria", { galeria: gs[+b.dataset.g].fotos[+b.dataset.i].g || gs[+b.dataset.g].nombre }); } catch (_) {}
     });
     lb.querySelector(".pt-x").addEventListener("click", () => lb.close());
     lb.querySelector(".pt-p").addEventListener("click", () => show(cg, ci - 1));
