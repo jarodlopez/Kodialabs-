@@ -55,3 +55,22 @@ Si cambias una UTM, edítala en `vercel.json` y los enlaces ya publicados siguen
 ## Quitar tus propias visitas
 
 El `vercel.com / referral` de tus informes casi seguro eres tú abriendo el sitio desde el panel de Vercel. En GA4: Administrar → Flujos de datos → Configurar ajustes de etiquetas → Definir tráfico interno (tu IP) y activa el filtro de tráfico interno. Mientras tanto, ignora esa fila.
+
+## Eventos que registra el sitio (qué hace la gente)
+
+Todos se ven en GA4 en Informes → Interacción → Eventos, sin datos personales:
+
+| Evento | Qué mide | Datos |
+|---|---|---|
+| `click_whatsapp` | Clic en cualquier botón de WhatsApp | `ubicacion` (menu, hero, tarjeta_servicio, barra_fija, burbuja_whatsapp, cierre, pie, cotizacion o `plan: Crece`…) y `pagina` |
+| `click_quiz` | Clic para entrar al quiz | `ubicacion`, `pagina` |
+| `click_servicio` | Clic en una tarjeta de servicio del inicio | `servicio` |
+| `ver_seccion` | Una sección entró en pantalla (una vez por visita) | `seccion`, `pagina` |
+| `abrir_pregunta` | Abrió una pregunta frecuente | `pregunta`, `pagina` |
+| `quiz_inicio` / `quiz_respuesta` | Primera respuesta y avance del quiz (para ver dónde se sale la gente) | `paso`, `servicio` |
+| `generate_lead` | Terminó el quiz y dejó sus datos | `value`, `servicio`, `fuente`, `campana` |
+| `ver_detalle_plan` | Abrió «Ver todo lo que incluye» | `plan` |
+| `comparar_planes` | Abrió la tabla de comparación | |
+| `toggle_pago` | Cambió entre Mensual y Anual | `modo` |
+
+Para verlos como informe: en GA4 → Administrar → Definiciones personalizadas → Dimensiones personalizadas, crea dimensiones de **ámbito Evento** con los parámetros `ubicacion`, `seccion`, `pagina`, `plan`, `servicio` y `pregunta`. Sin ese paso, GA4 cuenta los eventos pero no deja desglosarlos por esos datos. Marca `click_whatsapp` y `generate_lead` como **eventos clave**.

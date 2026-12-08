@@ -190,6 +190,7 @@ export function initQuiz(el) {
     if (b) {
       const c = steps()[Q.i], j = +b.dataset.j;
       if (c === "seg") Q.seg = ORDER[j]; else Q.a[c] = j;
+      try { if (window.gtag) window.gtag("event", Q.i === 0 ? "quiz_inicio" : "quiz_respuesta", { paso: Q.i + 1, servicio: Q.seg || pre || "" }); } catch (e) {}
       Q.i++; Q.ord = ""; draw(); return;
     }
     if (e.target.closest("[data-back]")) {

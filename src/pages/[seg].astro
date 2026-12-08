@@ -174,7 +174,7 @@ const ahorro = (x) => (typeof x.anual === "number" ? `$${(x.p * 12).toLocaleStri
     </div>
   </section>
 <script is:inline>
-(function(){var cb=document.querySelector("[data-cmp]"),cw=document.getElementById("cmp");if(cb&&cw)cb.addEventListener("click",function(){var h=cw.hidden;cw.hidden=!h;cb.textContent=h?"Ocultar comparación":"Comparar planes"});
+(function(){var cb=document.querySelector("[data-cmp]"),cw=document.getElementById("cmp");if(cb&&cw)cb.addEventListener("click",function(){var h=cw.hidden;cw.hidden=!h;if(h)try{window.gtag&&gtag("event","comparar_planes")}catch(e){};cb.textContent=h?"Ocultar comparación":"Comparar planes"});
 var c=document.querySelector(".cards[data-per]");if(!c)return;var bs=document.querySelectorAll(".per button");
 bs.forEach(function(b){b.addEventListener("click",function(){var a=b.getAttribute("data-per")==="a";c.setAttribute("data-per",a?"a":"m");
 bs.forEach(function(x){var on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-pressed",on?"true":"false")});
