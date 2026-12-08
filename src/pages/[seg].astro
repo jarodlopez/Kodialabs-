@@ -67,53 +67,51 @@ const ahorro = (x) => (typeof x.anual === "number" ? `$${(x.p * 12).toLocaleStri
                 <button type="button" class="on" data-per="m" aria-pressed="true">Mensual</button>
                 <button type="button" data-per="a" aria-pressed="false">Anual <em>2 meses gratis</em></button>
               </div>
+              {s.comparar && <button type="button" class="btn line cmpbtn" data-cmp>Comparar planes</button>}
             </div>
           )}
-          <div class={`cards${gr.id === "tienda" ? " c4" : ""}`} data-per={gr.id === "tienda" ? "m" : undefined}>
+          {gr.id === "tienda" && s.comparar && (
+            <div class="cmpw" id="cmp" hidden>
+              <table>
+                <thead><tr><th></th>{s.pk.filter((x) => x.g === "tienda").map((x) => <th>{x.n}</th>)}</tr></thead>
+                <tbody>{s.comparar.map(([t, v]) => <tr><th scope="row">{t}</th>{v.map((c) => <td>{c}</td>)}</tr>)}</tbody>
+              </table>
+            </div>
+          )}
+          <div class={`cards${gr.id === "tienda" ? " c4" : gr.id === "landing" ? " one" : ""}`} data-per={gr.id === "tienda" ? "m" : undefined}>
             {s.pk.map((x, i) => ({ x, i })).filter(({ x }) => !gr.id || x.g === gr.id).map(({ x, i }) => (
-              <article class={`card${x.feat ? " feat" : ""}`}>
-                <h3>{x.n}</h3>
-                {x.para && <p class="para">{x.para}</p>}
-                {x.anual ? (
-                  <div class="price"><span class="pm">{x.r || `$${x.p}`}<small>{x.u}</small></span><span class="pa">{ahorro(x) && <s>{ahorro(x)}</s>}{anualTxt(x)}<small>al año</small></span></div>
-                ) : (
-                  <div class="price">{x.r || `$${x.p}`}<small>{x.u}</small></div>
-                )}
-                {x.anual && <span class="delta pa">2 meses gratis</span>}
-                {x.lim && <span class="delta">{x.lim}</span>}
-                {x.lanz && <span class="delta">Cupos de lanzamiento</span>}
-                {!rango && !x.lim && !x.para && <span class="delta">{i ? `+$${x.p - s.pk[i - 1].p} vs. ${s.pk[i - 1].n.toLowerCase()}` : "Para empezar"}</span>}
-                {!x.lim && !x.para && <p class="sub">{i && !rango ? `Todo lo de ${s.pk[i - 1].n.toLowerCase()}, y además:` : "Incluye:"}</p>}
-                <ul>{(x.items || x.extra).map((t) => <li class={x.extra ? "new" : undefined}>{t}</li>)}</ul>
-                {x.det && (
-                  <details class="more">
-                    <summary>Ver todo lo que incluye</summary>
-                    {x.det.map(([t, l]) => (<><h4>{t}</h4><ul>{l.map((y) => <li>{y}</li>)}</ul></>))}
-                    {x.no && (<><h4>No incluye</h4><ul class="no">{x.no.map((y) => <li>{y}</li>)}</ul></>)}
-                  </details>
-                )}
+              <article class={`card${x.feat ? " feat" : ""}${gr.id === "landing" ? " wide" : ""}`}>
+                <div class="ch">
+                  <h3>{x.n}</h3>
+                  {x.para && <p class="para">{x.para}</p>}
+                  {x.anual ? (
+                    <div class="price"><span class="pm">{x.r || `$${x.p}`}<small>{x.u}</small></span><span class="pa">{ahorro(x) && <s>{ahorro(x)}</s>}{anualTxt(x)}<small>al año · 2 meses gratis</small></span></div>
+                  ) : (
+                    <div class="price">{x.r || `$${x.p}`}<small>{x.u}</small></div>
+                  )}
+                  {x.lanz && <span class="delta">Cupos de lanzamiento</span>}
+                </div>
+                <div class="cb">
+                  <ul>{(x.items || x.extra).map((t) => <li class={x.extra ? "new" : undefined}>{t}</li>)}</ul>
+                  {x.det && (
+                    <details class="more">
+                      <summary>Ver todo lo que incluye</summary>
+                      {x.det.map(([t, l]) => (<><h4>{t}</h4><ul>{l.map((y) => <li>{y}</li>)}</ul></>))}
+                      {x.no && (<><h4>No incluye</h4><ul class="no">{x.no.map((y) => <li>{y}</li>)}</ul></>)}
+                    </details>
+                  )}
+                </div>
                 <a class={`btn${x.feat ? "" : " line"}`} data-wm={wa(`Hola kodialabs, quiero ${x.mes ? "el plan" : rango || x.lanz ? "cotizar" : "el paquete"} ${x.n} para ${s.label.toLowerCase()}`)} data-wa={x.mes ? wa(`Hola kodialabs, quiero el plan ${x.n} con pago anual para ${s.label.toLowerCase()}`) : undefined} href={wa(`Hola kodialabs, quiero ${x.mes ? "el plan" : rango || x.lanz ? "cotizar" : "el paquete"} ${x.n} para ${s.label.toLowerCase()}`)}>{x.lanz ? `Cotizar ${x.n}` : x.mes ? `Quiero ${x.n}` : rango ? `Cotizar ${x.n}` : `Reservar ${x.n.toLowerCase()}`}</a>
               </article>
             ))}
           </div>
-          {gr.id === "tienda" && s.comparar && (
-            <details class="cmp">
-              <summary class="btn line">Comparar planes</summary>
-              <div class="cmpw">
-                <table>
-                  <thead><tr><th></th>{s.pk.filter((x) => x.g === "tienda").map((x) => <th>{x.n}</th>)}</tr></thead>
-                  <tbody>{s.comparar.map(([t, v]) => <tr><th scope="row">{t}</th>{v.map((c) => <td>{c}</td>)}</tr>)}</tbody>
-                </table>
-              </div>
-            </details>
-          )}
         </>
       ))}
       {s.otros && (
         <>
           <h2 style="margin-top:72px">Otros proyectos a medida</h2>
           <p class="note">Cada proyecto tiene su medida. Cuéntanos qué necesitas y te preparamos una propuesta.</p>
-          <div class="cards">
+          <div class="cards c4">
             {s.otros.map((x) => (
               <article class="card">
                 <h3>{x.n}</h3>
@@ -128,7 +126,7 @@ const ahorro = (x) => (typeof x.anual === "number" ? `$${(x.p * 12).toLocaleStri
         <>
           <h2 style="margin-top:72px">Planes mensuales</h2>
           <p class="note">Mantén tu sitio al día después de la entrega. Precios en dólares (USD) por mes. Hosting, dominio y licencias se cobran aparte. Las horas no usadas no se acumulan y el plan no cubre funciones nuevas ni rediseños.</p>
-          <div class="cards">
+          <div class="cards c4">
             {s.planes.map((x) => (
               <article class={`card${x.feat ? " feat" : ""}`}>
                 <h3>{x.n}</h3>
@@ -176,7 +174,8 @@ const ahorro = (x) => (typeof x.anual === "number" ? `$${(x.p * 12).toLocaleStri
     </div>
   </section>
 <script is:inline>
-(function(){var c=document.querySelector(".cards[data-per]");if(!c)return;var bs=document.querySelectorAll(".per button");
+(function(){var cb=document.querySelector("[data-cmp]"),cw=document.getElementById("cmp");if(cb&&cw)cb.addEventListener("click",function(){var h=cw.hidden;cw.hidden=!h;cb.textContent=h?"Ocultar comparación":"Comparar planes"});
+var c=document.querySelector(".cards[data-per]");if(!c)return;var bs=document.querySelectorAll(".per button");
 bs.forEach(function(b){b.addEventListener("click",function(){var a=b.getAttribute("data-per")==="a";c.setAttribute("data-per",a?"a":"m");
 bs.forEach(function(x){var on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-pressed",on?"true":"false")});
 c.querySelectorAll("a.btn[data-wm]").forEach(function(l){l.href=(a&&l.getAttribute("data-wa"))||l.getAttribute("data-wm")});
