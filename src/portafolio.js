@@ -1,9 +1,11 @@
-// Portafolio de /jarod: configuración pública de Firebase y lectura de las galerías.
-// La configuración web de Firebase es pública por diseño (identifica el proyecto, no da acceso):
-// lo que protege los datos son las reglas de Firestore (ver docs/PORTAFOLIO.md).
-// La clave de ImgBB NO va aquí: vive en una variable de entorno de Vercel (api/portafolio-subir.js).
+// Portafolio de /jarod: configuración y lectura de las galerías.
+// Usa el mismo proyecto de Firebase y la misma cuenta de ImgBB (plan gratuito) que Kodiashop.
+// La configuración web de Firebase es pública por diseño. Las galerías se guardan en el documento
+// `settings/store` (campo `portafolio`), el mismo que ya escribe el panel de Kodiashop, así que no
+// hacen falta reglas nuevas.
 export const FB = { apiKey: "AIzaSyDZxtwqBOpiJjMrRlF5tgfVl7uEPpACfoE", authDomain: "kodiashop-5f927.firebaseapp.com", projectId: "kodiashop-5f927" };
-export const COL = "portafolio";
+export const IMGBB_KEY = "B922654effe3a1ab5ac85cc4c23f97b8";
+export const DOC = "settings/store";
 
 // Miniatura optimizada (WebP) vía wsrv.nl, como en Kodiashop. Si falla, la página usa la URL original.
 export const thumb = (u, w) => `https://wsrv.nl/?url=${encodeURIComponent(u)}&w=${w}&output=webp&q=82`;
@@ -21,11 +23,13 @@ const fromValue = (v) => {
 };
 const fromFields = (f) => { const o = {}; for (const k in f) o[k] = fromValue(f[k]); return o; };
 
-// Lee las galerías (lectura pública, sin SDK). Devuelve [{ id, nombre, desc, orden, fotos: [{ u, t, w, h }] }].
+// Lee las galerías (lectura pública, sin SDK). Devuelve [{ id, nombre, desc, fotos: [{ u, t, w, h }] }] en el orden guardado.
 export async function galerias() {
-  const url = `https://firestore.googleapis.com/v1/projects/${FB.projectId}/databases/(default)/documents/${COL}?pageSize=100&key=${FB.apiKey}`;
+  const url = `https://firestore.googleapis.com/v1/projects/${FB.projectId}/databases/(default)/documents/${DOC}?key=${FB.apiKey}`;
   const r = await fetch(url);
+  if (r.status === 404) return [];
   if (!r.ok) throw new Error("portafolio " + r.status);
   const j = await r.json();
-  return (j.documents || []).map((d) => ({ id: d.name.split("/").pop(), ...fromFields(d.fields || {}) }));
+  const p = fromFields(j.fields || {}).portafolio;
+  return Array.isArray(p) ? p : [];
 }

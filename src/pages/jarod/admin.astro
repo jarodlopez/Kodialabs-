@@ -1,8 +1,8 @@
 ---
 // Panel privado del portafolio de /jarod: crear galerías, subir fotos, nombrarlas, ordenarlas y borrarlas.
-// Entra con Google. Los permisos reales los dan las reglas de Firestore y api/portafolio-subir.js (docs/PORTAFOLIO.md).
+// Entra con correo y contraseña (la misma cuenta de Firebase que el panel de Kodiashop).
 // No usa el layout principal a propósito: sin menú, sin Analytics y sin indexar.
-import { FB, COL } from "../../portafolio.js";
+import { FB, DOC, IMGBB_KEY } from "../../portafolio.js";
 ---
 <!doctype html>
 <html lang="es">
@@ -69,7 +69,7 @@ import { FB, COL } from "../../portafolio.js";
   </main>
   <div id="estado" role="status" aria-live="polite"></div>
 
-  <script is:inline define:vars={{ cfg: FB, COL }}>
+  <script is:inline define:vars={{ cfg: FB, DOC, IMGBB_KEY }}>
     const $ = (s, r = document) => r.querySelector(s);
     const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
     const app = $("#app");
@@ -88,18 +88,22 @@ import { FB, COL } from "../../portafolio.js";
       app.innerHTML = '<div class="card vacio">No se pudo cargar Firebase. Revisa tu conexión y recarga.</div>';
     } else {
       firebase.initializeApp(cfg);
-      const auth = firebase.auth(), db = firebase.firestore(), col = db.collection(COL);
+      const auth = firebase.auth(), db = firebase.firestore(), ref = db.doc(DOC);
+      const idn = () => Math.random().toString(36).slice(2, 10);
+      const msgErr = (e) => (e && e.code === "permission-denied" ? "Esta cuenta no tiene permiso para guardar. Entra con la cuenta administradora de Kodiashop." : "No se pudo guardar: " + ((e && e.message) || e));
 
-      const permiso = (e) => (e && e.code === "permission-denied" ? "Esta cuenta no tiene permiso. Revisa las reglas de Firestore (docs/PORTAFOLIO.md)." : "No se pudo guardar: " + ((e && e.message) || e));
+      // Todo el portafolio vive en un campo del documento settings/store: [{ id, nombre, desc, fotos: [{ u, t, w, h }] }]
+      const guardar = (arr) => ref.set({ portafolio: arr }, { merge: true }).catch((e) => { aviso(msgErr(e), "e"); throw e; });
+      const clon = () => JSON.parse(JSON.stringify(gs));
 
       auth.onAuthStateChanged((u) => {
         if (unsub) { unsub(); unsub = null; }
         $("#who").hidden = !u;
         if (!u) { gs = []; render(); return; }
         $("#mail").textContent = u.email || "";
-        unsub = col.onSnapshot(
-          (s) => { gs = s.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (a.orden || 0) - (b.orden || 0)); render(); },
-          (e) => { aviso(permiso(e), "e"); gs = []; render(); }
+        unsub = ref.onSnapshot(
+          (s) => { const d = s.exists ? s.data() : {}; gs = Array.isArray(d.portafolio) ? d.portafolio : []; render(); },
+          (e) => { aviso(msgErr(e), "e"); gs = []; render(); }
         );
         render();
       });
@@ -109,7 +113,7 @@ import { FB, COL } from "../../portafolio.js";
       function render() {
         const u = auth.currentUser;
         if (!u) {
-          app.innerHTML = '<div class="card login"><h1>Entra para administrar</h1><p>Solo la cuenta de Google autorizada puede subir y borrar fotos.</p><button class="b p" data-a="login" type="button">Entrar con Google</button></div>';
+          app.innerHTML = '<form class="card login" data-a="login"><h1>Entra para administrar</h1><p>Usa la misma cuenta que el panel de Kodiashop.</p><div class="nueva"><input class="in" name="correo" type="email" autocomplete="username" placeholder="Correo" required><input class="in" name="clave" type="password" autocomplete="current-password" placeholder="Contraseña" required><button class="b p" type="submit">Entrar</button></div></form>';
           return;
         }
         app.innerHTML =
@@ -135,9 +139,8 @@ import { FB, COL } from "../../portafolio.js";
       };
 
       const dato = (el) => { const s = el.closest("[data-id]"); return gs.find((g) => g.id === (s && s.dataset.id)); };
-      const guardar = (id, obj) => col.doc(id).update(obj).catch((e) => aviso(permiso(e), "e"));
 
-      // --- Comprimir antes de subir (el servidor acepta hasta ~4 MB y la página carga más rápido) ---
+      // --- Comprimir antes de subir (la página carga más rápido) ---
       async function comprimir(file) {
         const bmp = await createImageBitmap(file, { imageOrientation: "from-image" });
         const k = Math.min(1, 2000 / Math.max(bmp.width, bmp.height));
@@ -150,95 +153,102 @@ import { FB, COL } from "../../portafolio.js";
         let q = 0.86, blob;
         for (;;) {
           blob = await new Promise((r) => c.toBlob(r, "image/jpeg", q));
-          if (!blob || blob.size <= 3_600_000 || q <= 0.5) break;
+          if (!blob || blob.size <= 3_000_000 || q <= 0.5) break;
           q -= 0.08;
         }
         if (!blob) throw new Error("No se pudo procesar la imagen");
         return blob;
       }
 
+      async function subirImgbb(blob) {
+        const fd = new FormData();
+        fd.append("image", blob, "foto.jpg");
+        const r = await fetch("https://api.imgbb.com/1/upload?key=" + IMGBB_KEY, { method: "POST", body: fd });
+        const j = await r.json().catch(() => ({}));
+        if (!j.success) throw new Error((j.error && j.error.message) || "ImgBB rechazó la foto");
+        return { u: j.data.display_url || j.data.url, t: "", w: Number(j.data.width) || 0, h: Number(j.data.height) || 0 };
+      }
+
       async function subir(id, files) {
         for (const f of files) {
           const nota = aviso("Subiendo " + f.name + "…", "", 0);
           try {
-            const blob = await comprimir(f);
-            const token = await auth.currentUser.getIdToken();
-            const r = await fetch("/api/portafolio-subir", { method: "POST", headers: { Authorization: "Bearer " + token, "Content-Type": "image/jpeg" }, body: blob });
-            const j = await r.json().catch(() => ({}));
-            if (!r.ok) throw new Error(j.error || "Error " + r.status);
-            await col.doc(id).update({ fotos: firebase.firestore.FieldValue.arrayUnion({ u: j.u, t: "", w: j.w, h: j.h }) });
+            const foto = await subirImgbb(await comprimir(f));
+            const arr = clon(), g = arr.find((x) => x.id === id);
+            if (!g) throw new Error("La galería ya no existe");
+            g.fotos = (g.fotos || []).concat([foto]);
+            gs = arr; // por si la siguiente foto termina antes de que llegue la actualización
+            await guardar(arr);
             nota.remove(); aviso("Listo: " + f.name, "o");
           } catch (e) {
             nota.remove();
-            aviso(f.name + ": " + ((e && (e.code === "permission-denied" ? permiso(e) : e.message)) || e), "e");
+            aviso(f.name + ": " + ((e && e.message) || e), "e");
           }
         }
       }
 
       // --- Eventos ---
       app.addEventListener("submit", async (e) => {
-        const fm = e.target.closest('form[data-a="nueva"]');
+        const fm = e.target.closest("form[data-a]");
         if (!fm) return;
         e.preventDefault();
+        if (fm.dataset.a === "login") {
+          try { await auth.signInWithEmailAndPassword(fm.correo.value.trim(), fm.clave.value); }
+          catch (er) {
+            const c = er.code || "";
+            aviso(/invalid|wrong-password|user-not-found/.test(c) ? "Correo o contraseña incorrectos." : c === "auth/too-many-requests" ? "Demasiados intentos. Espera unos minutos." : "No se pudo entrar: " + (c || er.message), "e");
+          }
+          return;
+        }
         const nombre = fm.nombre.value.trim();
         if (!nombre) return;
-        const orden = gs.reduce((m, g) => Math.max(m, g.orden || 0), 0) + 1;
-        try { await col.add({ nombre, desc: fm.desc.value.trim(), orden, fotos: [], creado: firebase.firestore.FieldValue.serverTimestamp() }); aviso("Galería creada", "o"); }
-        catch (er) { aviso(permiso(er), "e"); }
+        const arr = clon();
+        arr.push({ id: idn(), nombre, desc: fm.desc.value.trim(), fotos: [] });
+        try { await guardar(arr); aviso("Galería creada", "o"); } catch (_) {}
       });
 
       app.addEventListener("change", (e) => {
         const t = e.target, g = dato(t);
-        if (t.matches("[data-f]") && g) {
+        if (!g) return;
+        if (t.matches("[data-f]")) {
           const v = t.value.trim();
           if (t.dataset.f === "nombre" && !v) { t.value = g.nombre; return; }
-          guardar(g.id, { [t.dataset.f]: v });
-        } else if (t.matches("[data-ft]") && g) {
-          const i = +t.closest("[data-i]").dataset.i, fs = (g.fotos || []).map((f) => ({ ...f }));
-          if (fs[i]) { fs[i].t = t.value.trim(); guardar(g.id, { fotos: fs }); }
-        } else if (t.matches('input[type=file]') && g && t.files.length) {
+          const arr = clon(); arr.find((x) => x.id === g.id)[t.dataset.f] = v;
+          guardar(arr).catch(() => {});
+        } else if (t.matches("[data-ft]")) {
+          const i = +t.closest("[data-i]").dataset.i, arr = clon(), gg = arr.find((x) => x.id === g.id);
+          if (gg.fotos[i]) { gg.fotos[i].t = t.value.trim(); guardar(arr).catch(() => {}); }
+        } else if (t.matches("input[type=file]") && t.files.length) {
           subir(g.id, [...t.files]); t.value = "";
         }
       });
 
-      app.addEventListener("click", async (e) => {
+      app.addEventListener("click", (e) => {
         const b = e.target.closest("[data-a]");
         if (!b || b.tagName === "FORM" || b.tagName === "INPUT") return;
         const a = b.dataset.a, g = dato(b);
-        if (a === "login") {
-          const p = new firebase.auth.GoogleAuthProvider();
-          try { await auth.signInWithPopup(p); }
-          catch (er) {
-            if (er.code === "auth/popup-blocked" || er.code === "auth/operation-not-supported-in-this-environment") auth.signInWithRedirect(p);
-            else if (er.code === "auth/unauthorized-domain") aviso("Este dominio no está autorizado en Firebase (Authentication → Configuración → Dominios autorizados).", "e");
-            else if (er.code === "auth/operation-not-allowed") aviso("Falta habilitar Google en Firebase (Authentication → Método de acceso).", "e");
-            else if (er.code !== "auth/popup-closed-by-user" && er.code !== "auth/cancelled-popup-request") aviso("No se pudo entrar: " + (er.code || er.message), "e");
-          }
-          return;
-        }
         if (!g) return;
+        const arr = clon(), i = arr.findIndex((x) => x.id === g.id);
         if (a === "gdel") {
           if (!confirm('¿Borrar la galería "' + g.nombre + '" y quitar sus ' + (g.fotos || []).length + " fotos de la página?\n(Los archivos siguen en ImgBB.)")) return;
-          col.doc(g.id).delete().then(() => aviso("Galería borrada", "o")).catch((er) => aviso(permiso(er), "e"));
+          arr.splice(i, 1);
+          guardar(arr).then(() => aviso("Galería borrada", "o")).catch(() => {});
         } else if (a === "gup" || a === "gdown") {
-          const i = gs.findIndex((x) => x.id === g.id), j = a === "gup" ? i - 1 : i + 1, o = gs[j];
-          if (!o) return;
-          const bt = db.batch();
-          const a1 = g.orden || i + 1, a2 = o.orden || j + 1;
-          bt.update(col.doc(g.id), { orden: a2 === a1 ? a1 + (j > i ? 1 : -1) : a2 });
-          bt.update(col.doc(o.id), { orden: a1 });
-          bt.commit().catch((er) => aviso(permiso(er), "e"));
+          const j = a === "gup" ? i - 1 : i + 1;
+          if (j < 0 || j >= arr.length) return;
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+          guardar(arr).catch(() => {});
         } else if (a === "fl" || a === "fr" || a === "fx") {
-          const i = +b.closest("[data-i]").dataset.i, fs = (g.fotos || []).map((f) => ({ ...f }));
+          const k = +b.closest("[data-i]").dataset.i, fs = arr[i].fotos;
           if (a === "fx") {
             if (!confirm("¿Quitar esta foto de la galería?\n(El archivo sigue en ImgBB.)")) return;
-            fs.splice(i, 1);
+            fs.splice(k, 1);
           } else {
-            const j = a === "fl" ? i - 1 : i + 1;
+            const j = a === "fl" ? k - 1 : k + 1;
             if (j < 0 || j >= fs.length) return;
-            [fs[i], fs[j]] = [fs[j], fs[i]];
+            [fs[k], fs[j]] = [fs[j], fs[k]];
           }
-          guardar(g.id, { fotos: fs });
+          guardar(arr).catch(() => {});
         }
       });
 

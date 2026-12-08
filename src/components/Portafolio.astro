@@ -69,7 +69,7 @@
     if (!root) return;
     let gs;
     try { gs = await galerias(); } catch (e) { return; }
-    gs = gs.filter((g) => Array.isArray(g.fotos) && g.fotos.length).sort((a, b) => (a.orden || 0) - (b.orden || 0));
+    gs = gs.filter((g) => g && Array.isArray(g.fotos) && g.fotos.length);
     if (!gs.length) return;
 
     const item = (f, gi, i, dup) =>
