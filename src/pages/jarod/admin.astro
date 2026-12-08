@@ -135,6 +135,7 @@ import { FB, DOC, IMGBB_KEY } from "../../portafolio.js";
           '<datalist id="tipos"><option value="Sitio web"><option value="Tienda online"><option value="Sistema"><option value="Estrategia"><option value="Fotografía"><option value="Video"></datalist>' +
           (ps.length ? ps.map(proyecto).join("") : '<div class="vacio">Aún no hay proyectos.</div>') +
           '<h2 class="sec">Galerías de fotos</h2>' +
+          '<p class="sub">Asigna una categoría a cada galería para que en el portafolio se pueda filtrar (Empresas, Eventos, Quince años…).</p><datalist id="cats">' + [...new Set(["Empresas", "Corporativo", "Eventos", "Quince años", "Bodas", "Retratos", "Producto"].concat(gs.map((g) => g.cat).filter(Boolean)))].map((c) => '<option value="' + esc(c) + '">').join("") + '</datalist>' +
           '<form class="card nueva" data-a="nueva"><b>Nueva galería</b><div class="fila"><input class="in" name="nombre" placeholder="Nombre (ej. Bodas, Producto, Retratos)" maxlength="60" required><input class="in" name="desc" placeholder="Descripción corta (opcional)" maxlength="160"></div><button class="b p" type="submit">Crear galería</button></form>' +
           (gs.length ? gs.map(tarjeta).join("") : '<div class="vacio">Aún no hay galerías. Crea la primera arriba.</div>');
       }
@@ -147,6 +148,7 @@ import { FB, DOC, IMGBB_KEY } from "../../portafolio.js";
           '<button class="b s" data-a="gdown" type="button"' + (gi === gs.length - 1 ? " disabled" : "") + ' aria-label="Bajar galería">↓</button>' +
           '<button class="b s d" data-a="gdel" type="button">Borrar galería</button></div>' +
           '<input class="in" data-f="desc" value="' + esc(g.desc || "") + '" maxlength="160" placeholder="Descripción corta (opcional)" aria-label="Descripción">' +
+          '<input class="in" data-f="cat" list="cats" value="' + esc(g.cat || "") + '" maxlength="40" placeholder="Categoría (Empresas, Eventos, Quince años…)" aria-label="Categoría" style="margin-top:8px">' +
           '<p class="sub">' + fs.length + (fs.length === 1 ? " foto" : " fotos") + '. En la página se muestran en el orden de aquí.</p>' +
           '<label class="drop" data-drop><span><b>Subir fotos</b></span><span>Toca o arrastra varias a la vez (JPG, PNG, WebP)</span><input type="file" accept="image/*" multiple data-a="subir"></label>' +
           '<div class="fotos">' + fs.map((f, i) =>
