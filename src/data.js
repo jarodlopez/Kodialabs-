@@ -121,10 +121,17 @@ export const S = {
       ["Todavía no tengo web", "Te la entregamos publicada y lista para recibir clientes."]
     ],
     sc: ["Una página para captar clientes", "Un catálogo o tienda para vender", "Un sistema para organizar mi negocio", "No lo sé todavía"],
-    scp: [0, 3, 4], // producto recomendado para cada respuesta de tamaño (índices de pk)
+    scp: [1, 4, 5], // producto recomendado para cada respuesta de tamaño (índices de pk)
+    // Planes mensuales de mantenimiento (borrador del estudio de mercado de dic. 2026; confirmar precios y límites con costos reales)
+    planes: [
+      { n: "Essential", p: 25, lim: "Hasta 30 min de soporte al mes", items: ["Monitoreo básico del sitio", "Revisión de disponibilidad", "Soporte por correo"] },
+      { n: "Growth", p: 49, lim: "Hasta 1 h de trabajo al mes", feat: 1, items: ["Todo lo de Essential", "Copias de seguridad cuando aplique", "Actualizaciones y cambios menores"] },
+      { n: "Business", p: 99, lim: "Hasta 2 h de trabajo al mes", items: ["Prioridad en la atención", "Monitoreo reforzado", "Reporte mensual", "Mejoras pequeñas"] }
+    ],
     // Precios iniciales sugeridos: p = precio inicial (base del quiz y del "Desde"), hi = tope del rango (sin tope = "Desde"), r = texto a mostrar.
     // Cada producto se describe por sí solo (no son paquetes acumulativos). Textos de "incluye" y plazos de los 4 nuevos: borrador por confirmar.
     pk: [
+      { n: "Landing express", p: 99, hi: 149, r: "$99–149", u: "5 días", items: ["Página única con hasta 4 secciones", "Diseño adaptado a celular", "Botón de WhatsApp y datos de contacto", "Una ronda de ajustes", "Publicada en línea (dominio y hosting aparte)"] },
       { n: "Landing page", p: 150, hi: 250, r: "$150–250", u: "7 días", items: ["Landing de 1 página a medida", "Diseño adaptado a celular", "Formulario y botón de WhatsApp", "Publicada en línea (dominio y hosting aparte)"] },
       { n: "Website corporativo", p: 300, hi: 500, r: "$300–500", u: "2 semanas", items: ["Sitio de varias páginas (inicio, servicios, nosotros, contacto)", "Diseño adaptado a celular", "Formulario y botón de WhatsApp", "Optimización básica para Google"] },
       { n: "Website con CMS", p: 500, hi: 800, r: "$500–800", u: "3 semanas", feat: 1, items: ["Todo lo de un website corporativo", "Panel para editar tú mismo textos, fotos y páginas", "Sección de blog o novedades", "Capacitación para usar el panel"] },
@@ -140,7 +147,7 @@ export const ADD = {
   personas: [null, ["Retoque premium", 15, 9], ["Asesoría de estilo", 15, 1], ["Búsqueda de locación", 15, 9]],
   bodas: [["Segundo fotógrafo", 180, 0], ["Entrega prioritaria", 95, 1], null, ["Sesión de pareja previa", 90, 0]],
   eventos: [["Galería compartida", 25, 0], ["Entrega en 48 h", 35, 0], null, ["Reel del evento", 75, 1]],
-  digital: [["Recordatorios automáticos", 95, 3], ["Auditoría de conversión", 65, 9], ["Migración de tus datos", 120, 3], ["Dominio y hosting (1er año)", 60, 9]]
+  digital: [["Recordatorios automáticos", 95, 4], ["Auditoría de conversión", 65, 9], ["Migración de tus datos", 120, 4], ["Dominio y hosting (1er año)", 60, 9]]
 };
 // Paquete recomendado cuando el cliente responde "No lo sé todavía", según su preocupación
-export const PT = { empresas: [0, 1, 1, 1], personas: [0, 1, 1, 0], bodas: [2, 1, 1, 1], eventos: [1, 1, 0, 2], digital: [4, 0, 4, 1] };
+export const PT = { empresas: [0, 1, 1, 1], personas: [0, 1, 1, 0], bodas: [2, 1, 1, 1], eventos: [1, 1, 0, 2], digital: [5, 1, 5, 2] };

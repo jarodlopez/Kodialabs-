@@ -67,6 +67,23 @@ const schema = [
           </article>
         ))}
       </div>
+      {s.planes && (
+        <>
+          <h2 style="margin-top:72px">Planes mensuales</h2>
+          <p class="note">Mantén tu sitio al día después de la entrega. Precios en dólares (USD) por mes. Hosting, dominio y licencias se cobran aparte. Las horas no usadas no se acumulan y el plan no cubre funciones nuevas ni rediseños.</p>
+          <div class="cards">
+            {s.planes.map((x) => (
+              <article class={`card${x.feat ? " feat" : ""}`}>
+                <h3>{x.n}</h3>
+                <div class="price">${x.p}<small>al mes</small></div>
+                <span class="delta">{x.lim}</span>
+                <ul>{x.items.map((t) => <li>{t}</li>)}</ul>
+                <a class={`btn${x.feat ? "" : " line"}`} href={wa(`Hola kodialabs, quiero el plan mensual ${x.n}`)}>Quiero {x.n}</a>
+              </article>
+            ))}
+          </div>
+        </>
+      )}
       <ol class="steps">
         <li><b>Cuéntanos tu caso</b><span>Responde unas preguntas rápidas.</span></li>
         <li><b>Recibe tu oferta</b><span>Un paquete pensado para ti.</span></li>
