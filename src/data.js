@@ -16,7 +16,7 @@ export const EARLY = { pct: 0.10, minPrice: 100 }; // "más adelante": -10%, sol
 // Cada marca: { n: "Nombre", logo: "archivo.svg" (guárdalo en public/marcas/), url: "https://..." (opcional), color: true (opcional: conserva los colores del logo), alto: 68 (opcional: alto en px, útil para logos cuadrados) }
 // Por defecto los logos se muestran en blanco, como un muro de marcas sobre fondo oscuro.
 export const MARCAS = [
-  { n: "Smoosh", logo: "smoosh.png", color: true },
+  { n: "Smoosh", logo: "smoosh.png" },
   { n: "Kura Studio", logo: "kura-studio.png", alto: 68 },
 ];
 // Tecnología con la que trabaja kodialabs (carrusel "Marcas y tecnología con las que trabajamos").
