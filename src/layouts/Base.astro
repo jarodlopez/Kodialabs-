@@ -361,7 +361,7 @@ body.hasst .wafab{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 .kw a:hover{border-color:var(--lime)}
 .kwh{font-size:1.25rem;margin:40px 0 0}
 /* efectos home (como /jarod) */
-body:has(.hero.home)::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse at 50% 20%,#000,transparent 75%);mask-image:radial-gradient(ellipse at 50% 20%,#000,transparent 75%)}
+body:not(:has(.pf))::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse at 50% 20%,#000,transparent 75%);mask-image:radial-gradient(ellipse at 50% 20%,#000,transparent 75%)}
 .hero.home ~ section:not(.final)>.wrap>h2{display:inline-block;margin:0 0 26px;padding:7px 16px;background:var(--lime);color:var(--limeink,#0a0a0a);font:700 .82rem var(--display);letter-spacing:.08em;text-transform:uppercase;line-height:1.2}
 .hero.home ~ section:not(.final):not(#servicios){border-top:1px dotted rgba(199,253,28,.35);margin-top:20px}
 .kwp a{color:var(--ink);text-decoration:underline;text-decoration-color:rgba(199,253,28,.6);text-underline-offset:3px}
