@@ -14,13 +14,19 @@ const { completo = false } = Astro.props;
       <p class="pt-lead">Una muestra de mi trabajo. Toca un proyecto para ver los detalles.</p>
     </>
   )}
-  <div class="pt-chips pt-fchips" hidden></div>
-  <div class="pt-list"></div>
-  <div class="pt-tgw" hidden><button type="button" class="btn line pt-tg" aria-expanded="false">Ver sitios web y sistemas</button></div>
-  <div class="pt-sw" hidden>
-    <div class="pt-chips pt-tchips" hidden></div>
-    <div class="pt-proj" hidden></div>
-    <div class="pt-sites"></div>
+  <div class="pt-body">
+    <div class="pt-fo" hidden>
+      <h3 class="pt-sub" hidden>Fotografía y video</h3>
+      <div class="pt-chips pt-fchips" hidden></div>
+      <div class="pt-list"></div>
+    </div>
+    <div class="pt-tgw" hidden><button type="button" class="btn line pt-tg" aria-expanded="false">Ver sitios web y sistemas</button></div>
+    <div class="pt-sw" hidden>
+      <h3 class="pt-sub" hidden>Sitios web y sistemas</h3>
+      <div class="pt-chips pt-tchips" hidden></div>
+      <div class="pt-proj" hidden></div>
+      <div class="pt-sites"></div>
+    </div>
   </div>
   <p class="pt-vacio" hidden>Estoy preparando mi portafolio. Vuelve pronto.</p>
   {!completo && <div class="pt-cta" hidden><a class="btn" href="/jarod/portafolio" data-todo>Ver portafolio completo</a></div>}
@@ -76,6 +82,10 @@ const { completo = false } = Astro.props;
   .pt-pc .pt-cv{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;display:block;background:#101012}
   .pt-pc .pt-ph{aspect-ratio:16/10;display:grid;place-items:center;font:700 3rem var(--display);color:var(--lime);background:#101012}
   .pt-pc .pt-bd{padding:14px 16px 16px;display:block}
+  .pt-body{display:flex;flex-direction:column}
+  .pt-fo{order:1}.pt-tgw{order:2}.pt-sw{order:3}
+  .pt[data-modo=vista] .pt-sw{order:1}.pt[data-modo=vista] .pt-fo{order:2}
+  .pt-body .pt-sub{margin:22px 0 0}
   .pt-tgw{margin-top:22px}
   .pt-sw{margin-top:8px}
   .pt-sw .pt-g:first-child{margin-top:18px}
@@ -163,10 +173,13 @@ const { completo = false } = Astro.props;
     if (ps.length) proyectos(ps);
     if (gs.length || (!completo && ps.length)) fotos(gs);
 
-    // Los sitios web y sistemas van plegados bajo un botón cuando hay fotos; sin fotos se ven directo.
+    // Sitios web y sistemas: en /jarod arriba y siempre visibles; en el portafolio completo plegados bajo un botón (si hay fotos).
     const sw = root.querySelector(".pt-sw"), tgw = root.querySelector(".pt-tgw");
+    if (gs.length) root.querySelector(".pt-fo").hidden = false;
+    if (ps.length && gs.length) root.querySelectorAll(".pt-sub").forEach((h) => { h.hidden = false; });
     if (ps.length) {
-      if (gs.length) {
+      // En /jarod las dos filas se ven siempre; en el portafolio completo los sitios van plegados bajo un botón.
+      if (gs.length && completo) {
         tgw.hidden = false;
         const btn = tgw.querySelector("button");
         btn.addEventListener("click", () => {
@@ -257,7 +270,7 @@ const { completo = false } = Astro.props;
     // ---------- Galerías de fotos ----------
     function fotos(gl) {
       let gs = gl;
-      // Vista corta: la fila de fotos (máx. 12) y, plegada bajo un botón, la fila de los 3 sitios destacados.
+      // Vista corta: la fila de los 3 sitios destacados y la fila de fotos (máx. 12), cada una en su espacio.
       if (!completo) {
         const fot = [];
         for (let r = 0; fot.length < 12 && gs.some((g) => g.fotos[r]); r++) {
