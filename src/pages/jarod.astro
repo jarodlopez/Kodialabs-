@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import Portafolio from "../components/Portafolio.astro";
 import { SITE } from "../seo.js";
 import { YO, ENLACES, HISTORIA, FRASE, DATOS, AREAS, HERRAMIENTAS, AYUDA, PASOS, FLOTANTES } from "../personal.js";
 const enlaces = ENLACES.filter((e) => e.url);
@@ -75,6 +76,8 @@ const wa = enlaces[0];
       </div>
       <p class="tools"><em>Herramientas que uso</em>{HERRAMIENTAS.map((h) => <span><img src={`/tech/${h.logo}`} alt="" width="18" height="18" loading="lazy" />{h.n}</span>)}</p>
     </section>
+
+    <Portafolio />
 
     <section>
       <h2 class="tag">Cómo puedo ayudarte</h2>

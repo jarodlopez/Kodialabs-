@@ -1,0 +1,146 @@
+---
+// Portafolio de /jarod. Se oculta solo hasta que carga al menos una galería con fotos
+// (las galerías se administran en /jarod/admin y viven en Firestore).
+---
+<section class="pt" id="portafolio" hidden>
+  <svg class="pt-sp s1" width="34" height="34" viewBox="-22 -22 44 44" aria-hidden="true"><path d="M0 -20Q2.4 -2.4 20 0Q2.4 2.4 0 20Q-2.4 2.4 -20 0Q-2.4 -2.4 0 -20Z" fill="#c7fd1c"></path></svg>
+  <svg class="pt-sp s2" width="22" height="22" viewBox="-22 -22 44 44" aria-hidden="true"><path d="M0 -20Q2.4 -2.4 20 0Q2.4 2.4 0 20Q-2.4 2.4 -20 0Q-2.4 -2.4 0 -20Z" fill="#fff1e0"></path></svg>
+  <h2 class="pt-tag">Portafolio</h2>
+  <p class="pt-lead">Algunos de mis trabajos. Toca una foto para verla grande.</p>
+  <div class="pt-list"></div>
+  <dialog class="pt-lb" aria-label="Visor de fotos">
+    <button class="pt-x" type="button" aria-label="Cerrar">×</button>
+    <button class="pt-nav pt-p" type="button" aria-label="Foto anterior">‹</button>
+    <img alt="" />
+    <button class="pt-nav pt-n" type="button" aria-label="Foto siguiente">›</button>
+    <p class="pt-cap"></p>
+  </dialog>
+</section>
+
+<style is:global>
+  .pt{position:relative;margin-top:76px;border-top:1px dotted rgba(199,253,28,.35);padding-top:30px}
+  .pt[hidden]{display:none}
+  .pt-tag{display:inline-block;margin:0 0 18px;padding:7px 16px;background:var(--lime);color:var(--limeink);font:700 .82rem var(--display);letter-spacing:.08em;text-transform:uppercase;line-height:1.2}
+  .pt-lead{margin:0 0 8px;color:var(--muted);max-width:34em}
+  .pt-sp{position:absolute;pointer-events:none;opacity:.9}
+  .pt-sp.s1{right:4px;top:18px}.pt-sp.s2{right:56px;top:64px}
+  .pt-g{margin-top:44px;opacity:0;transform:translateY(40px)}
+  .pt-g.in{animation:pt-up .8s cubic-bezier(.2,.7,.2,1) forwards}
+  .pt-gh{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:10px}
+  .pt-gh h3{margin:0;font:600 clamp(1.5rem,5.4vw,2.2rem) var(--display);letter-spacing:-.04em;line-height:1}
+  .pt-gh span{color:var(--muted);font-size:.85rem}
+  .pt-d{margin:0 0 14px;color:var(--muted);max-width:40em;line-height:1.55}
+  .pt-row{overflow:hidden;margin:14px -22px 0;-webkit-mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+  .pt-track{display:flex;gap:14px;padding-right:14px;width:max-content;animation:pt-mq var(--d,40s) linear infinite}
+  .pt-row.rev .pt-track{animation-direction:reverse}
+  .pt-row:hover .pt-track,.pt-row:focus-within .pt-track{animation-play-state:paused}
+  .pt-i{flex:none;height:clamp(190px,36vw,300px);padding:0;border:1px solid rgba(255,255,255,.16);border-radius:14px;overflow:hidden;background:#0b0b0b;cursor:zoom-in;transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .2s}
+  .pt-i img{display:block;height:100%;width:auto;filter:contrast(1.03)}
+  .pt-i:hover,.pt-i:focus-visible{transform:translateY(-8px) rotate(-.8deg);border-color:var(--lime)}
+  /* Visor */
+  .pt-lb{border:0;padding:0;width:100vw;max-width:none;height:100dvh;max-height:none;background:rgba(6,6,6,.96);color:#fff}
+  .pt-lb::backdrop{background:rgba(0,0,0,.85)}
+  .pt-lb[open]{display:grid;grid-template-rows:1fr auto;place-items:center;animation:pt-fade .25s ease}
+  .pt-lb img{max-width:min(94vw,1400px);max-height:78dvh;object-fit:contain;animation:pt-pop .4s cubic-bezier(.2,.7,.2,1);border:1px solid rgba(255,255,255,.2)}
+  .pt-cap{margin:0;padding:12px 22px calc(18px + env(safe-area-inset-bottom,0px));text-align:center;color:var(--muted);font-size:.95rem}
+  .pt-x,.pt-nav{position:absolute;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(20,20,22,.7);color:#fff;font-size:1.7rem;line-height:1;cursor:pointer;transition:border-color .2s,transform .2s}
+  .pt-x{top:16px;right:16px}.pt-p{left:12px;top:50%;transform:translateY(-50%)}.pt-n{right:12px;top:50%;transform:translateY(-50%)}
+  .pt-x:hover,.pt-nav:hover{border-color:var(--lime)}
+  @keyframes pt-mq{to{transform:translateX(-50%)}}
+  @keyframes pt-up{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+  @keyframes pt-fade{from{opacity:0}to{opacity:1}}
+  @keyframes pt-pop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+  @keyframes pt-tw{0%,100%{transform:scale(1) rotate(0);opacity:1}50%{transform:scale(.5) rotate(30deg);opacity:.5}}
+  @media (prefers-reduced-motion:no-preference){.pt-sp{animation:pt-tw 3.2s ease-in-out infinite}.pt-sp.s2{animation-delay:1s}}
+  @media (prefers-reduced-motion:reduce){
+    .pt-g{opacity:1;transform:none}.pt-g.in{animation:none}
+    .pt-track{animation:none;width:auto}.pt-row{overflow-x:auto;-webkit-mask:none;mask:none;padding-bottom:8px}
+    .pt-dup{display:none}.pt-i:hover{transform:none}
+  }
+</style>
+
+<script>
+  import { galerias, thumb } from "../portafolio.js";
+
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const root = document.getElementById("portafolio");
+
+  async function init() {
+    if (!root) return;
+    let gs;
+    try { gs = await galerias(); } catch (e) { return; }
+    gs = gs.filter((g) => Array.isArray(g.fotos) && g.fotos.length).sort((a, b) => (a.orden || 0) - (b.orden || 0));
+    if (!gs.length) return;
+
+    const item = (f, gi, i, dup) =>
+      `<button type="button" class="pt-i${dup ? " pt-dup" : ""}" data-g="${gi}" data-i="${i}"${dup ? ' tabindex="-1" aria-hidden="true"' : ""}>` +
+      `<img src="${esc(thumb(f.u, 640))}" data-o="${esc(f.u)}" alt="${dup ? "" : esc(f.t || gs[gi].nombre)}" loading="lazy" decoding="async"` +
+      (f.w && f.h ? ` width="${+f.w}" height="${+f.h}" style="aspect-ratio:${+f.w}/${+f.h}"` : "") + " /></button>";
+
+    root.querySelector(".pt-list").innerHTML = gs.map((g, gi) => {
+      const n = g.fotos.length;
+      const reps = Math.max(1, Math.ceil(8 / n));
+      const base = [];
+      for (let r = 0; r < reps; r++) g.fotos.forEach((f, i) => base.push([f, i]));
+      const half = base.map(([f, i]) => item(f, gi, i, false)).join("");
+      const copy = base.map(([f, i]) => item(f, gi, i, true)).join("");
+      const dur = Math.max(28, base.length * 4.5);
+      return `<article class="pt-g"><div class="pt-gh"><h3>${esc(g.nombre)}</h3><span>${n} ${n === 1 ? "foto" : "fotos"}</span></div>` +
+        (g.desc ? `<p class="pt-d">${esc(g.desc)}</p>` : "") +
+        `<div class="pt-row${gi % 2 ? " rev" : ""}"><div class="pt-track" style="--d:${dur}s">${half}${copy}</div></div></article>`;
+    }).join("");
+    root.hidden = false;
+
+    // Si ImgBB/wsrv falla con la miniatura, usa la URL original.
+    root.addEventListener("error", (e) => {
+      const im = e.target;
+      if (im && im.tagName === "IMG" && im.dataset.o && im.src !== im.dataset.o) im.src = im.dataset.o;
+    }, true);
+
+    // Aparición al hacer scroll
+    const gsEls = root.querySelectorAll(".pt-g");
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver((es) => es.forEach((x) => { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }), { threshold: 0.12 });
+      gsEls.forEach((el) => io.observe(el));
+    } else gsEls.forEach((el) => el.classList.add("in"));
+
+    // Visor
+    const lb = root.querySelector(".pt-lb");
+    const im = lb.querySelector("img");
+    const cap = lb.querySelector(".pt-cap");
+    let cg = 0, ci = 0;
+    const show = (gi, i) => {
+      const fs = gs[gi].fotos;
+      cg = gi; ci = (i + fs.length) % fs.length;
+      const f = fs[ci];
+      im.dataset.o = f.u;
+      im.src = thumb(f.u, 1600);
+      im.alt = f.t || gs[gi].nombre;
+      cap.textContent = (f.t ? f.t + " · " : "") + gs[gi].nombre + " · " + (ci + 1) + " / " + fs.length;
+      [ci + 1, ci - 1].forEach((k) => { const g = fs[(k + fs.length) % fs.length]; if (g) new Image().src = thumb(g.u, 1600); });
+    };
+    root.addEventListener("click", (e) => {
+      const b = e.target.closest(".pt-i");
+      if (!b) return;
+      show(+b.dataset.g, +b.dataset.i);
+      if (!lb.open) lb.showModal();
+      try { window.gtag && window.gtag("event", "ver_galeria", { galeria: gs[+b.dataset.g].nombre }); } catch (_) {}
+    });
+    lb.querySelector(".pt-x").addEventListener("click", () => lb.close());
+    lb.querySelector(".pt-p").addEventListener("click", () => show(cg, ci - 1));
+    lb.querySelector(".pt-n").addEventListener("click", () => show(cg, ci + 1));
+    lb.addEventListener("click", (e) => { if (e.target === lb) lb.close(); });
+    lb.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") show(cg, ci - 1);
+      if (e.key === "ArrowRight") show(cg, ci + 1);
+    });
+    let x0 = null;
+    lb.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener("touchend", (e) => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 50) show(cg, ci + (dx < 0 ? 1 : -1));
+    });
+  }
+  init();
+</script>
