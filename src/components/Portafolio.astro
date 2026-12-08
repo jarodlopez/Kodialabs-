@@ -238,7 +238,7 @@ const { completo = false } = Astro.props;
     // ---------- Galerías de fotos ----------
     function fotos(gl) {
       let gs = gl;
-      // Vista corta: una sola fila con los 3 sitios destacados y las primeras fotos de cada galería, intercaladas.
+      // Vista corta: dos filas, arriba los 3 sitios destacados y abajo las primeras fotos de cada galería (máx. 12).
       if (!completo) {
         const fot = [];
         for (let r = 0; fot.length < 12 && gs.some((g) => g.fotos[r]); r++) {
@@ -246,13 +246,9 @@ const { completo = false } = Astro.props;
         }
         const dest = ps.filter((p) => p.dest);
         const sitios = (dest.length ? dest : ps).slice(0, 3).map((p) => ({ pi: ps.indexOf(p), p }));
-        const mix = [];
-        const paso = Math.max(1, Math.floor(fot.length / (sitios.length || 1)) || 1);
-        let k = 0;
-        sitios.forEach((x, i) => { mix.push(x); for (let j = 0; j < paso && k < fot.length; j++) mix.push(fot[k++]); });
-        while (k < fot.length) mix.push(fot[k++]);
-        let n = 0; mix.forEach((x) => { if (!x.p) x._k = n++; });
-        gs = [{ nombre: "Portafolio", fotos: mix, vista: true }];
+        gs = [];
+        if (sitios.length) gs.push({ nombre: "Sitios", fotos: sitios, vista: true });
+        if (fot.length) gs.push({ nombre: "Portafolio", fotos: fot, vista: true });
       }
 
       const item = (f, gi, i, dup) => {
