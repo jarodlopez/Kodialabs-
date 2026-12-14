@@ -18,6 +18,7 @@ export const EARLY = { pct: 0.10, minPrice: 100 }; // "más adelante": -10%, sol
 export const MARCAS = [
   { n: "Smoosh", logo: "smoosh.png" },
   { n: "Kura Studio", logo: "kura-studio.png", alto: 68 },
+  { n: "Akalia Concept Store", logo: "akalia.png", alto: 56 },
 ];
 // Tecnología con la que trabaja kodialabs (carrusel "Marcas y tecnología con las que trabajamos").
 // Cada una: { n: "Nombre", logo: "archivo.svg" (en public/tech/) }. Solo incluye lo que realmente uses. Los logos se muestran en blanco.
