@@ -78,7 +78,7 @@ const FAQ = [
     <div class="wrap"><Portafolio voz="nosotros" /></div>
   </section>
 
-  <section>
+  <section id="historia">
     <div class="wrap story">
       <div>
         <h2>Nuestra historia</h2>
@@ -111,16 +111,16 @@ const FAQ = [
     </section>
   )}
 
-  <section>
+  <section id="preguntas">
     <div class="wrap">
       <h2>Preguntas frecuentes</h2>
-      <div style="margin-top:28px">
+      <div class="faq" style="margin-top:28px">
         {FAQ.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
       </div>
     </div>
   </section>
 
-  <section class="final">
+  <section id="contacto" class="final">
     <div class="glow lime pulse" style="width:700px;height:420px;left:50%;bottom:-250px;transform:translateX(-50%);opacity:.7"></div>
     <div class="wrap">
       <h2>Cuéntanos qué necesitas</h2>

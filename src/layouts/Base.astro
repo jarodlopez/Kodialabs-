@@ -11,6 +11,7 @@ import jstrack from "../scripts/track.js?raw";
 import jsrvinit from "../scripts/rv-init.js?raw";
 import jswa from "../scripts/wa.js?raw";
 import jsrv from "../scripts/rv.js?raw";
+import jsfaq from "../scripts/faq.js?raw";
 const SITE = "https://kodialabs-chi.vercel.app";
 const url = SITE + Astro.url.pathname;
 const { title, desc = "Fotografía, video y tecnología en Managua para personas y negocios.", seg = "", sticky = true, noindex = false, schema = [], bare = false, image = "/og.jpg", imageAlt = "kodialabs: fotografía, video y tecnología en Managua" } = Astro.props;
@@ -62,6 +63,10 @@ const cta = "/diagnostico" + (seg ? "/" + seg : "");
   <div class="wrap">
     <nav>
       <a class="logo" href="/" aria-label="kodialabs, inicio"><img src="/logo.png" alt="kodialabs" width="122" height="26" /></a>
+      <button class="mbtn" type="button" popovertarget="indice" aria-label="Abrir menú"><i></i></button>
+      <div class="indice" id="indice" popover>
+        {[["servicios","Servicios"],["portafolio","Portafolio"],["historia","Historia"],["preguntas","Preguntas"],["contacto","Contacto"]].map(([id, t]) => <a href={`/#${id}`} onclick="var m=this.parentNode;if(m.matches(':popover-open'))m.hidePopover()">{t}</a>)}
+      </div>
     </nav>
     {Astro.url.pathname !== "/" && <div class="seg-nav">
       {ORDER.map((k) => <a href={`/${k}`} aria-current={seg === k ? "page" : undefined}>{S[k].label}</a>)}
@@ -90,5 +95,6 @@ const cta = "/diagnostico" + (seg ? "/" + seg : "");
   </>)}
   <script is:inline set:html={jsrvinit}></script>
   <script is:inline set:html={jswa}></script>
+  <script is:inline set:html={jsfaq}></script>
 </body>
 </html>
