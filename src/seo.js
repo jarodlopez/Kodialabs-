@@ -61,7 +61,7 @@ export const SEO = {
   },
   digital: {
     title: "Agencia de desarrollo web en Nicaragua: tiendas y CRM | kodialabs",
-    desc: "Agencia de desarrollo web en Nicaragua: landing pages, tiendas online, catálogos y CRM a medida, con precio cerrado.",
+    desc: "Agencia de desarrollo web en Nicaragua: landing pages, tiendas online, catálogos y CRM a tu medida. Paga solo por lo que necesitas.",
     service: "Desarrollo web y sistemas a medida",
     anchor: "Páginas web, tiendas online y CRM en Nicaragua",
   },

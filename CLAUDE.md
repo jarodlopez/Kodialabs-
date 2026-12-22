@@ -6,7 +6,7 @@ Comandos: `npm run dev` · `npm run build` · `npm run preview` · **`npm test`*
 
 ## Mapa
 
-- `src/data.js`: **fuente única de contenido** (`WA`, `GA_ID`, `GSC`, `LEAD_URL`, `ORDER`, `S` segmentos/paquetes, `ADD`, `PT`, `RUSH`, `EARLY`, `MARCAS`, `HERRAMIENTAS`, `wa()`). Precios, paquetes y textos se cambian solo aquí; páginas, "Desde $X", SEO y JSON-LD se recalculan.
+- `src/data.js`: **fuente única de contenido** (`WA`, `GA_ID`, `GSC`, `LEAD_URL`, `ORDER`, `S` segmentos/paquetes, `ADD`, `PT`, `RUSH`, `EARLY`, `MARCAS`, `HERRAMIENTAS`, `wa()`, `PRECIO()`). Precios, paquetes y textos se cambian solo aquí; páginas, "Desde $X", SEO y JSON-LD se recalculan.
 - `src/seo.js` (`SITE`, `SEO`, `ESLOGAN`, JSON-LD), `src/personal.js` (contenido de `/jarod`), `src/portafolio.js` (Firestore, `PROYECTOS_BASE`), `src/quiz.js`, `src/fotos.js`.
 - `src/layouts/Base.astro`: layout único (head, nav, pie, bloque del fundador, barra fija, chat). Props: `title`, `desc`, `seg`, `sticky`, `noindex`, `schema`, `bare`, `image`/`imageAlt`.
 - `src/pages/`: `index`, `[seg]` (`ORDER`), `diagnostico/[...seg]` (quiz, noindex), `jarod`, `jarod/portafolio`, `jarod/admin`, `sitemap.xml.js`. **Solo páginas** aquí (componentes en `components/`, layouts en `layouts/`).
@@ -22,7 +22,9 @@ Comandos: `npm run dev` · `npm run build` · `npm run preview` · **`npm test`*
 - **Bloque del fundador** (`.fund`, antes del pie, no en `/jarod`): foto `jarod.jpg`, «Jarod López», «Fundador de kodialabs», debajo «Estratega digital», enlazado a `/jarod`. Sin más texto.
 - **Eslogan**: H1 del inicio = "Ideas que se convierten en experiencias digitales". SEO de agencia: "agencia" + "Nicaragua/Managua" en títulos y descripciones.
 - **`bodas` y `eventos`** existen en `S` pero están fuera de `ORDER` (no hay portafolio). Si se reactivan: entrada en `SEO`, ícono en `ICON` de `index.astro` y en el mapa de `Ico` en `[seg].astro`.
-- **Web y sistemas (`digital`)**: tienda online en membresía + landing de pago único. Landing desde $120 (hosting 1 año); Emprende $40, Crece $65 (destacado), Pro $95, Ultra desde $200 ("cupos de lanzamiento"). Emprende es el gancho; el salto a Crece se justifica por autonomía y presentación (panel propio, variantes, sin marca "Hecho por kodialabs"), no solo por productos. **No se promete aumentar visitas ni ventas.** Panel desde Crece, pedidos desde Pro, pagos en línea aún no. Permanencia mínima 6 meses, anual (2 meses gratis) no reembolsable, dominio/licencias aparte. Los "incluye" son borrador por confirmar con costos reales. `otros` = proyectos a medida sin precio (WhatsApp). `planesOcultos` oculto a propósito. Campos de cada plan y `comparar`/`reparto`/`faqs`/`pasos`: ver `data.js`.
+- **«Arma tu proyecto»** (`components/Armador.astro` + `scripts/armador.js`, en cada página de servicio): el cliente elige una base (`S[seg].pk`), suma extras (`S[seg].extras` en web; `ADD` en empresas/personas) y manda la lista con el estimado por WhatsApp. **`p: null` = «A cotizar»**: al poner un número se muestra y se suma solo (también en quiz, PDF y SEO). No inventes precios.
+- **Web y sistemas (`digital`): sin membresía** (la quitó el dueño). Pago único: Landing desde $120 (hosting 1 año), Tienda online y Proyecto a medida a cotizar. Mantenimiento mensual opcional, sin permanencia. Dominio/licencias aparte, pagos en línea aún no. **No se promete aumentar visitas ni ventas.** `planesOcultos` oculto a propósito.
+- **Tarjetas del home**: foto real a todo el fondo (`public/foto-tarjeta-<seg>.jpg`), frase en voz del cliente (`short`) y «Desde $X».
 - **El detalle del agente virtual (proveedor, costo) no va en la web ni en el repo** (es público).
 - **`MARCAS`**: solo clientes reales y con permiso. **`HERRAMIENTAS`**: solo lo que realmente se usa.
 
