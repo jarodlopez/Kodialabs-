@@ -63,6 +63,10 @@ const cta = "/diagnostico" + (seg ? "/" + seg : "");
   <div class="wrap">
     <nav>
       <a class="logo" href="/" aria-label="kodialabs, inicio"><img src="/logo.png" alt="kodialabs" width="122" height="26" /></a>
+      <button class="mbtn" type="button" popovertarget="indice" aria-label="Abrir menú"><i></i></button>
+      <div class="indice" id="indice" popover>
+        {[["servicios","Servicios"],["portafolio","Portafolio"],["historia","Historia"],["preguntas","Preguntas"],["contacto","Contacto"]].map(([id, t]) => <a href={`/#${id}`} onclick="var m=this.parentNode;if(m.matches(':popover-open'))m.hidePopover()">{t}</a>)}
+      </div>
     </nav>
     {Astro.url.pathname !== "/" && <div class="seg-nav">
       {ORDER.map((k) => <a href={`/${k}`} aria-current={seg === k ? "page" : undefined}>{S[k].label}</a>)}

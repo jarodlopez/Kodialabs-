@@ -338,3 +338,19 @@ body:not(:has(.pf))::before{content:"";position:fixed;inset:0;z-index:0;pointer-
 .faq details[open]:not(.closing) summary::after{transform:translateY(2px) rotate(225deg)}
 .faq details p{margin:0;padding-bottom:20px}
 @media (prefers-reduced-motion:reduce){.faq details,.faq summary::after{transition:none}}
+
+/* Índice: botón en celular, enlaces en línea en pantallas anchas */
+html{scroll-behavior:smooth}
+section[id]{scroll-margin-top:16px}
+.mbtn{width:44px;height:44px;border-radius:12px;border:1px solid var(--glass-line);background:var(--glass);cursor:pointer;display:grid;place-items:center;padding:0}
+.mbtn i,.mbtn i::before,.mbtn i::after{display:block;width:18px;height:2px;border-radius:2px;background:var(--lime)}
+.mbtn i{position:relative}.mbtn i::before,.mbtn i::after{content:"";position:absolute}.mbtn i::before{top:-6px}.mbtn i::after{top:6px}
+.indice{position:fixed;inset:74px 16px auto auto;margin:0;min-width:210px;padding:8px;border-radius:16px;border:1px solid rgba(199,253,28,.35);background:rgba(10,11,9,.92);color:var(--ink);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 0 32px -10px rgba(199,253,28,.5)}
+.indice a{display:block;padding:12px 14px;border-radius:10px}
+.indice a:hover{background:rgba(199,253,28,.1)}
+@media (min-width:800px){
+  .mbtn{display:none}
+  .indice{display:flex;position:static;min-width:0;padding:0;border:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;overflow:visible}
+  .indice a{padding:8px 12px;color:var(--muted)}.indice a:hover{color:var(--ink)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
