@@ -3,7 +3,6 @@ import Base from "../layouts/Base.astro";
 import { ORDER, S, wa } from "../data.js";
 import { foto } from "../fotos.js";
 import Ico from "../components/Ico.astro";
-import Armador from "../components/Armador.astro";
 import Portafolio from "../components/Portafolio.astro";
 import { SEO, SITE, negocio, crumbs, faq } from "../seo.js";
 
@@ -14,7 +13,9 @@ const { seg } = Astro.params;
 const s = S[seg];
 const img = foto(seg);
 const seo = SEO[seg] || { title: `${s.label} | kodialabs`, desc: s.lead, service: s.label };
-const desde = Math.min(...s.pk.filter((x) => x.p != null).map((x) => x.p));
+const desde = Math.min(...s.pk.map((x) => x.p));
+const desdeMes = s.pk.find((x) => x.p === desde)?.mes;
+const rango = s.pk.some((x) => x.r);
 const schema = [
   crumbs([["Inicio", "/"], [s.label, "/" + seg]]),
   {
@@ -31,15 +32,17 @@ const schema = [
       itemListElement: s.pk.map((x) => ({
         "@type": "Offer",
         name: x.n,
-        ...(x.p != null ? { priceSpecification: { "@type": "PriceSpecification", minPrice: x.p, priceCurrency: "USD" } } : {}),
+        priceSpecification: { "@type": "PriceSpecification", minPrice: x.p, ...(x.hi ? { maxPrice: x.hi } : {}), priceCurrency: "USD" },
         url: `${SITE}/${seg}`,
       })),
     },
   },
 ];
 if (s.faqs) schema.push(faq(s.faqs));
+const anualTxt = (x) => (typeof x.anual === "number" ? `$${x.anual.toLocaleString("en-US")}` : x.anual);
+const ahorro = (x) => (typeof x.anual === "number" ? `$${(x.p * 12).toLocaleString("en-US")}` : null);
 ---
-<Base title={seo.title} desc={`${seo.desc} Desde $${desde} USD.`} seg={seg} schema={schema}>
+<Base title={seo.title} desc={`${seo.desc} Desde $${desde} USD${desdeMes ? " al mes" : ""}.`} seg={seg} schema={schema}>
   <section class="hero">
     <div class="wrap">
       <div class="segtop">
@@ -48,16 +51,78 @@ if (s.faqs) schema.push(faq(s.faqs));
       </div>
       <h1>{s.h}</h1>
       <p class="lead" style="margin-top:24px">{s.lead}</p>
-      <div class="cta-row"><a class="btn" href="#arma">{s.res ? "Arma tu proyecto" : "Arma tu sesión"}</a><a class="btn line" href={`/diagnostico/${seg}`}>No sé qué necesito</a></div>
+      <div class="cta-row"><a class="btn" href={`/diagnostico/${seg}`}>Encuentra tu paquete ideal</a></div>
       {img && <img class="seg-img" src={img} alt={`Trabajo de kodialabs: ${s.label}`} loading="lazy" decoding="async" />}
     </div>
   </section>
 
   <section style="padding-top:8px">
     <div class="wrap">
-      <h2 id="arma">{s.res ? "Arma tu proyecto" : "Arma tu sesión"}</h2>
-      <p class="note">{s.res ? "Paga solo por lo que necesitas: elige una base, suma extras y mándanos tu lista." : "Precios en dólares (USD). Elige el tamaño, suma extras y mándanos tu lista."}</p>
-      <Armador seg={seg} />
+      {(s.grupos || [{ id: null, t: `Paquetes para ${s.label.toLowerCase()}`, nota: rango ? "Precios iniciales sugeridos en dólares (USD). El valor final depende del alcance y se confirma tras un diagnóstico." : "Precios en dólares (USD). Cada paquete incluye todo lo del anterior y suma más." }]).map((gr, gi) => (
+        <>
+          {gr.id ? <h2 style={gi ? "margin-top:72px" : undefined}>{gr.t}</h2> : <h2>{gr.t}</h2>}
+          <p class="note">{gr.nota}</p>
+          {gr.id === "tienda" && (
+            <div class="per-bar">
+              <div class="per" role="group" aria-label="Frecuencia de pago">
+                <button type="button" class="on" data-per="m" aria-pressed="true">Mensual</button>
+                <button type="button" data-per="a" aria-pressed="false">Anual <em>2 meses gratis</em></button>
+              </div>
+              {s.comparar && <button type="button" class="btn line cmpbtn" data-cmp>Comparar planes</button>}
+            </div>
+          )}
+          {gr.id === "tienda" && s.comparar && (
+            <div class="cmpw" id="cmp" hidden>
+              <table>
+                <thead><tr><th></th>{s.pk.filter((x) => x.g === "tienda").map((x) => <th>{x.n}</th>)}</tr></thead>
+                <tbody>{s.comparar.map(([t, v]) => <tr><th scope="row">{t}</th>{v.map((c) => <td>{c}</td>)}</tr>)}</tbody>
+              </table>
+            </div>
+          )}
+          <div class={`cards${gr.id === "tienda" ? " c4" : gr.id === "landing" ? " one" : ""}`} data-per={gr.id === "tienda" ? "m" : undefined}>
+            {s.pk.map((x, i) => ({ x, i })).filter(({ x }) => !gr.id || x.g === gr.id).map(({ x, i }) => (
+              <article class={`card${x.feat ? " feat" : ""}${gr.id === "landing" ? " wide" : ""}`}>
+                <div class="ch">
+                  <h3>{x.n}</h3>
+                  {x.para && <p class="para">{x.para}</p>}
+                  {x.anual ? (
+                    <div class="price"><span class="pm">{x.r || `$${x.p}`}<small>{x.u}</small></span><span class="pa">{ahorro(x) && <s>{ahorro(x)}</s>}{anualTxt(x)}<small>al año · 2 meses gratis</small></span></div>
+                  ) : (
+                    <div class="price">{x.r || `$${x.p}`}<small>{x.u}</small></div>
+                  )}
+                  {x.lanz && <span class="delta">Cupos de lanzamiento</span>}
+                </div>
+                <div class="cb">
+                  <ul>{(x.items || x.extra).map((t) => <li class={x.extra ? "new" : undefined}>{t}</li>)}</ul>
+                  {x.det && (
+                    <details class="more">
+                      <summary>Ver todo lo que incluye</summary>
+                      {x.det.map(([t, l]) => (<><h4>{t}</h4><ul>{l.map((y) => <li>{y}</li>)}</ul></>))}
+                      {x.no && (<><h4>No incluye</h4><ul class="no">{x.no.map((y) => <li>{y}</li>)}</ul></>)}
+                    </details>
+                  )}
+                </div>
+                <a class={`btn${x.feat ? "" : " line"}`} data-wm={wa(`Hola kodialabs, quiero ${x.mes ? "el plan" : rango || x.lanz ? "cotizar" : "el paquete"} ${x.n} para ${s.label.toLowerCase()}`)} data-wa={x.mes ? wa(`Hola kodialabs, quiero el plan ${x.n} con pago anual para ${s.label.toLowerCase()}`) : undefined} href={wa(`Hola kodialabs, quiero ${x.mes ? "el plan" : rango || x.lanz ? "cotizar" : "el paquete"} ${x.n} para ${s.label.toLowerCase()}`)}>{x.lanz ? `Cotizar ${x.n}` : x.mes ? `Quiero ${x.n}` : rango ? `Cotizar ${x.n}` : `Reservar ${x.n.toLowerCase()}`}</a>
+              </article>
+            ))}
+          </div>
+        </>
+      ))}
+      {s.otros && (
+        <>
+          <h2 style="margin-top:72px">Otros proyectos a medida</h2>
+          <p class="note">Cada proyecto tiene su medida. Cuéntanos qué necesitas y te preparamos una propuesta.</p>
+          <div class="cards c4">
+            {s.otros.map((x) => (
+              <article class="card">
+                <h3>{x.n}</h3>
+                <p class="sub" style="margin-top:14px">{x.d}</p>
+                <a class="btn line" href={wa(`Hola kodialabs, quiero cotizar un proyecto: ${x.n}`)}>Cotizar proyecto</a>
+              </article>
+            ))}
+          </div>
+        </>
+      )}
       {s.planes && (
         <>
           <h2 style="margin-top:72px">Planes mensuales</h2>
@@ -103,11 +168,19 @@ if (s.faqs) schema.push(faq(s.faqs));
     <div class="glow lime pulse" style="width:700px;height:420px;left:50%;bottom:-250px;transform:translateX(-50%);opacity:.7"></div>
     <div class="wrap">
       <h2>¿Cuál te conviene?</h2>
-      <p>Cuéntanos tu caso en 4 preguntas y te recomendamos por dónde empezar.</p>
+      <p>Cuéntanos tu caso en 4 preguntas y te recomendamos el paquete ideal.</p>
       <div class="cta-row">
         <a class="btn" href={`/diagnostico/${seg}`}>Encuentra tu paquete</a>
         <a class="btn line" href={wa(`Hola kodialabs, quiero cotizar ${s.label.toLowerCase()}`)}>Escribir por WhatsApp</a>
       </div>
     </div>
   </section>
+<script is:inline>
+(function(){var cb=document.querySelector("[data-cmp]"),cw=document.getElementById("cmp");if(cb&&cw)cb.addEventListener("click",function(){var h=cw.hidden;cw.hidden=!h;if(h)try{window.gtag&&gtag("event","comparar_planes")}catch(e){};cb.textContent=h?"Ocultar comparación":"Comparar planes"});
+var c=document.querySelector(".cards[data-per]");if(!c)return;var bs=document.querySelectorAll(".per button");
+bs.forEach(function(b){b.addEventListener("click",function(){var a=b.getAttribute("data-per")==="a";c.setAttribute("data-per",a?"a":"m");
+bs.forEach(function(x){var on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-pressed",on?"true":"false")});
+c.querySelectorAll("a.btn[data-wm]").forEach(function(l){l.href=(a&&l.getAttribute("data-wa"))||l.getAttribute("data-wm")});
+try{window.gtag&&gtag("event","toggle_pago",{modo:a?"anual":"mensual"})}catch(e){}})})})();
+</script>
 </Base>

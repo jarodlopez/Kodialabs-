@@ -57,7 +57,7 @@ if (!fallos.length) {
 // Datos
 for (const s of ORDER) {
   ok(S[s], `ORDER incluye "${s}" pero no existe en S`);
-  (S[s]?.pk || []).forEach((p, i) => ok(p.n && (typeof p.p === "number" || p.p === null), `S.${s}.pk[${i}] sin nombre o precio (número, o null = a cotizar)`));
+  (S[s]?.pk || []).forEach((p, i) => ok(p.n && typeof p.p === "number", `S.${s}.pk[${i}] sin nombre o precio numérico`));
 }
 for (const p of PROYECTOS_BASE) {
   ok(p.nombre && p.tipo, `Proyecto base sin nombre o tipo: ${p.id}`);

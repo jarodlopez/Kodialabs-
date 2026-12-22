@@ -5,13 +5,14 @@ import { ORDER, S, wa, MARCAS, HERRAMIENTAS } from "../data.js";
 import { foto, galeria } from "../fotos.js";
 import Ico from "../components/Ico.astro";
 import { negocio, sitio, faq, SEO, ESLOGAN } from "../seo.js";
+const ICON = { empresas: "megaphone", personas: "camera", digital: "code", bodas: "video", eventos: "video" };
 const hero = foto("hero");
 const trabajos = galeria();
-const desde = (k) => Math.min(...S[k].pk.filter((x) => x.p != null).map((x) => x.p));
+const desde = (k) => Math.min(...S[k].pk.map((x) => x.p));
 const FAQ = [
   ["¿Qué servicios ofrece kodialabs como agencia en Nicaragua?", "Somos una agencia creativa con base en Managua: fotografía y video para empresas, retratos y sesiones familiares, y desarrollo web (landing pages, tiendas online, catálogos y CRM a medida)."],
-  ["¿Cuánto cuesta una sesión de fotos o una página web en Managua?", `En dólares: fotografía para personas desde $${desde("personas")}, para empresas desde $${desde("empresas")} y páginas web desde $${desde("digital")}. Las tiendas online y los sistemas se arman a tu medida. Siempre te damos un precio cerrado por escrito antes de empezar.`],
-  ["¿Cómo reservo y cómo pago?", "Arma tu proyecto o haz el diagnóstico, te escribimos por WhatsApp para confirmar fecha y reservas con un anticipo del 50%. El resto se paga el día de la sesión. Puedes pagar en dólares o en córdobas al tipo de cambio oficial del día."],
+  ["¿Cuánto cuesta una sesión de fotos o una página web en Managua?", `Los precios son cerrados y en dólares: fotografía para personas desde $${desde("personas")}, para empresas desde $${desde("empresas")} y desarrollo web desde $${desde("digital")}. Cada paquete detalla lo que incluye.`],
+  ["¿Cómo reservo y cómo pago?", "Elige tu paquete o haz el diagnóstico, te escribimos por WhatsApp para confirmar fecha y reservas con un anticipo del 50%. El resto se paga el día de la sesión. Puedes pagar en dólares o en córdobas al tipo de cambio oficial del día."],
   ["¿Cuánto tardan en entregar?", "Depende del paquete (los de entrada se entregan en 3 días) y lo acordamos por escrito antes de empezar."],
   ["¿Dónde trabajan?", "En Managua, Nicaragua. Si necesitas la sesión fuera de la ciudad, cotizamos los viáticos aparte."],
 ];
@@ -35,11 +36,12 @@ const FAQ = [
       <h2>¿Qué necesitas hoy?</h2>
       <div class="tiles">
         {ORDER.map((k) => {
-          const img = foto(`tarjeta-${k}`) || foto(k);
+          const img = foto(k);
           return (
             <a class={`tile ${S[k].tile}${img ? " has-img" : ""}`} href={`/${k}`}>
-              {img && <img class="tile-img" src={img} alt={`Trabajo de kodialabs: ${S[k].label.toLowerCase()}`} loading="lazy" decoding="async" />}
-              <div class="tt"><h3>{S[k].label}</h3><p>{S[k].short}</p><div class="go"><span>Desde ${desde(k)}</span><span aria-hidden="true">→</span></div></div>
+              {img && <img class="tile-img" src={img} alt={`Fotografía y servicios para ${S[k].label.toLowerCase()} en Managua`} loading="lazy" decoding="async" />}
+              <div><div class="thead" style="display:flex;align-items:center;gap:12px;margin-bottom:6px"><Ico name={ICON[k] || "layers"} size="sm" style="--s:38px;margin:0" /><h3>{S[k].label}</h3></div><p>{S[k].short}</p></div>
+              <div class="go"><span>Desde ${S[k].pk[0].p}</span><span aria-hidden="true">→</span></div>
             </a>
           );
         })}

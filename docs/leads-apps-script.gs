@@ -112,20 +112,20 @@ function plantillaCorreo(d, urlHoja) {
   const nombre = una(d.nombre), empresa = una(d.empresa), servicio = una(d.servicio), paquete = una(d.paquete);
   const tel = una(d.whatsapp).replace(/\D/g, "");
   const correo = correoValido(d.correo) ? String(d.correo) : "";
-  const total = Number(d.total) || 0, totalTxt = total ? "$" + total : "A cotizar", ajuste = Number(d.ajuste) || 0, urgente = d.urgente === true;
+  const total = Number(d.total) || 0, ajuste = Number(d.ajuste) || 0, urgente = d.urgente === true;
   let fecha = "";
   try { fecha = Utilities.formatDate(new Date(d.fecha), Session.getScriptTimeZone(), "dd/MM/yyyy HH:mm"); } catch (e) {}
   const ajusteTxt = ajuste > 0 ? "+$" + ajuste + " · prioridad de agenda" : ajuste < 0 ? "–$" + Math.abs(ajuste) + " · descuento por anticipación" : "";
   const extra = una(d.extra);
 
-  const asunto = (urgente ? "⚡ Urgente · " : "") + "Nueva cotización: " + nombre + " · " + totalTxt + " · " + servicio;
+  const asunto = (urgente ? "⚡ Urgente · " : "") + "Nueva cotización: " + nombre + " · $" + total + " · " + servicio;
 
   const rellenar = (t) => t
     .replace("{nombre}", () => nombre.split(" ")[0])
     .replace("{orden}", () => una(d.orden))
     .replace("{paquete}", () => paquete)
     .replace("{servicio}", () => servicio.toLowerCase())
-    .replace("${total} USD", () => (total ? "$" + total + " USD" : "a cotizar")).replace("{total}", () => String(total));
+    .replace("{total}", () => String(total));
   const urlWa = tel ? "https://wa.me/" + tel + "?text=" + encodeURIComponent(rellenar(MENSAJE_WA)) : "";
 
   // ---- Texto plano (respaldo) ----
@@ -142,7 +142,7 @@ function plantillaCorreo(d, urlHoja) {
     "Servicio: " + servicio,
     "Paquete: " + paquete + (extra ? " + " + extra : ""),
     ...(ajusteTxt ? ["Ajuste: " + ajusteTxt] : []),
-    "Total: " + (total ? totalTxt + " USD" : totalTxt),
+    "Total: $" + total + " USD",
     "",
     "RESPUESTAS DEL QUIZ",
     "Uso: " + una(d.uso),
@@ -167,7 +167,7 @@ function plantillaCorreo(d, urlHoja) {
   const botones = (urlWa ? boton("Escribir por WhatsApp", urlWa, true) : "") + (correo ? boton("Enviar correo", "mailto:" + correo + "?subject=" + encodeURIComponent("Tu cotización " + una(d.orden) + " · kodialabs"), false) : "");
 
   const html = '<!DOCTYPE html><html lang="es"><body style="margin:0;padding:0;background:#ECECEA">'
-    + '<div style="display:none;max-height:0;overflow:hidden;opacity:0">' + esc(nombre + " · " + paquete + " · " + totalTxt) + "</div>"
+    + '<div style="display:none;max-height:0;overflow:hidden;opacity:0">' + esc(nombre + " · " + paquete + " · $" + total) + "</div>"
     + '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#ECECEA"><tr><td align="center" style="padding:24px 12px">'
     + '<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#FFFFFF;border-radius:18px;overflow:hidden;font-family:Arial,Helvetica,sans-serif">'
     // Cabecera
@@ -182,7 +182,7 @@ function plantillaCorreo(d, urlHoja) {
     + '<div style="font-size:14px;color:#7A7A7E;margin-top:6px">' + esc([empresa, fecha].filter(String).join(" · ")) + "</div></td></tr>"
     + '<tr><td style="padding:20px 32px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="' + COLOR + '" style="background:' + COLOR + ';border-radius:14px"><tr>'
     + '<td style="padding:18px 22px;color:#0A0F00"><div style="font-size:11px;letter-spacing:1.4px;font-weight:700">' + esc(servicio.toUpperCase()) + '</div><div style="font-size:17px;font-weight:700;margin-top:4px">Paquete ' + esc(paquete) + (extra ? " + " + esc(extra) : "") + "</div></td>"
-    + '<td align="right" style="padding:18px 22px;color:#0A0F00;font-size:30px;font-weight:700;white-space:nowrap">' + totalTxt + "</td>"
+    + '<td align="right" style="padding:18px 22px;color:#0A0F00;font-size:30px;font-weight:700;white-space:nowrap">$' + total + "</td>"
     + "</tr></table></td></tr>"
     // Botones
     + (botones ? '<tr><td style="padding:22px 32px 0">' + botones + "</td></tr>" : "")
