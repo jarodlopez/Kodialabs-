@@ -11,6 +11,7 @@ import jstrack from "../scripts/track.js?raw";
 import jsrvinit from "../scripts/rv-init.js?raw";
 import jswa from "../scripts/wa.js?raw";
 import jsrv from "../scripts/rv.js?raw";
+import jsfaq from "../scripts/faq.js?raw";
 const SITE = "https://kodialabs-chi.vercel.app";
 const url = SITE + Astro.url.pathname;
 const { title, desc = "Fotografía, video y tecnología en Managua para personas y negocios.", seg = "", sticky = true, noindex = false, schema = [], bare = false, image = "/og.jpg", imageAlt = "kodialabs: fotografía, video y tecnología en Managua" } = Astro.props;
@@ -90,5 +91,6 @@ const cta = "/diagnostico" + (seg ? "/" + seg : "");
   </>)}
   <script is:inline set:html={jsrvinit}></script>
   <script is:inline set:html={jswa}></script>
+  <script is:inline set:html={jsfaq}></script>
 </body>
 </html>
