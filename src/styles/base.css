@@ -354,3 +354,4 @@ section[id]{scroll-margin-top:16px}
   .indice a{padding:8px 12px;color:var(--muted)}.indice a:hover{color:var(--ink)}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.faq{margin-top:28px}
