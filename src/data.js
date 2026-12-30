@@ -25,7 +25,7 @@ export const MARCAS = [
 export const TESTIMONIOS = [];
 // Combos de foto y web: de = [servicio, posición del paquete en pk], p = precio del combo. «Por separado» se calcula solo.
 export const COMBOS = [
-  { n: "Lanza tu negocio", para: "Tu página y las fotos para llenarla, listas para compartir.", de: [["digital", 0], ["empresas", 0]], p: 240 },
+  { n: "Lanza tu negocio", para: "Tu página y las fotos para llenarla, listas para compartir.", de: [["digital", 0], ["empresas", 0]], p: 230 },
   { n: "Tienda lista para vender", para: "Tu tienda en línea con fotos y un video hechos para tus productos.", de: [["digital", 2], ["empresas", 1]], p: 690 },
 ];
 // Texto del precio de un paquete. p: null = sin precio publicado: se cotiza (al poner un número, se muestra y se suma solo).
@@ -55,11 +55,11 @@ export const S = {
     pk: [
       { n: "Básico", p: 85, u: "1 hora", para: "Para pocos productos o una persona.", items: ["10 fotos retocadas", "Fondo limpio", "Permiso para usarlas en tus redes y tu página", "Entrega en 3 días"] },
       { n: "Marca", p: 195, u: "2 a 3 horas", feat: 1, para: "Para un catálogo o para llenar tus redes.", extra: ["20 fotos en total", "Planeamos contigo qué fotos tomar", "Fotos de tu producto en un ambiente real", "1 video corto para redes (reel)", "Entrega en 5 días"] },
-      { n: "Campaña", p: 420, u: "medio día", para: "Para un lanzamiento o una temporada importante.", extra: ["35 fotos en total", "3 videos cortos para redes (reels)", "Te ayudamos con la idea de la campaña", "1 ronda de cambios en los videos", "Entrega prioritaria"] },
-      { n: "Contenido mensual", p: 220, mes: 1, u: "al mes, mínimo 3 meses", para: "Para negocios que publican todo el año: restaurantes, tiendas, salones.", items: ["1 sesión de 2 horas cada mes", "12 fotos retocadas al mes", "2 videos cortos al mes (reels)", "Permiso para usarlas en tus redes y tu página"] }
+      { n: "Campaña", p: 390, u: "medio día", para: "Para un lanzamiento o una temporada importante.", extra: ["35 fotos en total", "3 videos cortos para redes (reels)", "Te ayudamos con la idea de la campaña", "1 ronda de cambios en los videos", "Entrega prioritaria"] },
+      { n: "Contenido mensual", p: 180, mes: 1, u: "al mes, mínimo 3 meses", para: "Fotos y videos nuevos cada mes para tus redes. Tú los publicas: no incluye manejar tus cuentas.", items: ["1 sesión de 2 horas cada mes", "12 fotos retocadas al mes", "2 videos cortos al mes (reels)", "Permiso para usarlas en tus redes y tu página"] }
     ],
     faqs: [
-      ["¿Cuánto cuesta una sesión de fotos para mi negocio en Managua?", "Desde $85: una hora de sesión y 10 fotos retocadas. El paquete Marca cuesta $195 y Campaña $420. Si publicas todo el año, Contenido mensual cuesta $220 al mes. Es el precio completo, sin cobros sorpresa."],
+      ["¿Cuánto cuesta una sesión de fotos para mi negocio en Managua?", "Desde $85: una hora de sesión y 10 fotos retocadas. El paquete Marca cuesta $195 y Campaña $390. Si publicas todo el año, Contenido mensual cuesta $180 al mes. Es el precio completo, sin cobros sorpresa."],
       ["¿Puedo usar las fotos en mi publicidad?", "Sí. Todos los paquetes incluyen permiso de uso comercial para tus redes y tu página web."],
       ["¿Y si no sé qué fotos necesito?", "Nos cuentas qué vendes y qué quieres lograr, y te armamos la lista. Viene incluida desde el paquete Marca y la puedes sumar al Básico."],
       ["¿Cómo reservo y cómo pago?", "Reservas tu fecha con el 50% y pagas el resto el día de la sesión. Puedes pagar en dólares o en córdobas al tipo de cambio oficial del día."],
@@ -85,14 +85,14 @@ export const S = {
       { n: "Mini retrato", p: 45, u: "45 minutos", para: "Para una foto de perfil o un recuerdo sencillo.", items: ["10 fotos editadas", "En 1 lugar", "Entrega en 3 días"] },
       { n: "Sesión estándar", p: 75, u: "1 hora y media", feat: 1, para: "Para tener variedad, solo o en familia.", extra: ["20 fotos en total", "1 cambio de ropa", "Galería privada en línea"] },
       { n: "Sesión completa", p: 140, u: "2 horas", para: "Para una ocasión especial o tu marca personal.", extra: ["35 fotos en total", "En 2 lugares", "1 video corto para redes (reel)", "Te ayudamos a elegir qué ponerte"] },
-      { n: "Sesión de quince años", p: 190, u: "2 horas y media", para: "Tus fotos con vestido, antes de la fiesta. No incluye cubrir la fiesta.", items: ["40 fotos editadas", "2 vestidos", "En 2 lugares", "1 video corto para redes (reel)", "Galería privada en línea"] }
+      { n: "Sesión de quince años", p: 190, u: "2 horas y media", para: "Tus fotos con vestido, antes de la fiesta. No incluye cubrir la fiesta.", items: ["40 fotos editadas", "Hasta 2 vestidos (tú los traes)", "En 2 lugares", "1 video corto para redes (reel)", "Galería privada en línea"] }
     ],
     faqs: [
       ["¿Cuánto cuesta una sesión de fotos en Managua?", "Desde $45: 45 minutos y 10 fotos editadas. La Sesión estándar cuesta $75, la Sesión completa $140 y la Sesión de quince años $190. Es el precio completo, sin cobros sorpresa."],
       ["Nunca he posado, ¿qué hago?", "Nada especial. Te vamos diciendo cómo pararte, dónde poner las manos y hacia dónde mirar durante toda la sesión."],
       ["¿Me ayudan a elegir la ropa y el lugar?", "Sí. La ayuda con la ropa viene en la Sesión completa y la puedes sumar a las otras. También te proponemos lugares según tu estilo."],
       ["¿Cómo reservo y cómo pago?", "Reservas tu fecha con el 50% y pagas el resto el día de la sesión. Puedes pagar en dólares o en córdobas al tipo de cambio oficial del día."],
-      ["¿Hacen fotos de quince años?", "Sí. Hacemos la sesión de fotos antes de la fiesta: 2 horas y media, 2 vestidos, 2 lugares, 40 fotos y un video corto por $190. No cubrimos la fiesta."],
+      ["¿Hacen fotos de quince años?", "Sí. Hacemos la sesión de fotos antes de la fiesta: 2 horas y media, hasta 2 vestidos (tú los traes), 2 lugares, 40 fotos y un video corto por $190. No cubrimos la fiesta."],
       ["¿Y si llueve, cambio la fecha o quiero más fotos?", "Puedes cambiar la fecha una vez sin costo si nos avisas 48 horas antes. Si llueve y la sesión es al aire libre, buscamos otra fecha contigo. Cada foto adicional cuesta $6."],
       ["¿Cuándo recibo mis fotos?", "El Mini retrato se entrega en 3 días. En las otras sesiones acordamos la fecha por escrito antes de empezar."]
     ]
@@ -149,8 +149,8 @@ export const S = {
     sc: ["Una página para presentarme", "Un sitio con varias secciones", "Una tienda con mis productos", "Un sistema para mi negocio", "No lo sé todavía"],
     // Pago único, sin membresía (decisión del dueño). r: "Desde $X" = precio inicial; p: null = se cotiza.
     pk: [
-      { n: "Página de presentación", p: 180, r: "Desde $180", u: "pago único", btn: "Quiero mi página", para: "Una sola página que explica qué haces y lleva a la gente a tu WhatsApp. También se le llama landing page.", items: ["Hasta 5 secciones", "Se ve bien en celular", "Botón de WhatsApp y formulario", "Preparada para aparecer en Google", "Dominio .com y hosting del primer año", "Lista en 5 a 7 días, con 1 ronda de ajustes"] },
-      { n: "Sitio web de empresa", p: 380, r: "Desde $380", u: "pago único", btn: "Quiero mi sitio", para: "Varias páginas para presentar tu empresa en serio: servicios, equipo, contacto y más.", items: ["Diseño con los colores de tu marca", "Hasta 5 páginas", "Formulario y botón de WhatsApp", "Se ve bien en celular", "Preparado para aparecer en Google", "Dominio .com y hosting del primer año", "2 rondas de ajustes"] },
+      { n: "Página de presentación", p: 170, r: "Desde $170", u: "pago único", btn: "Quiero mi página", para: "Una sola página que explica qué haces y lleva a la gente a tu WhatsApp. También se le llama landing page.", items: ["Hasta 5 secciones", "Se ve bien en celular", "Botón de WhatsApp y formulario", "Preparada para aparecer en Google", "Dominio .com y hosting del primer año", "Lista en 5 a 7 días, con 1 ronda de ajustes"] },
+      { n: "Sitio web de empresa", p: 320, r: "Desde $320", u: "pago único", btn: "Quiero mi sitio", para: "Varias páginas para presentar tu empresa en serio: servicios, equipo, contacto y más.", items: ["Diseño con los colores de tu marca", "Hasta 5 páginas", "Formulario y botón de WhatsApp", "Se ve bien en celular", "Preparado para aparecer en Google", "Dominio .com y hosting del primer año", "2 rondas de ajustes"] },
       { n: "Tienda en línea", p: 550, r: "Desde $550", u: "pago único", feat: 1, btn: "Quiero mi tienda", para: "Tus productos con foto y precio. Tu cliente elige y el pedido te llega por WhatsApp con el total.", items: ["Hasta 50 productos", "Carrito de compras", "Pedidos directo a tu WhatsApp", "Panel para cambiar precios y fotos tú mismo", "Se ve bien en celular", "Preparada para aparecer en Google", "Dominio .com y hosting del primer año"] },
       { n: "Sistema a tu medida", p: 900, r: "Desde $900", u: "pago único", btn: "Quiero mi sistema", para: "Para dejar el Excel y el cuaderno. Por ejemplo, un CRM: un sistema para dar seguimiento a tus clientes.", items: ["Primera etapa con un proceso, por ejemplo clientes y seguimiento", "Estudiamos cómo trabajas hoy", "Hecho para tu forma de trabajar", "Reportes de ese proceso", "Después lo haces crecer por etapas"] }
     ],
@@ -170,7 +170,7 @@ export const S = {
     recibes: ["Tu proyecto publicado y funcionando", "Tu dominio a tu nombre", "Todo revisado en celular", "Números para ver cuánta gente entra", "Precio, fecha y alcance por escrito desde el inicio"],
     pasos: [["Nos cuentas tu idea", "Qué vendes, a quién y cómo te escriben hoy."], ["Te damos precio y fecha", "Todo por escrito, antes de empezar."], ["La construimos contigo", "Ves los avances y pides ajustes."], ["La publicamos", "Queda en línea, conectada a Google y a tu WhatsApp."]],
     faqs: [
-      ["¿Cuánto cuesta una página web en Nicaragua?", "Con nosotros, una página de presentación cuesta desde $180, un sitio de empresa desde $380, una tienda en línea desde $550 y un sistema desde $900, en un solo pago. Nos cuentas tu caso y te damos el precio cerrado por escrito, gratis."],
+      ["¿Cuánto cuesta una página web en Nicaragua?", "Con nosotros, una página de presentación cuesta desde $170, un sitio de empresa desde $320, una tienda en línea desde $550 y un sistema desde $900, en un solo pago. Nos cuentas tu caso y te damos el precio cerrado por escrito, gratis."],
       ["¿Tengo que pagar cada mes?", "No, es un solo pago por tu proyecto. Desde el segundo año solo renuevas tu dominio y hosting: hasta $60 al año en páginas, sitios y tiendas. El mantenimiento mensual es opcional y lo dejas cuando quieras."],
       ["¿Qué son el dominio y el hosting?", "El dominio es tu dirección en internet, como tunegocio.com, y queda a tu nombre. El hosting es el espacio donde vive tu página. Las páginas, los sitios y las tiendas incluyen los dos el primer año; después, renovarlos cuesta hasta $60 al año. En un sistema lo dejamos claro en tu cotización."],
       ["¿Necesito saber de tecnología?", "No. Nosotros la hacemos y la publicamos. La tienda ya trae un panel sencillo para cambiar precios y fotos; a una página o un sitio se lo agregamos por $90."],
