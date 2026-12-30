@@ -5,7 +5,7 @@ import "@fontsource/outfit/500.css";
 import "@fontsource/outfit/600.css";
 import "@fontsource/outfit/700.css";
 import "../styles/base.css";
-import { ORDER, S, wa, GA_ID, GSC } from "../data.js";
+import { ORDER, S, wa, WA, GA_ID, GSC } from "../data.js";
 import jsattr from "../scripts/attr.js?raw";
 import jstrack from "../scripts/track.js?raw";
 import jsrvinit from "../scripts/rv-init.js?raw";
@@ -15,7 +15,8 @@ import jsfaq from "../scripts/faq.js?raw";
 const SITE = "https://kodialabs-chi.vercel.app";
 const url = SITE + Astro.url.pathname;
 const { title, desc = "Fotografía, video y tecnología en Managua para personas y negocios.", seg = "", sticky = true, noindex = false, schema = [], bare = false, image = "/og.jpg", imageAlt = "kodialabs: fotografía, video y tecnología en Managua" } = Astro.props;
-const ayuda = wa("Hola kodialabs, necesito ayuda para elegir un paquete");
+const ayuda = wa(seg && S[seg] ? `Hola kodialabs, quiero información de ${S[seg].label.toLowerCase()}` : "Hola kodialabs, quiero información");
+const tel = WA.split("/").pop();
 const cta = "/diagnostico" + (seg ? "/" + seg : "");
 ---
 <!doctype html>
@@ -56,6 +57,7 @@ const cta = "/diagnostico" + (seg ? "/" + seg : "");
   <script is:inline set:html={jsrv}></script>
 </head>
 <body class={sticky && !bare ? "hasst" : ""}>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
   <div class="bg" aria-hidden="true">
     <i class="lava l1"></i><i class="lava l2"></i>
   </div>
@@ -73,23 +75,28 @@ const cta = "/diagnostico" + (seg ? "/" + seg : "");
     </div>}
   </div>
   )}
-  <main><slot /></main>
+  <main id="contenido"><slot /></main>
   {!bare && (<>
-  <div class="wrap"><a class="fund" href="/jarod"><img src="/jarod.jpg" alt="Jarod López, fundador de kodialabs" width="72" height="72" loading="lazy" decoding="async" /><span><b>Jarod López</b><em>Fundador de kodialabs</em><i>Estratega digital</i></span></a></div>
-  <div class="wrap"><footer class="site"><span class="fl"><i class="sp" aria-hidden="true"></i>© 2026 kodialabs · Managua, Nicaragua</span><a href="https://instagram.com/kodialabs">Instagram @kodialabs</a></footer></div>
+  <div class="wrap"><a class="fund" href="/jarod"><img src="/jarod-m.webp" alt="Jarod López, fundador de kodialabs" width="72" height="72" loading="lazy" decoding="async" /><span><b>Jarod López</b><em>Fundador de kodialabs</em><i>Estratega digital</i></span></a></div>
+  <div class="wrap"><footer class="site">
+    <div><b>Servicios</b>{ORDER.map((k) => <a href={`/${k}`}>{S[k].k || S[k].label}</a>)}</div>
+    <div><b>kodialabs</b><a href="/jarod/portafolio">Portafolio</a><a href="/#historia">Nuestra historia</a><a href="/#preguntas">Preguntas frecuentes</a><a href="/privacidad">Cómo cuidamos tus datos</a></div>
+    <div><b>Contacto</b><a href={ayuda} target="_blank" rel="noopener">WhatsApp {tel.slice(3, 7)} {tel.slice(7)}</a><a href="https://instagram.com/kodialabs" target="_blank" rel="noopener">Instagram @kodialabs</a><span>Managua, Nicaragua</span></div>
+    <p>© {new Date().getFullYear()} kodialabs</p>
+  </footer></div>
   {sticky && (
-    <div class="sticky"><span>¿No sabes cuál elegir?</span><a class="btn" href={cta}>Encuentra tu paquete</a></div>
+    <div class="sticky"><span>¿Cuánto cuesta lo que necesitas?</span><a class="btn" href={cta}>Cotizar gratis</a></div>
   )}
   <div class="wafab" id="wafab">
     {sticky && (
       <div class="wabub" id="wabub" role="status">
         <button class="waclose" id="waclose" type="button" aria-label="Cerrar mensaje">×</button>
-        <p><b>¿Necesitas ayuda?</b>Te ayudamos a elegir tu paquete por WhatsApp.</p>
+        <p><b>¿Tienes una duda?</b>Escríbenos y te ayudamos a elegir.</p>
         <a href={ayuda} target="_blank" rel="noopener">Escribir ahora →</a>
       </div>
     )}
     <a class="wabtn" id="wabtn" href={ayuda} target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
-      <img src="https://cdn.simpleicons.org/whatsapp/0A0F00" alt="" width="30" height="30" decoding="async" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('b'),{textContent:'Chat'}))" />
+      <img src="/redes/whatsapp.svg" alt="" width="30" height="30" decoding="async" />
     </a>
   </div>
   </>)}

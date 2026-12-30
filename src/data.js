@@ -35,43 +35,68 @@ export const HERRAMIENTAS = [
   { n: "Claude", logo: "claude.svg" },
   { n: "ChatGPT", logo: "chatgpt.svg" },
 ];
+// Texto del precio de un paquete. p: null = sin precio publicado: se cotiza (al poner un número, se muestra y se suma solo).
+export const COTIZAR = "Te cotizamos";
+export const PRECIO = (x) => (x.p == null ? COTIZAR : x.r || `$${x.p}`);
 export const wa = (t) => WA + "?text=" + encodeURIComponent(t);
 
+// Cada servicio: q = cómo se lee en el quiz, h = título, k = qué es y dónde (va arriba del título, ayuda en Google), lead = resumen.
+// pk = paquetes: n nombre, p precio, r texto del precio, u duración o tipo de pago, para = para quién es, items = qué incluye,
+//      extra = qué suma sobre el paquete anterior, no = qué no incluye, feat = destacado, btn = texto del botón.
+// Escribe para alguien que no sabe de tecnología ni de fotografía: nada de "embudo", "SEO", "lifestyle" o "landing" sin explicar.
 export const S = {
   empresas: {
-    label: "Empresas", tile: "t0", short: "Producto, equipo y campañas.",
+    label: "Empresas", tile: "t0", short: "Fotos y video de tus productos, tu equipo y tu negocio.",
+    q: "Fotos o video para mi negocio",
+    k: "Fotografía y video para empresas en Managua",
     h: "Imagen que vende.",
-    lead: "Fotos y video para catálogos, redes y campañas. Entregamos listo para publicar, con licencia de uso comercial.",
-    uso: ["Catálogo o tienda online", "Redes sociales", "Campaña publicitaria", "Imagen del equipo o web"],
+    lead: "Fotos y videos de tus productos, tu local o tu equipo. Te los entregamos listos para publicar en tus redes, tu página o tu publicidad.",
+    uso: ["Catálogo o tienda en línea", "Redes sociales", "Una campaña de publicidad", "Mostrar a mi equipo o mi local"],
     pain: [
-      ["Mis fotos no se ven profesionales", "Fondo limpio, retoque y estilo consistente en todas tus fotos."],
+      ["Mis fotos no se ven profesionales", "Fondo limpio, retoque y un mismo estilo en todas tus fotos."],
       ["No tengo tiempo para coordinar", "Nosotros planeamos y dirigimos la sesión por ti."],
       ["Me han entregado tarde antes", "Fecha de entrega acordada por escrito antes de empezar."],
-      ["No sé qué fotos necesito", "Te armamos la lista de tomas según tu objetivo."]
+      ["No sé qué fotos necesito", "Te armamos la lista de fotos según lo que quieres lograr."]
     ],
     sc: ["Pocos productos o una persona", "Un catálogo o varias personas", "Una campaña completa", "No lo sé todavía"],
     pk: [
-      { n: "Start", p: 75, u: "1 h", items: ["10 fotos de producto o marca", "Fondo limpio y retoque básico", "Licencia para redes y web", "Entrega en 3 días"] },
-      { n: "Marca", p: 165, u: "2–3 h", feat: 1, extra: ["10 fotos más (20 en total)", "Lista de tomas según tu objetivo", "Fotos lifestyle en locación", "1 reel de 15–30 s"] },
-      { n: "Campaña", p: 320, u: "medio día", extra: ["15 fotos más (35 en total)", "2 reels más (3 en total)", "Dirección creativa del contenido", "1 ronda de cambios en el video", "Entrega prioritaria"] }
+      { n: "Básico", p: 75, u: "1 hora", para: "Para pocos productos o una persona.", items: ["10 fotos retocadas", "Fondo limpio", "Permiso para usarlas en tus redes y tu página", "Entrega en 3 días"] },
+      { n: "Marca", p: 165, u: "2 a 3 horas", feat: 1, para: "Para un catálogo o para llenar tus redes.", extra: ["20 fotos en total", "Planeamos contigo qué fotos tomar", "Fotos de tu producto en un ambiente real", "1 video corto para redes (reel)"] },
+      { n: "Campaña", p: 320, u: "medio día", para: "Para un lanzamiento o una temporada importante.", extra: ["35 fotos en total", "3 videos cortos para redes (reels)", "Te ayudamos con la idea de la campaña", "1 ronda de cambios en los videos", "Entrega prioritaria"] }
+    ],
+    faqs: [
+      ["¿Cuánto cuesta una sesión de fotos para mi negocio en Managua?", "Desde $75: una hora de sesión y 10 fotos retocadas. El paquete Marca cuesta $165 y Campaña $320. Es el precio completo, sin cobros sorpresa."],
+      ["¿Puedo usar las fotos en mi publicidad?", "Sí. Todos los paquetes incluyen permiso de uso comercial para tus redes y tu página web."],
+      ["¿Y si no sé qué fotos necesito?", "Nos cuentas qué vendes y qué quieres lograr, y te armamos la lista. Viene incluida desde el paquete Marca y la puedes sumar al Básico."],
+      ["¿Cómo reservo y cómo pago?", "Reservas tu fecha con el 50% y pagas el resto el día de la sesión. Puedes pagar en dólares o en córdobas al tipo de cambio oficial del día."],
+      ["¿Llegan a mi local?", "Sí, trabajamos en Managua. Si es fuera de la ciudad, el transporte se cotiza aparte."]
     ]
   },
   personas: {
-    label: "Personas", tile: "t1", short: "Retratos, familia y marca personal.",
+    label: "Personas", tile: "t1", short: "Retratos para ti, tu familia o tu marca personal.",
+    q: "Fotos para mí o para mi familia",
+    k: "Sesiones de fotos y retratos en Managua",
     h: "Tu mejor versión.",
-    lead: "Retratos naturales para ti, tu familia o tu marca personal. Te guiamos en cada pose para que no tengas que improvisar.",
-    uso: ["Redes o marca personal", "Familia", "Cumpleaños o aniversario", "Un regalo"],
+    lead: "Fotos naturales para ti, tu familia o tu marca personal. Te guiamos en cada pose: no necesitas experiencia frente a la cámara.",
+    uso: ["Mis redes o mi marca personal", "Mi familia", "Un cumpleaños o aniversario", "Un regalo"],
     pain: [
       ["Me da pena posar", "Te guiamos pose por pose, sin que tengas que saber."],
       ["No me gusto en las fotos", "Luz, ángulos y retoque natural que te favorecen."],
-      ["No sé qué ponerme", "Asesoría de estilo antes de la sesión."],
-      ["No sé dónde hacerlo", "Te proponemos locaciones según tu estilo."]
+      ["No sé qué ponerme", "Te ayudamos a elegir tu ropa antes de la sesión."],
+      ["No sé dónde hacerlo", "Te proponemos lugares según tu estilo."]
     ],
-    sc: ["Solo yo", "Varias personas o varios looks", "Producción completa con video", "No lo sé todavía"],
+    sc: ["Solo yo", "Varias personas o varios cambios de ropa", "Algo completo, con video", "No lo sé todavía"],
     pk: [
-      { n: "Mini retrato", p: 40, u: "45 min", items: ["10 fotos editadas", "1 locación", "Entrega en 3 días"] },
-      { n: "Sesión estándar", p: 65, u: "1 h 30 min", feat: 1, extra: ["10 fotos más (20 en total)", "30 min más de sesión", "1 cambio de outfit", "Galería privada online"] },
-      { n: "Sesión completa", p: 110, u: "2 h", extra: ["15 fotos más (35 en total)", "1 locación más (2 en total)", "Reel de 15–30 s para redes", "Asesoría de estilo"] }
+      { n: "Mini retrato", p: 40, u: "45 minutos", para: "Para una foto de perfil o un recuerdo sencillo.", items: ["10 fotos editadas", "En 1 lugar", "Entrega en 3 días"] },
+      { n: "Sesión estándar", p: 65, u: "1 hora y media", feat: 1, para: "Para tener variedad, solo o en familia.", extra: ["20 fotos en total", "1 cambio de ropa", "Galería privada en línea"] },
+      { n: "Sesión completa", p: 110, u: "2 horas", para: "Para una ocasión especial o tu marca personal.", extra: ["35 fotos en total", "En 2 lugares", "1 video corto para redes (reel)", "Te ayudamos a elegir qué ponerte"] }
+    ],
+    faqs: [
+      ["¿Cuánto cuesta una sesión de fotos en Managua?", "Desde $40: 45 minutos y 10 fotos editadas. La Sesión estándar cuesta $65 y la Sesión completa $110. Es el precio completo, sin cobros sorpresa."],
+      ["Nunca he posado, ¿qué hago?", "Nada especial. Te vamos diciendo cómo pararte, dónde poner las manos y hacia dónde mirar durante toda la sesión."],
+      ["¿Me ayudan a elegir la ropa y el lugar?", "Sí. La ayuda con la ropa viene en la Sesión completa y la puedes sumar a las otras. También te proponemos lugares según tu estilo."],
+      ["¿Cómo reservo y cómo pago?", "Reservas tu fecha con el 50% y pagas el resto el día de la sesión. Puedes pagar en dólares o en córdobas al tipo de cambio oficial del día."],
+      ["¿Cuándo recibo mis fotos?", "El Mini retrato se entrega en 3 días. En las otras sesiones acordamos la fecha por escrito antes de empezar."]
     ]
   },
   bodas: {
@@ -111,98 +136,57 @@ export const S = {
     ]
   },
   digital: {
-    label: "Web y sistemas", tile: "t4", short: "Landing, tienda online y proyectos a medida.",
+    label: "Web y sistemas", tile: "t4", short: "Tu página, tu tienda en línea o un sistema para ordenar tu negocio.",
+    q: "Una página web, una tienda o un sistema",
+    k: "Páginas web y tiendas en línea en Nicaragua",
     h: "Tu negocio, siempre abierto.",
-    lead: "Landing pages, tiendas online en membresía y proyectos web a medida, como un CRM para dar seguimiento a tus clientes.",
-    uso: ["Captar clientes", "Vender online", "Mostrar mi catálogo", "Organizar mi equipo y clientes"],
+    lead: "Páginas web, tiendas en línea y sistemas para que te encuentren, te escriban y te compren. Un solo pago, sin membresía.",
+    uso: ["Que me conozcan y me escriban", "Vender en línea", "Mostrar mis productos y precios", "Ordenar mis clientes y ventas"],
     pain: [
-      ["Pierdo clientes por no dar seguimiento", "Un CRM con seguimiento y recordatorios para que nadie se quede sin respuesta."],
-      ["Mi web actual no me trae clientes", "Una landing hecha para convertir, con un solo objetivo claro."],
-      ["Manejo todo en Excel y WhatsApp", "Un sistema donde clientes, ventas y tareas viven en un solo lugar."],
-      ["Todavía no tengo web", "Te la entregamos publicada y lista para recibir clientes."]
+      ["Pierdo clientes por no dar seguimiento", "Un sistema que te muestra a quién responder, para que nadie se quede esperando."],
+      ["Mi página actual no me trae clientes", "Una página con un objetivo claro: que quien entre, te escriba."],
+      ["Llevo todo en Excel, cuaderno y WhatsApp", "Clientes, ventas y tareas en un solo lugar."],
+      ["Todavía no tengo página", "Te la entregamos publicada y funcionando."]
     ],
-    sc: ["Una página para captar clientes", "Una tienda online pequeña", "Una tienda online grande", "No lo sé todavía"],
-    scp: [0, 2, 3], // producto recomendado para cada respuesta de tamaño (índices de pk)
+    sc: ["Una página para presentarme", "Un sitio con varias secciones", "Una tienda con mis productos", "Un sistema para mi negocio", "No lo sé todavía"],
+    // Pago único, sin membresía (decisión del dueño). Los paquetes con p: null se cotizan: pon un número y aparece en toda la web.
+    pk: [
+      { n: "Página de presentación", p: 120, r: "Desde $120", u: "pago único", btn: "Quiero mi página", para: "Una sola página que explica qué haces y lleva a la gente a tu WhatsApp. También se le llama landing page.", items: ["Hasta 5 secciones", "Se ve bien en celular", "Botón de WhatsApp y formulario", "Preparada para aparecer en Google", "1 año de hosting incluido", "Lista en 5 a 7 días, con 1 ronda de ajustes"] },
+      { n: "Sitio web de empresa", p: null, u: "pago único", btn: "Pedir precio", para: "Varias páginas para presentar tu empresa en serio: servicios, equipo, contacto y más.", items: ["Diseño con los colores de tu marca", "Las páginas que necesites", "Se ve bien en celular", "Preparado para aparecer en Google"] },
+      { n: "Tienda en línea", p: null, u: "pago único", feat: 1, btn: "Pedir precio", para: "Tus productos con foto y precio. Tu cliente elige y el pedido te llega por WhatsApp con el total.", items: ["Catálogo con tus productos", "Carrito de compras", "Pedidos directo a tu WhatsApp", "Se ve bien en celular", "Preparada para aparecer en Google"] },
+      { n: "Sistema a tu medida", p: null, u: "pago único", btn: "Pedir precio", para: "Para dejar el Excel y el cuaderno. Por ejemplo, un CRM: un sistema para dar seguimiento a tus clientes.", items: ["Clientes, ventas y tareas en un solo lugar", "Reportes de tu negocio", "Estudiamos cómo trabajas hoy", "Hecho para tu forma de trabajar"] }
+    ],
+    // Extras de «Arma tu proyecto»: [grupo, [{ n: nombre, p: precio o null, b: paquetes donde aplica (índices de pk; sin b = todos) }]]
+    extras: [
+      ["Para tu tienda", [{ n: "Tallas y colores", p: null, b: [2] }, { n: "Buscador y filtros", p: null, b: [2] }, { n: "Cupones y promociones", p: null, b: [2] }, { n: "Subimos tus productos por ti", p: null, b: [2] }]],
+      ["Para tener el control", [{ n: "Cambiar textos, fotos y precios yo mismo", p: null }, { n: "Lista de pedidos", p: null, b: [2, 3] }, { n: "Inventario", p: null, b: [2, 3] }, { n: "Caja para mi local", p: null, b: [2, 3] }, { n: "Usuarios para mi equipo", p: null, b: [2, 3] }]],
+      ["Para completar", [{ n: "10 fotos de mis productos", p: 75 }, { n: "Asistente con IA que responde consultas", p: null }, { n: "Mantenimiento mensual (opcional)", p: null }]]
+    ],
     // Mantenimiento mensual: OCULTO a propósito (puede asustar clientes). Para mostrarlo, renombra `planesOcultos` a `planes`.
     planesOcultos: [
       { n: "Essential", p: 25, lim: "Hasta 30 min de soporte al mes", items: ["Monitoreo básico del sitio", "Revisión de disponibilidad", "Soporte por correo"] },
       { n: "Growth", p: 49, lim: "Hasta 1 h de trabajo al mes", feat: 1, items: ["Todo lo de Essential", "Copias de seguridad cuando aplique", "Actualizaciones y cambios menores"] },
       { n: "Business", p: 99, lim: "Hasta 2 h de trabajo al mes", items: ["Prioridad en la atención", "Monitoreo reforzado", "Reporte mensual", "Mejoras pequeñas"] }
     ],
-    pasos: [["Cuéntanos tu caso", "Qué vendes, a quién y cómo te escriben hoy."], ["Diseñamos tu embudo", "Una web pensada para convertir visitas en mensajes y pedidos."], ["Lanzamos", "Publicamos, conectamos Google y dejamos la analítica lista."], ["Medimos contigo", "Te mostramos qué funciona para que decidas qué mejorar."]],
-    grupos: [
-      { id: "landing", t: "Para empezar", nota: "Pago único en dólares (USD). Incluye hosting por 1 año." },
-      { id: "tienda", t: "Tienda online en membresía", nota: "Pago en dólares (USD). Permanencia mínima de 6 meses, dominio aparte. Los pedidos se cierran por WhatsApp; los pagos en línea aún no están incluidos." }
-    ],
-    // p = precio inicial (base del quiz y del "Desde"), r = texto del precio, u = unidad/plazo, mes = se cobra cada mes, g = grupo,
-    // anual = precio del año (2 meses gratis), para = para quién es, items = ventajas clave de la tarjeta,
-    // det = detalle agrupado (desplegable), no = lo que no incluye, lanz = cupos de lanzamiento.
-    // Textos de "incluye": por confirmar con costos reales.
-    pk: [
-      { g: "landing", n: "Landing page", p: 120, r: "Desde $120", u: "pago único", para: "Para quien necesita presencia y recibir consultas, sin catálogo.", items: ["Hasta 5 secciones, adaptada a celular", "Botón de WhatsApp y formulario", "Hosting incluido por 1 año"],
-        det: [["Tu página", ["Una página con hasta 5 secciones: propuesta de valor, beneficios, servicios, prueba social y contacto", "Diseño adaptado a celular", "Botón de WhatsApp y formulario de contacto"]], ["Google y medición", ["Listo para Google: título, descripción y mapa del sitio", "Analítica básica instalada"]], ["Entrega", ["Hosting incluido por 1 año", "Una ronda de ajustes", "Entrega en 5–7 días (dominio aparte)"]]],
-        no: ["Dominio", "Redacción de textos ni fotos", "Catálogo de productos ni blog"] },
-      { g: "tienda", n: "Emprende", p: 40, r: "$40", u: "al mes", mes: 1, anual: 400, lim: "Hasta 10 productos", para: "Para un negocio chico que quiere vender por WhatsApp sin complicarse.", items: ["Hasta 10 productos, 2 fotos cada uno", "Catálogo que vende por WhatsApp con el total", "Embudo de ventas, SEO básico y analítica"],
-        det: [["Tu tienda", ["Catálogo de hasta 10 productos, con 2 fotos por producto", "Hasta 3 categorías", "El cliente arma su carrito y te llega el pedido por WhatsApp con la lista y el total", "Banner de portada fijo"]], ["Páginas", ["Inicio, catálogo, quiénes somos y contacto", "Diseño adaptado a celular", "Incluye \"Hecho por kodialabs\" en el pie"]], ["Para vender", ["Embudo de ventas: promesa clara, productos destacados, respuestas a dudas y botón fijo de WhatsApp"]], ["Google y medición", ["SEO básico e indexación en Google", "Analítica instalada (visitas y clics a WhatsApp)"]], ["Soporte", ["Hosting incluido", "Respuesta en hasta 48 h", "Actualizaciones de productos por solicitud: hasta 2 cambios al mes"]]],
-        no: ["Panel para editar tú mismo", "Variantes (talla, color) ni filtros", "Registro de pedidos", "Pagos en línea"] },
-      { g: "tienda", n: "Crece", p: 65, r: "$65", u: "al mes", mes: 1, anual: 650, feat: 1, lim: "Hasta 50 productos", para: "Para un negocio que ya vende y quiere manejar su catálogo solo.", items: ["Hasta 50 productos, 5 fotos y variantes", "Panel para editar tú mismo", "Cupones, filtros y reporte mensual"],
-        det: [["Tu tienda", ["Todo lo de Emprende", "Hasta 50 productos, con 5 fotos por producto", "Variantes (talla, color)", "Categorías ilimitadas, buscador y filtros", "Carga de tus primeros 20 productos"]], ["Tú tienes el control", ["Panel para editar productos, precios y fotos tú mismo", "Cupones y promociones", "Banner de portada en carrusel con promociones", "Hasta 2 páginas adicionales"]], ["Tu marca", ["Sin la marca \"Hecho por kodialabs\" en el pie"]], ["Google y medición", ["Reporte mensual: visitas, productos más vistos y clics a WhatsApp"]], ["Soporte", ["Respuesta en hasta 24 h", "Opcional: agente virtual con IA que atiende consultas y agenda citas (bajo consulta)"]]],
-        no: ["Registro de pedidos", "Pagos en línea"] },
-      { g: "tienda", n: "Pro", p: 95, r: "$95", u: "al mes", mes: 1, anual: 950, lim: "Hasta 150 productos", para: "Para un negocio con volumen que quiere orden en sus pedidos.", items: ["Hasta 150 productos, 8 fotos", "Pedidos registrados en tu panel", "Inventario básico y 2 administradores"],
-        det: [["Tu tienda", ["Todo lo de Crece", "Hasta 150 productos, con 8 fotos por producto", "Carga de tus primeros 50 productos"]], ["Pedidos y stock", ["Pedidos registrados en tu panel, con estados (nuevo, confirmado, entregado); el pago se coordina por WhatsApp", "Control básico de inventario", "Avisos de nuevos pedidos"]], ["Equipo", ["Hasta 2 usuarios administradores"]], ["Soporte", ["Soporte prioritario"]]],
-        no: ["Pagos en línea (próximamente)", "Caja para ventas en el local"] },
-      { g: "tienda", n: "Ultra", p: 200, r: "Desde $200", u: "al mes", mes: 1, anual: "Desde $2,000", lanz: 1, lim: "Más de 150 productos", para: "Para un negocio con tienda física que vende en el local y en línea.", items: ["Inventario unificado web y local", "Caja con cierre diario", "Hasta 3 usuarios con roles"],
-        det: [["Tu tienda", ["Todo lo de Pro", "Más de 150 productos, con 10 fotos o más por producto y video"]], ["Tienda física", ["Inventario unificado: un solo stock para la web y el local", "Caja para cobrar en el local, con apertura y cierre de caja diario", "Reportes de ventas por día, por producto y por caja"]], ["Equipo", ["Hasta 3 usuarios con roles (cajero y administrador)"]], ["Soporte", ["Integraciones a medida", "Soporte con plazo de respuesta acordado", "Alcance definido al cotizar"]]],
-        no: ["Facturación ni impresora fiscal", "Pagos en línea (próximamente)", "Equipos (impresora, lector, computadora)"] }
-    ],
-    // Tabla "Comparar planes": [fila, [Emprende, Crece, Pro, Ultra]]
-    comparar: [
-      ["Productos", ["10", "50", "150", "Más de 150"]],
-      ["Fotos por producto", ["2", "5", "8", "10 o más y video"]],
-      ["Variantes (talla, color)", ["—", "Sí", "Sí", "Sí"]],
-      ["Categorías y filtros", ["Hasta 3, sin filtros", "Ilimitadas, con buscador y filtros", "Sí", "Sí"]],
-      ["Quién edita", ["Nosotros (2 cambios al mes)", "Tú, desde tu panel", "Tú, desde tu panel", "Tú, desde tu panel"]],
-      ["Banner de portada", ["1 fijo", "Carrusel con promociones", "Carrusel", "Carrusel"]],
-      ["Cupones y promociones", ["—", "Sí", "Sí", "Sí"]],
-      ["Marca \"Hecho por kodialabs\"", ["Sí", "No", "No", "No"]],
-      ["Reportes", ["Analítica instalada", "Mensual", "Mensual", "Por día, producto y caja"]],
-      ["Pedidos registrados", ["—", "—", "Sí", "Sí"]],
-      ["Inventario", ["—", "—", "Básico", "Unificado web y local"]],
-      ["Caja (punto de venta)", ["—", "—", "—", "Sí"]],
-      ["Usuarios", ["—", "1", "2", "3 con roles"]],
-      ["Respuesta de soporte", ["Hasta 48 h", "Hasta 24 h", "Prioritario", "Plazo acordado"]],
-      ["Carga inicial de productos", ["La haces tú", "20", "50", "A convenir"]]
-    ],
-    reparto: {
-      nosotros: ["Diseñar tu tienda como un embudo de ventas", "Dejarla lista para Google, con analítica y botón de WhatsApp", "Mantenerla funcionando y respondiendo rápido", "Mostrarte los números para que decidas qué mejorar"],
-      tu: ["Traer el tráfico: redes, anuncios y recomendaciones", "Tener tus productos, fotos y precios", "Atender los pedidos que lleguen por WhatsApp", "Contar con tus cuentas y tu dominio a tu nombre"]
-    },
+    pasos: [["Nos cuentas tu idea", "Qué vendes, a quién y cómo te escriben hoy."], ["Te damos precio y fecha", "Todo por escrito, antes de empezar."], ["La construimos contigo", "Ves los avances y pides ajustes."], ["La publicamos", "Queda en línea, conectada a Google y a tu WhatsApp."]],
     faqs: [
-      ["¿Hay permanencia?", "Sí, la membresía tiene una permanencia mínima de 6 meses. Después puedes cancelar cuando quieras."],
-      ["¿Prometen más ventas o más visitas?", "No. Diseñamos tu sitio como un embudo de ventas, listo para Google y con analítica, pero el tráfico depende de tu negocio. Te mostramos los números para que sepas qué funciona."],
-      ["¿Puedo cobrar con tarjeta en la tienda?", "Por ahora no: los pedidos se cierran por WhatsApp. Los pagos en línea son un próximo paso y aún no están incluidos."],
-      ["¿El dominio está incluido?", "No, el dominio y las licencias van aparte. El dominio queda a tu nombre."],
-      ["¿Puedo subir de plan cuando mi catálogo crezca?", "Sí, en cualquier momento. Te pasamos al plan nuevo sin rehacer tu tienda."],
-      ["¿Cómo funciona el pago anual?", "Pagas el año completo por adelantado y recibes 2 meses gratis. Si cancelas antes de terminar el año no se reembolsa; lo aclaramos antes de pagar."],
-      ["¿Qué pasa si cancelo?", "Conservas tu dominio y tu contenido: tus fotos, textos y lista de productos."]
-    ],
-    // Proyectos a medida: sin precio, cada uno se cotiza según su alcance.
-    otros: [
-      { n: "Website corporativo", d: "Sitio de varias páginas para presentar tu empresa, con diseño de marca y optimización básica para Google." },
-      { n: "Website con CMS", d: "Sitio que tú mismo puedes editar: textos, fotos, páginas y blog." },
-      { n: "Tienda a medida", d: "Ecommerce con funciones propias: catálogos grandes, integraciones y flujos especiales." },
-      { n: "Web app / sistema a medida", d: "Herramientas a la medida de tu operación, como un CRM, reportes o paneles internos." }
+      ["¿Cuánto cuesta una página web en Nicaragua?", "Con nosotros, una página de presentación cuesta desde $120 en un solo pago. Una tienda, un sitio de empresa o un sistema dependen de lo que necesites: nos cuentas tu caso y te damos un precio cerrado por escrito, gratis."],
+      ["¿Tengo que pagar cada mes?", "No, es un solo pago por tu proyecto. El mantenimiento mensual es opcional y lo dejas cuando quieras."],
+      ["¿Qué son el dominio y el hosting?", "El dominio es tu dirección en internet, como tunegocio.com: va aparte y queda a tu nombre. El hosting es el espacio donde vive tu página: la página de presentación incluye 1 año, y en los demás proyectos lo dejamos claro en tu cotización."],
+      ["¿Necesito saber de tecnología?", "No. Nosotros la hacemos y la publicamos. Si quieres cambiar textos, fotos o precios por tu cuenta, le agregamos un panel sencillo."],
+      ["¿Mis clientes pueden pagar con tarjeta?", "Por ahora no. El pedido te llega por WhatsApp con el total y ahí acuerdas el pago con tu cliente."],
+      ["¿Me garantizan más ventas?", "No, sería deshonesto prometerlo. Te entregamos una página clara, preparada para Google y con números para ver cuánta gente entra. Atraer visitas depende también de tus redes, tus anuncios y tus recomendaciones."]
     ]
   }
 };
 
 // Extras sugeridos por preocupación: [nombre, precio, último paquete donde aún aplica (0,1,2; 9 = siempre)]
 export const ADD = {
-  empresas: [["Retoque avanzado", 20, 9], ["Coordinación completa", 25, 1], ["Entrega exprés 48 h", 25, 1], ["Lista de tomas", 15, 0]],
-  personas: [null, ["Retoque premium", 15, 9], ["Asesoría de estilo", 15, 1], ["Búsqueda de locación", 15, 9]],
+  empresas: [["Retoque avanzado", 20, 9], ["Coordinamos todo por ti", 25, 1], ["Entrega en 48 horas", 25, 1], ["Lista de fotos recomendada", 15, 0]],
+  personas: [null, ["Retoque más detallado", 15, 9], ["Ayuda para elegir tu ropa", 15, 1], ["Te buscamos el lugar", 15, 9]],
   bodas: [["Segundo fotógrafo", 180, 0], ["Entrega prioritaria", 95, 1], null, ["Sesión de pareja previa", 90, 0]],
   eventos: [["Galería compartida", 25, 0], ["Entrega en 48 h", 35, 0], null, ["Reel del evento", 75, 1]],
   digital: [null, null, null, null]
 };
 // Paquete recomendado cuando el cliente responde "No lo sé todavía", según su preocupación
-export const PT = { empresas: [0, 1, 1, 1], personas: [0, 1, 1, 0], bodas: [2, 1, 1, 1], eventos: [1, 1, 0, 2], digital: [2, 0, 2, 0] };
+export const PT = { empresas: [0, 1, 1, 1], personas: [0, 1, 1, 0], bodas: [2, 1, 1, 1], eventos: [1, 1, 0, 2], digital: [3, 0, 3, 0] };

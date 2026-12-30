@@ -1,32 +1,34 @@
 ---
 import Portafolio from "../components/Portafolio.astro";
 import Base from "../layouts/Base.astro";
-import { ORDER, S, wa, MARCAS, HERRAMIENTAS } from "../data.js";
+import { ORDER, S, wa, MARCAS } from "../data.js";
 import { foto, galeria } from "../fotos.js";
 import Ico from "../components/Ico.astro";
 import { negocio, sitio, faq, SEO, ESLOGAN } from "../seo.js";
 const ICON = { empresas: "megaphone", personas: "camera", digital: "code", bodas: "video", eventos: "video" };
 const hero = foto("hero");
+// Versión liviana para celular: solo se usa si la portada es la .webp que la acompaña (foto-hero.webp + foto-hero-m.webp).
+const heroM = hero && hero.endsWith(".webp") ? foto("hero-m") : null;
 const trabajos = galeria();
-const desde = (k) => Math.min(...S[k].pk.map((x) => x.p));
+const desde = (k) => Math.min(...S[k].pk.filter((x) => x.p != null).map((x) => x.p));
 const FAQ = [
-  ["¿Qué servicios ofrece kodialabs como agencia en Nicaragua?", "Somos una agencia creativa con base en Managua: fotografía y video para empresas, retratos y sesiones familiares, y desarrollo web (landing pages, tiendas online, catálogos y CRM a medida)."],
-  ["¿Cuánto cuesta una sesión de fotos o una página web en Managua?", `Los precios son cerrados y en dólares: fotografía para personas desde $${desde("personas")}, para empresas desde $${desde("empresas")} y desarrollo web desde $${desde("digital")}. Cada paquete detalla lo que incluye.`],
-  ["¿Cómo reservo y cómo pago?", "Elige tu paquete o haz el diagnóstico, te escribimos por WhatsApp para confirmar fecha y reservas con un anticipo del 50%. El resto se paga el día de la sesión. Puedes pagar en dólares o en córdobas al tipo de cambio oficial del día."],
-  ["¿Cuánto tardan en entregar?", "Depende del paquete (los de entrada se entregan en 3 días) y lo acordamos por escrito antes de empezar."],
-  ["¿Dónde trabajan?", "En Managua, Nicaragua. Si necesitas la sesión fuera de la ciudad, cotizamos los viáticos aparte."],
+  ["¿Qué hace kodialabs?", "Somos una agencia creativa en Managua, Nicaragua. Hacemos tres cosas: fotos y video para negocios, sesiones de fotos para personas y familias, y páginas web, tiendas en línea y sistemas."],
+  ["¿Cuánto cuesta una sesión de fotos o una página web en Managua?", `Las sesiones para personas cuestan desde $${desde("personas")}, las de empresas desde $${desde("empresas")} y las páginas web desde $${desde("digital")}. Las tiendas en línea y los sistemas los cotizamos gratis según lo que necesites. Siempre sabes el precio completo, por escrito, antes de empezar.`],
+  ["¿Cómo reservo y cómo pago?", "Nos escribes por WhatsApp, acordamos fecha y precio, y reservas con el 50%. En fotos y video pagas el resto el día de la sesión; en páginas web lo dejamos por escrito en tu cotización. Puedes pagar en dólares o en córdobas al tipo de cambio oficial del día."],
+  ["¿Cuánto tardan en entregar?", "Los paquetes de fotos más sencillos, 3 días. Una página de presentación, de 5 a 7 días. En lo demás acordamos la fecha por escrito antes de empezar."],
+  ["¿Dónde trabajan?", "En Managua. Si la sesión es fuera de la ciudad, el transporte se cotiza aparte. Las páginas web las hacemos para cualquier parte de Nicaragua."],
 ];
 ---
-<Base title="Agencia de fotografía, video y web en Nicaragua | kodialabs" desc={`Agencia creativa en Managua, Nicaragua: fotografía, video, páginas web y tiendas online. ${ESLOGAN}.`} schema={[negocio, sitio, faq(FAQ)]}>
+<Base title="Agencia de fotografía, video y web en Nicaragua | kodialabs" desc={`Agencia creativa en Managua, Nicaragua: fotografía, video, páginas web y tiendas en línea. ${ESLOGAN}.`} schema={[negocio, sitio, faq(FAQ)]}>
   <section class={`hero home${hero ? " has-photo" : ""}`}>
-    {hero && <img class="hero-img" src={hero} alt="Sesión de fotografía y video de kodialabs en Managua" fetchpriority="high" />}
-    {hero && <div class="fl" aria-hidden="true">{["astro","firebase","vercel","github","hubspot","googleanalytics","lightroom"].map((f, i) => <span class={`chip c${i}`}><img src={`/tech/${f}.svg`} alt="" width="26" height="26" /></span>)}</div>}
+    {hero && <picture>{heroM && <source media="(max-width: 700px)" srcset={heroM} />}<img class="hero-img" src={hero} alt="Sesión de fotografía y video de kodialabs en Managua" fetchpriority="high" /></picture>}
+    {hero && <div class="fl" aria-hidden="true">{["camera", "/redes/instagram.svg", "cart", "video", "/redes/whatsapp.svg", "chart", "calendar"].map((f, i) => <span class={`chip c${i}`}>{f[0] === "/" ? <img src={f} alt="" width="26" height="26" /> : <Ico name={f} raw />}</span>)}</div>}
     <div class="wrap">
       <h1>Ideas que se<br />convierten en<br />experiencias<br class="m" /> digitales<i class="sp" aria-hidden="true"></i></h1>
-      <p class="lead" style="margin-top:24px">kodialabs es una agencia creativa en Managua, Nicaragua: fotografía, video y tecnología para personas y negocios.</p>
+      <p class="lead" style="margin-top:24px">Somos una agencia creativa en Managua, Nicaragua. Hacemos fotos, videos, páginas web y tiendas en línea para personas y negocios.</p>
       <div class="cta-row">
-        <a class="btn" href="/diagnostico">Encuentra tu paquete ideal</a>
-        <a class="btn line" href="#servicios">Ver servicios</a>
+        <a class="btn" href="/diagnostico">Cotizar gratis</a>
+        <a class="btn line" href="#servicios">Ver servicios y precios</a>
       </div>
     </div>
   </section>
@@ -39,20 +41,20 @@ const FAQ = [
           const img = foto(k);
           return (
             <a class={`tile ${S[k].tile}${img ? " has-img" : ""}`} href={`/${k}`}>
-              {img && <img class="tile-img" src={img} alt={`Fotografía y servicios para ${S[k].label.toLowerCase()} en Managua`} loading="lazy" decoding="async" />}
+              {img && <img class="tile-img" src={img} alt="" loading="lazy" decoding="async" />}
               <div><div class="thead" style="display:flex;align-items:center;gap:12px;margin-bottom:6px"><Ico name={ICON[k] || "layers"} size="sm" style="--s:38px;margin:0" /><h3>{S[k].label}</h3></div><p>{S[k].short}</p></div>
-              <div class="go"><span>Desde ${S[k].pk[0].p}</span><span aria-hidden="true">→</span></div>
+              <div class="go"><span>Desde ${desde(k)}</span><span aria-hidden="true">→</span></div>
             </a>
           );
         })}
       </div>
       <h3 class="kwh">Agencia creativa en Managua, Nicaragua</h3>
-      <p class="kwp">Somos una agencia de fotografía, video y desarrollo web con base en Managua. Trabajamos con negocios y personas de Nicaragua, con precio cerrado y fecha de entrega por escrito. Conoce nuestros servicios de {ORDER.map((k, i) => <><a href={`/${k}`}>{SEO[k] ? SEO[k].anchor : S[k].label}</a>{i < ORDER.length - 2 ? ", " : i === ORDER.length - 2 ? " y " : "."}</>)}</p>
+      <p class="kwp">Somos una agencia de fotografía, video y desarrollo web con base en Managua. Trabajamos con negocios y personas de toda Nicaragua, con precio y fecha de entrega por escrito. Conoce nuestros servicios de {ORDER.map((k, i) => <><a href={`/${k}`}>{((t) => t[0].toLowerCase() + t.slice(1))(SEO[k] ? SEO[k].anchor : S[k].label)}</a>{i < ORDER.length - 2 ? ", " : i === ORDER.length - 2 ? " y " : "."}</>)}</p>
     </div>
   </section>
 
   {trabajos.length > 0 && (
-    <section style="padding-top:0">
+    <section>
       <div class="wrap">
         <h2>Trabajo reciente</h2>
         <div class="gallery">
@@ -63,9 +65,9 @@ const FAQ = [
   )}
 
   {MARCAS.length > 0 && (
-    <section style="padding-top:0">
+    <section>
       <div class="wrap">
-        <h2>Algunas marcas que han confiado en nosotros</h2>
+        <h2>Han confiado en nosotros</h2>
         <ul class="marcas">
           {MARCAS.map((m) => {
             const img = <img class={m.color ? "color" : undefined} src={`/marcas/${m.logo}`} alt={`Logo de ${m.n}`} height="44" style={m.alto ? `height:${m.alto}px` : undefined} loading="lazy" decoding="async" />;
@@ -76,42 +78,34 @@ const FAQ = [
     </section>
   )}
 
-  <section style="padding-top:0">
+  <section>
     <div class="wrap"><Portafolio voz="nosotros" /></div>
+  </section>
+
+  <section id="como">
+    <div class="wrap">
+      <h2>Así de fácil</h2>
+      <ol class="steps">
+        {[["Nos cuentas qué necesitas", "En 5 preguntas rápidas o por WhatsApp."], ["Te damos precio y fecha", "Todo por escrito, sin compromiso."], ["Reservas con el 50%", "En dólares o en córdobas."], ["Recibes tu trabajo", "Listo para usar, en la fecha acordada."]].map(([t, d]) => <li><b>{t}</b><span>{d}</span></li>)}
+      </ol>
+    </div>
   </section>
 
   <section id="historia">
     <div class="wrap story">
       <div>
         <h2>Nuestra historia</h2>
-        <p>kodialabs nació en Managua, fundado por Jarod López. Tras más de cinco años en ventas digitales y e-commerce, vio lo mismo una y otra vez: negocios con buenos productos que pierden clientes por fotos que no los muestran bien y por no tener un lugar propio donde vender.</p>
-        <p>Por eso unió dos cosas: fotografía y video bien dirigidos, y tecnología (landing pages, tiendas, catálogos y CRM) para que esas imágenes trabajen y ningún cliente se quede sin respuesta. Aquí hablas directo con quien toma las fotos y construye tu sitio: sin intermediarios, con precio cerrado y fecha de entrega por escrito.</p>
+        <p>kodialabs nació en Managua, fundado por Jarod López. Después de más de cinco años vendiendo por internet, vio lo mismo una y otra vez: negocios con buenos productos que pierden clientes porque sus fotos no los muestran bien o porque no tienen un lugar propio donde vender.</p>
+        <p>Por eso unió las dos cosas: buenas fotos y videos, y páginas web donde esas imágenes trabajen por ti. Aquí hablas directo con quien toma tus fotos y construye tu página, sin intermediarios.</p>
       </div>
       <div class="pill">
         <div><Ico name="compass" size="sm" /><p><b>Te guiamos</b><span>No necesitas saber posar ni qué pedir.</span></p></div>
         <div><Ico name="calendar" size="sm" /><p><b>Fecha de entrega acordada</b><span>Lo dejamos por escrito antes de empezar.</span></p></div>
-        <div><Ico name="tag" size="sm" /><p><b>Precio cerrado</b><span>Sabes cuánto pagas antes de reservar.</span></p></div>
-        <div><Ico name="chat" size="sm" /><p><b>Trato directo</b><span>Hablas con quien hace tu sesión o tu sitio.</span></p></div>
+        <div><Ico name="tag" size="sm" /><p><b>Precio claro</b><span>Sabes cuánto pagas antes de reservar.</span></p></div>
+        <div><Ico name="chat" size="sm" /><p><b>Trato directo</b><span>Hablas con quien hace tus fotos o tu página.</span></p></div>
       </div>
     </div>
   </section>
-
-  {HERRAMIENTAS.length > 0 && (
-    <section style="padding-top:0">
-      <div class="wrap"><h2>Marcas y tecnología con las que trabajamos</h2></div>
-      <div class="tl-wrap">
-        <div class="tl-track">
-          {[0, 1].map((copia) => (
-            <ul class="tl" aria-hidden={copia ? "true" : undefined}>
-              {[0, 1, 2].map((rep) => HERRAMIENTAS.map((t) => (
-                <li class={rep || copia ? "dup" : undefined}><img src={`/tech/${t.logo}`} alt="" width="22" height="22" loading="lazy" decoding="async" /><span>{t.n}</span></li>
-              )))}
-            </ul>
-          ))}
-        </div>
-      </div>
-    </section>
-  )}
 
   <section id="preguntas">
     <div class="wrap">
@@ -126,9 +120,9 @@ const FAQ = [
     <div class="glow lime pulse" style="width:700px;height:420px;left:50%;bottom:-250px;transform:translateX(-50%);opacity:.7"></div>
     <div class="wrap">
       <h2>Cuéntanos qué necesitas</h2>
-      <p>Te respondemos en menos de 24 horas con una oferta pensada para ti.</p>
+      <p>Te respondemos en menos de 24 horas con precio y fecha. Gratis y sin compromiso.</p>
       <div class="cta-row">
-        <a class="btn" href="/diagnostico">Encuentra tu paquete</a>
+        <a class="btn" href="/diagnostico">Cotizar gratis</a>
         <a class="btn line" href={wa("Hola kodialabs, quiero info")}>Escribir por WhatsApp</a>
       </div>
     </div>

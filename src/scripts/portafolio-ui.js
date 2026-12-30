@@ -1,4 +1,4 @@
-  import { leer, thumb, PROYECTOS_BASE } from "../portafolio.js";
+  import { leer, mini, PROYECTOS_BASE } from "../portafolio.js";
 
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const root = document.getElementById("portafolio");
@@ -27,7 +27,7 @@
       if (completo) root.querySelector(".pt-vacio").hidden = false;
       return;
     }
-    // Si una miniatura falla (ImgBB/wsrv), usa la URL original.
+    // Si la versión mediana falla, usa la foto original.
     root.addEventListener("error", (e) => {
       const im = e.target;
       if (im && im.tagName === "IMG" && im.dataset.o && im.src !== im.dataset.o) im.src = im.dataset.o;
@@ -96,7 +96,7 @@
       box.innerHTML = lista.map((p) => {
         const f = (p.fotos || [])[0];
         return `<button type="button" class="pt-pc" data-p="${todos.indexOf(p)}" data-t="${esc((p.tipo || "").trim())}">` +
-          (f ? `<img class="pt-cv" src="${esc(thumb(f.u, 720))}" data-o="${esc(f.u)}" alt="${esc(p.nombre)}" loading="lazy" decoding="async" />` : `<span class="pt-ph">${esc(p.nombre.charAt(0))}</span>`) +
+          (f ? `<img class="pt-cv" src="${esc(mini(f))}" data-o="${esc(f.u)}" alt="${esc(p.nombre)}" loading="lazy" decoding="async" />` : `<span class="pt-ph">${esc(p.nombre.charAt(0))}</span>`) +
           `<span class="pt-bd">${p.tipo ? `<span class="pt-tp">${esc(p.tipo)}</span>` : ""}<b>${ico(p)}${esc(p.nombre)}</b>${p.resumen ? `<span class="pt-rs">${esc(p.resumen)}</span>` : ""}</span></button>`;
       }).join("");
       box.hidden = !completo;
@@ -108,8 +108,8 @@
       const abrir = abrirP = (p) => {
         const fs = lis(p.fotos), url = seguro(p.url), hice = lis(p.hice), tools = lis(p.tools);
         fb.innerHTML =
-          (fs.length ? `<img class="pt-mi" src="${esc(thumb(fs[0].u, 1400))}" data-o="${esc(fs[0].u)}" alt="${esc(p.nombre)}" />` : "") +
-          (fs.length > 1 ? `<div class="pt-th">${fs.map((f, i) => `<button type="button" class="${i ? "" : "on"}" data-k="${i}" aria-label="Captura ${i + 1}"><img src="${esc(thumb(f.u, 200))}" data-o="${esc(f.u)}" alt="" /></button>`).join("")}</div>` : "") +
+          (fs.length ? `<img class="pt-mi" src="${esc(fs[0].u)}" data-o="${esc(fs[0].u)}" alt="${esc(p.nombre)}" />` : "") +
+          (fs.length > 1 ? `<div class="pt-th">${fs.map((f, i) => `<button type="button" class="${i ? "" : "on"}" data-k="${i}" aria-label="Captura ${i + 1}"><img src="${esc(mini(f))}" data-o="${esc(f.u)}" alt="" /></button>`).join("")}</div>` : "") +
           `<div class="pt-bf">${p.tipo ? `<span class="pt-tp">${esc(p.tipo)}</span>` : ""}<h3>${ico(p)}${esc(p.nombre)}</h3>` +
           (p.resumen ? `<p>${esc(p.resumen)}</p>` : "") +
           (tools.length ? `<div class="pt-tools" style="margin-top:12px">${tools.map((t) => `<span>${esc(t)}</span>`).join("")}</div>` : "") +
@@ -119,7 +119,7 @@
           (url ? `<a class="btn" href="${esc(url)}" target="_blank" rel="noopener" data-sitio>Ver el sitio ↗</a>` : "") + `</div>`;
         fb.querySelectorAll(".pt-th button").forEach((b) => b.addEventListener("click", () => {
           const f = fs[+b.dataset.k], mi = fb.querySelector(".pt-mi");
-          mi.dataset.o = f.u; mi.src = thumb(f.u, 1400);
+          mi.dataset.o = f.u; mi.src = f.u;
           fb.querySelectorAll(".pt-th button").forEach((x) => x.classList.toggle("on", x === b));
         }));
         const a = fb.querySelector("[data-sitio]");
@@ -158,11 +158,11 @@
         if (f.p) {
           const q = f.p, c = (q.fotos || [])[0];
           return `<button type="button" class="pt-i pt-ip${dup ? " pt-dup" : ""}" data-pr="${f.pi}"${a}>` +
-            (c ? `<img src="${esc(thumb(c.u, 720))}" data-o="${esc(c.u)}" alt="${dup ? "" : esc(q.nombre)}" loading="lazy" decoding="async" />` : "") +
+            (c ? `<img src="${esc(mini(c))}" data-o="${esc(c.u)}" alt="${dup ? "" : esc(q.nombre)}" loading="lazy" decoding="async" />` : "") +
             `<span class="pt-ib">${ico(q)}${esc(q.nombre)}${q.tipo ? `<em>${esc(q.tipo)}</em>` : ""}</span></button>`;
         }
         return `<button type="button" class="pt-i${dup ? " pt-dup" : ""}" data-g="${gi}" data-i="${f._k ?? i}"${a}>` +
-          `<img src="${esc(thumb(f.u, 640))}" data-o="${esc(f.u)}" alt="${dup ? "" : esc(f.t || f.g || gs[gi].nombre)}" loading="lazy" decoding="async"` +
+          `<img src="${esc(mini(f))}" data-o="${esc(f.u)}" alt="${dup ? "" : esc(f.t || f.g || gs[gi].nombre)}" loading="lazy" decoding="async"` +
           (f.w && f.h ? ` width="${+f.w}" height="${+f.h}" style="aspect-ratio:${+f.w}/${+f.h}"` : "") + " /></button>";
       };
 
@@ -207,10 +207,10 @@
         cg = gi; ci = (i + fs.length) % fs.length;
         const f = fs[ci], nom = f.g || gs[gi].nombre;
         im.dataset.o = f.u;
-        im.src = thumb(f.u, 1600);
+        im.src = f.u;
         im.alt = f.t || nom;
         cap.textContent = (f.t ? f.t + " · " : "") + nom + " · " + (ci + 1) + " / " + fs.length;
-        [ci + 1, ci - 1].forEach((k) => { const g = fs[(k + fs.length) % fs.length]; if (g) new Image().src = thumb(g.u, 1600); });
+        [ci + 1, ci - 1].forEach((k) => { const g = fs[(k + fs.length) % fs.length]; if (g) new Image().src = g.u; });
       };
       root.addEventListener("click", (e) => {
         const b = e.target.closest(".pt-i");

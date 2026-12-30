@@ -13,12 +13,13 @@ export const negocio = {
   url: SITE + "/",
   image: SITE + "/og.jpg",
   logo: SITE + "/logo.png",
-  description: "Agencia creativa en Managua, Nicaragua: fotografía, video, páginas web, tiendas online y CRM para personas y negocios.",
+  description: "Agencia creativa en Managua, Nicaragua: fotografía, video, páginas web, tiendas en línea y sistemas para personas y negocios.",
   telephone: "+" + WA.split("/").pop(),
-  priceRange: "$$",
+  priceRange: "Desde $40 USD",
+  founder: { "@type": "Person", name: "Jarod López", url: SITE + "/jarod" },
   address: { "@type": "PostalAddress", addressLocality: "Managua", addressRegion: "Managua", addressCountry: "NI" },
   areaServed: [{ "@type": "City", name: "Managua" }, { "@type": "Country", name: "Nicaragua" }],
-  knowsAbout: ["Fotografía comercial", "Fotografía de retratos", "Producción de video", "Desarrollo web", "Tiendas online", "CRM"],
+  knowsAbout: ["Fotografía comercial", "Fotografía de retratos", "Producción de video", "Páginas web", "Tiendas en línea", "CRM"],
   sameAs: ["https://instagram.com/kodialabs"],
 };
 
@@ -49,20 +50,20 @@ export const faq = (qa) => ({
 export const SEO = {
   empresas: {
     title: "Fotografía y video para empresas en Nicaragua | kodialabs",
-    desc: "Agencia de fotografía y video para empresas en Nicaragua: producto, equipo y campañas listas para publicar, con licencia comercial.",
+    desc: "Agencia de fotografía y video para empresas en Managua, Nicaragua. Fotos de producto, equipo y campañas, listas para tus redes y publicidad.",
     service: "Fotografía y video para empresas",
     anchor: "Fotografía y video para empresas en Nicaragua",
   },
   personas: {
-    title: "Fotografía de retratos y familia en Managua | kodialabs",
-    desc: "Retratos naturales, sesiones familiares y de marca personal en Managua. Te guiamos en cada pose. Mira los paquetes y precios en dólares.",
+    title: "Sesiones de fotos y retratos en Managua | kodialabs",
+    desc: "Sesiones de fotos en Managua, Nicaragua: retratos, familia y marca personal. Te guiamos en cada pose. Mira paquetes y precios.",
     service: "Fotografía de retratos y familia",
-    anchor: "Fotografía de retratos y familia en Managua",
+    anchor: "Sesiones de fotos y retratos en Managua",
   },
   digital: {
-    title: "Agencia de desarrollo web en Nicaragua: tiendas y CRM | kodialabs",
-    desc: "Agencia de desarrollo web en Nicaragua: landing pages, tiendas online, catálogos y CRM a medida, con precio cerrado.",
-    service: "Desarrollo web y sistemas a medida",
-    anchor: "Páginas web, tiendas online y CRM en Nicaragua",
+    title: "Agencia de páginas web y tiendas en Nicaragua | kodialabs",
+    desc: "Agencia de páginas web en Nicaragua: páginas, tiendas en línea y sistemas (CRM). Un solo pago, sin membresía, y pedidos por WhatsApp.",
+    service: "Páginas web, tiendas en línea y sistemas a medida",
+    anchor: "Páginas web y tiendas en línea en Nicaragua",
   },
 };

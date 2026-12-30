@@ -70,7 +70,7 @@ const { cfg, DOC, IMGBB_KEY, segs } = window.__ADM;
       const segsHtml = (it, attr) => '<div class="segs"><span>Aparece en:</span>' + segs.map(([k, n]) => '<label><input type="checkbox" ' + attr + '="' + k + '"' + ((it.seg || []).includes(k) ? " checked" : "") + "> " + esc(n) + "</label>").join("") + "</div>";
       const alternar = (it, k, on) => { const a = new Set(it.seg || []); on ? a.add(k) : a.delete(k); it.seg = [...a]; };
 
-      const peq = (fs) => fs.slice(0, 4).map((f) => '<img src="' + esc(f.u) + '" alt="" loading="lazy">').join("");
+      const peq = (fs) => fs.slice(0, 4).map((f) => '<img src="' + esc(f.m || f.u) + '" alt="" loading="lazy">').join("");
       const cab = (id, n, fs, unidad) => '<button class="b s tg" type="button" data-tg aria-expanded="' + abiertas.has(id) + '" aria-label="' + (abiertas.has(id) ? "Cerrar" : "Abrir") + '">' + (abiertas.has(id) ? "▾" : "▸") + "</button>";
       const resumen = (id, fs, unidad) => abiertas.has(id) ? "" : '<div class="res"><span>' + fs.length + " " + unidad + (fs.length === 1 ? "" : "s") + '</span><span class="mini">' + peq(fs) + "</span></div>";
       const mas = (id, n) => n > (vistas[id] || PAG) ? '<div class="mas"><button class="b s" type="button" data-more>Ver más (' + (n - (vistas[id] || PAG)) + " restantes)</button></div>" : "";
@@ -88,7 +88,7 @@ const { cfg, DOC, IMGBB_KEY, segs } = window.__ADM;
           '<p class="sub">' + fs.length + (fs.length === 1 ? " foto" : " fotos") + '. En la página se muestran en el orden de aquí.</p>' +
           '<label class="drop" data-drop><span><b>Subir fotos</b></span><span>Toca o arrastra varias a la vez (JPG, PNG, WebP)</span><input type="file" accept="image/*" multiple data-a="subir"></label>' +
           '<div class="fotos">' + fs.slice(0, vistas[g.id] || PAG).map((f, i) =>
-            '<div class="f" data-i="' + i + '"><img src="' + esc(f.u) + '" alt="" loading="lazy">' +
+            '<div class="f" data-i="' + i + '"><img src="' + esc(f.m || f.u) + '" alt="" loading="lazy">' +
             '<input class="in" data-ft value="' + esc(f.t || "") + '" maxlength="80" placeholder="Nombre de la foto" aria-label="Nombre de la foto">' +
             '<div class="ac"><button type="button" data-a="fl" aria-label="Mover antes"' + (i === 0 ? " disabled" : "") + '>←</button><button type="button" data-a="fr" aria-label="Mover después"' + (i === fs.length - 1 ? " disabled" : "") + '>→</button><button type="button" class="x" data-a="fx" aria-label="Quitar foto">✕</button></div></div>'
           ).join("") + '</div>' + mas(g.id, fs.length) + '</div>' : "") + '</section>';
@@ -113,7 +113,7 @@ const { cfg, DOC, IMGBB_KEY, segs } = window.__ADM;
           '<p class="sub">' + fs.length + (fs.length === 1 ? " captura" : " capturas") + '. La primera es la portada.</p>' +
           '<label class="drop" data-pdrop><span><b>Subir capturas o fotos</b></span><span>Toca o arrastra varias (JPG, PNG, WebP)</span><input type="file" accept="image/*" multiple data-pa="subir"></label>' +
           '<div class="fotos">' + fs.slice(0, vistas[p.id] || PAG).map((f, i) =>
-            '<div class="f" data-i="' + i + '"><img src="' + esc(f.u) + '" alt="" loading="lazy">' +
+            '<div class="f" data-i="' + i + '"><img src="' + esc(f.m || f.u) + '" alt="" loading="lazy">' +
             '<div class="ac"><button type="button" data-pa="fl" aria-label="Mover antes"' + (i === 0 ? " disabled" : "") + '>←</button><button type="button" data-pa="fr" aria-label="Mover después"' + (i === fs.length - 1 ? " disabled" : "") + '>→</button><button type="button" class="x" data-pa="fx" aria-label="Quitar">✕</button></div></div>'
           ).join("") + '</div>' + mas(p.id, fs.length) + '</div>' : "") + '</section>';
       };
@@ -147,7 +147,9 @@ const { cfg, DOC, IMGBB_KEY, segs } = window.__ADM;
         const r = await fetch("https://api.imgbb.com/1/upload?key=" + IMGBB_KEY, { method: "POST", body: fd });
         const j = await r.json().catch(() => ({}));
         if (!j.success) throw new Error((j.error && j.error.message) || "ImgBB rechazó la foto");
-        return { u: j.data.display_url || j.data.url, t: "", w: Number(j.data.width) || 0, h: Number(j.data.height) || 0 };
+        // u = foto completa (para verla en grande), m = versión mediana de ImgBB (para carruseles).
+        const u = j.data.url || j.data.display_url, m = j.data.display_url;
+        return { u, ...(m && m !== u ? { m } : {}), t: "", w: Number(j.data.width) || 0, h: Number(j.data.height) || 0 };
       }
 
       async function subir(id, files) {

@@ -40,7 +40,7 @@ Mientras no guardes ningún proyecto en el panel, el sitio muestra 3 incluidos e
 ## Notas
 
 - Borrar una foto o galería la quita de la página, pero el archivo **sigue en ImgBB** (su API gratuita no permite borrar).
-- Se muestran miniaturas WebP de `wsrv.nl` (como en Kodiashop); si falla, usa la URL original.
+- En los carruseles se usa la versión mediana de ImgBB (`m`) y al abrir una foto, la grande (`u`). Las fotos subidas antes de este cambio solo tienen la mediana (640 px): para verlas nítidas en grande hay que volver a subirlas.
 - Si al guardar dice «Esta cuenta no tiene permiso», la cuenta con la que entraste no puede escribir en `settings/store`. Entra con la cuenta administradora de Kodiashop.
 - Si el portafolio público no carga y la consola muestra 403 de `firestore.googleapis.com`, la clave web de Firebase tiene restricciones de sitio: en Google Cloud Console → Credenciales → esa clave → *Restricciones de sitios web* → agrega `https://kodialabs-chi.vercel.app/*`.
 - Formatos: JPG, PNG o WebP. Las fotos HEIC del iPhone deben exportarse a JPG antes (o ajustar la cámara a «Más compatible»).

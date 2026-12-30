@@ -1,0 +1,23 @@
+---
+import Base from "../layouts/Base.astro";
+import { ORDER, S, wa } from "../data.js";
+---
+<Base title="Página no encontrada | kodialabs" noindex={true} sticky={false}>
+  <section class="hero">
+    <div class="wrap">
+      <h1>Esta página no existe.</h1>
+      <p class="lead" style="margin-top:24px">Puede que el enlace esté mal escrito o que la hayamos movido. Esto es lo que buscan casi siempre:</p>
+      <ul class="lista-404">
+        {ORDER.map((k) => <li><a href={`/${k}`}><b>{S[k].label}</b><span>{S[k].short}</span></a></li>)}
+      </ul>
+      <div class="cta-row"><a class="btn" href="/">Ir al inicio</a><a class="btn line" href={wa("Hola kodialabs, no encuentro algo en su página")}>Escribir por WhatsApp</a></div>
+    </div>
+  </section>
+</Base>
+<style>
+  .lista-404{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:12px;max-width:560px}
+  .lista-404 a{display:block;padding:18px 22px;border:1px solid var(--line);border-radius:18px;background:var(--bg);transition:border-color .2s}
+  .lista-404 a:hover{border-color:var(--lime)}
+  .lista-404 b{display:block;font-weight:600;font-family:var(--display);font-size:1.15rem}
+  .lista-404 span{color:var(--muted);font-size:.95rem}
+</style>

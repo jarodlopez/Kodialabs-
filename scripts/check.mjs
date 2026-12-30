@@ -4,7 +4,7 @@
 import { readFileSync, existsSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import vm from "node:vm";
-import { ORDER, S } from "../src/data.js";
+import { ORDER, S, PT } from "../src/data.js";
 import { PROYECTOS_BASE } from "../src/portafolio.js";
 
 const D = "dist";
@@ -18,7 +18,7 @@ const existe = (url) => {
 
 ok(existsSync(D), "No existe dist/. Ejecuta npm run build.");
 if (!fallos.length) {
-  const paginas = ["index.html", "diagnostico/index.html", "jarod/index.html", "jarod/portafolio/index.html", "jarod/admin/index.html", ...ORDER.map((s) => `${s}/index.html`)];
+  const paginas = ["index.html", "404.html", "privacidad/index.html", "diagnostico/index.html", "jarod/index.html", "jarod/portafolio/index.html", "jarod/admin/index.html", ...ORDER.map((s) => `${s}/index.html`)];
   paginas.forEach((p) => ok(existsSync(join(D, p)), `Falta la página ${p}`));
 
   for (const p of paginas.filter((x) => existsSync(join(D, x)))) {
@@ -57,7 +57,10 @@ if (!fallos.length) {
 // Datos
 for (const s of ORDER) {
   ok(S[s], `ORDER incluye "${s}" pero no existe en S`);
-  (S[s]?.pk || []).forEach((p, i) => ok(p.n && typeof p.p === "number", `S.${s}.pk[${i}] sin nombre o precio numérico`));
+  (S[s]?.pk || []).forEach((p, i) => ok(p.n && (typeof p.p === "number" || p.p === null), `S.${s}.pk[${i}] sin nombre o precio (número, o null = se cotiza)`));
+  ok(S[s]?.pk?.some((p) => typeof p.p === "number"), `S.${s}: al menos un paquete debe tener precio (para el "Desde $X")`);
+  ok(S[s]?.sc?.length === S[s]?.pk?.length + 1, `S.${s}.sc debe tener una opción por paquete y al final «No lo sé todavía»`);
+  ok((PT[s] || []).every((i) => S[s].pk[i]) && PT[s]?.length === S[s]?.pain?.length, `PT.${s} apunta a un paquete que no existe`);
 }
 for (const p of PROYECTOS_BASE) {
   ok(p.nombre && p.tipo, `Proyecto base sin nombre o tipo: ${p.id}`);

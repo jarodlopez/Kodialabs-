@@ -8,5 +8,9 @@
     { "source": "/wa", "destination": "/?utm_source=whatsapp&utm_medium=estado&utm_campaign=kodialabs", "permanent": false },
     { "source": "/firma", "destination": "/?utm_source=correo&utm_medium=firma&utm_campaign=kodialabs", "permanent": false },
     { "source": "/web", "destination": "/digital?utm_source=instagram&utm_medium=anuncio&utm_campaign=web-y-sistemas", "permanent": false }
+  ],
+  "headers": [
+    {"source": "/(tech|marcas|proyectos|redes)/(.*)", "headers": [{"key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800"}]},
+    {"source": "/(foto-.*|jarod\\.jpg|jarod-m\\.webp|logo\\.png|favicon\\.svg)", "headers": [{"key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800"}]}
   ]
 }

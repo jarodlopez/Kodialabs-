@@ -7,13 +7,14 @@ export const FB = { apiKey: "AIzaSyDZxtwqBOpiJjMrRlF5tgfVl7uEPpACfoE", authDomai
 export const IMGBB_KEY = "B922654effe3a1ab5ac85cc4c23f97b8";
 export const DOC = "settings/store";
 
-// Miniatura optimizada (WebP) vía wsrv.nl, como en Kodiashop. Si falla, la página usa la URL original.
-export const thumb = (u, w) => u.startsWith("/") ? u : `https://wsrv.nl/?url=${encodeURIComponent(u)}&w=${w}&output=webp&q=82`;
+// Foto liviana para carruseles y tarjetas: la versión mediana que da ImgBB (f.m). Las fotos viejas solo tienen f.u, que ya es
+// mediana (640 px). Antes pasaban por wsrv.nl, que devolvía 404 en algunas y dejaba cuadros vacíos.
+export const mini = (f) => f.m || f.u;
 
 // Proyectos que se muestran mientras no haya ninguno guardado en Firestore (desde /jarod/admin).
 // En cuanto guardes el primero desde el panel, estos dejan de mostrarse y manda lo del panel.
 // Solo datos reales (sin cifras inventadas). Las portadas están en public/proyectos/.
-const f1 = (n) => [{ u: `/proyectos/${n}.jpg`, t: "", w: 1280, h: 800 }];
+const f1 = (n) => [{ u: `/proyectos/${n}.jpg`, m: `/proyectos/${n}-m.webp`, t: "", w: 1280, h: 800 }];
 export const PROYECTOS_BASE = [
   { id: "kura", nombre: "Kura Studio", tipo: "Tienda online", dest: true, seg: ["digital"], url: "https://kura-studionic.vercel.app", icono: "/proyectos/kura-icon.png", fotos: f1("kura"),
     resumen: "Tienda de ropa streetwear con colecciones, checkout y panel de administración.",
@@ -49,8 +50,8 @@ const fromValue = (v) => {
 const fromFields = (f) => { const o = {}; for (const k in f) o[k] = fromValue(f[k]); return o; };
 
 // Lee el documento (lectura pública, sin SDK) y devuelve { galerias, proyectos }.
-//  galerias:  [{ id, nombre, desc, cat, seg: ["empresas"|"personas"|"digital"], fotos: [{ u, t, w, h }] }]
-//  proyectos: [{ id, nombre, tipo, resumen, url, icono (favicon, opcional), seg: ["empresas"|"personas"|"digital"], tools: [texto], reto, hice: [texto], resultado, dest, fotos: [{ u, t, w, h }] }]
+//  galerias:  [{ id, nombre, desc, cat, seg: ["empresas"|"personas"|"digital"], fotos: [{ u, m, t, w, h }] }]
+//  proyectos: [{ id, nombre, tipo, resumen, url, icono (favicon, opcional), seg: ["empresas"|"personas"|"digital"], tools: [texto], reto, hice: [texto], resultado, dest, fotos: [{ u, m, t, w, h }] }]
 // Los dos arreglos conservan el orden guardado. La primera foto de un proyecto es su portada.
 export async function leer() {
   const url = `https://firestore.googleapis.com/v1/projects/${FB.projectId}/databases/(default)/documents/${DOC}?key=${FB.apiKey}`;
