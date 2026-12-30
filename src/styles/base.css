@@ -361,6 +361,7 @@ footer.site p{grid-column:1/-1;font-size:.88rem}
 /* Combos, caso real, entregables, testimonios y extra opcional del quiz */
 .cards.c2{grid-template-columns:repeat(2,1fr)}
 @media (max-width:900px){.cards.c2{grid-template-columns:1fr}}
+.caso{margin-top:76px}
 .caso dl{margin:28px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
 .caso dt{color:var(--lime);font:600 1.05rem var(--display);margin-bottom:8px}
 .caso dd{margin:0;color:var(--muted)}
