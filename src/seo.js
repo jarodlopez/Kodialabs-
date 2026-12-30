@@ -57,7 +57,7 @@ export const SEO = {
   },
   personas: {
     title: "Sesiones de fotos y retratos en Managua | kodialabs",
-    desc: "Sesiones de fotos en Managua, Nicaragua: retratos, familia, quince años y marca personal. Te guiamos en cada pose. Mira paquetes y precios.",
+    desc: "Sesiones de fotos en Managua, Nicaragua: retratos, familia, eventos y marca personal. Te guiamos en cada pose. Mira paquetes y precios.",
     service: "Fotografía de retratos y familia",
     anchor: "Sesiones de fotos y retratos en Managua",
   },

@@ -68,31 +68,30 @@ export const S = {
     ]
   },
   personas: {
-    label: "Personas", tile: "t1", short: "Retratos, familia, quince años y marca personal.",
+    label: "Personas", tile: "t1", short: "Retratos, familia, eventos y marca personal.",
     q: "Fotos para mí o para mi familia",
     k: "Sesiones de fotos y retratos en Managua",
     h: "Tu mejor versión.",
     lead: "Fotos naturales para ti, tu familia o tu marca personal. Te guiamos en cada pose: no necesitas experiencia frente a la cámara.",
-    uso: ["Mis redes o mi marca personal", "Mi familia", "Un cumpleaños o aniversario", "Mis quince años", "Un regalo"],
+    uso: ["Mis redes o mi marca personal", "Mi familia", "Un evento: cumpleaños, quince años o graduación", "Un regalo"],
     pain: [
       ["Me da pena posar", "Te guiamos pose por pose, sin que tengas que saber."],
       ["No me gusto en las fotos", "Luz, ángulos y retoque natural que te favorecen."],
       ["No sé qué ponerme", "Te ayudamos a elegir tu ropa antes de la sesión."],
       ["No sé dónde hacerlo", "Te proponemos lugares según tu estilo."]
     ],
-    sc: ["Solo yo", "Varias personas o varios cambios de ropa", "Algo completo, con video", "Una sesión de quince años", "No lo sé todavía"],
+    sc: ["Solo yo", "Varias personas o varios cambios de ropa", "Algo completo, con video", "No lo sé todavía"],
     pk: [
       { n: "Mini retrato", p: 45, u: "45 minutos", para: "Para una foto de perfil o un recuerdo sencillo.", items: ["10 fotos editadas", "En 1 lugar", "Entrega en 3 días"] },
       { n: "Sesión estándar", p: 75, u: "1 hora y media", feat: 1, para: "Para tener variedad, solo o en familia.", extra: ["20 fotos en total", "1 cambio de ropa", "Galería privada en línea"] },
-      { n: "Sesión completa", p: 140, u: "2 horas", para: "Para una ocasión especial o tu marca personal.", extra: ["35 fotos en total", "En 2 lugares", "1 video corto para redes (reel)", "Te ayudamos a elegir qué ponerte"] },
-      { n: "Sesión de quince años", p: 190, u: "2 horas y media", para: "Tus fotos con vestido, antes de la fiesta. No incluye cubrir la fiesta.", items: ["40 fotos editadas", "Hasta 2 vestidos (tú los traes)", "En 2 lugares", "1 video corto para redes (reel)", "Galería privada en línea"] }
+      { n: "Sesión completa", p: 140, u: "2 horas", para: "Para una ocasión especial o tu marca personal.", extra: ["35 fotos en total", "En 2 lugares", "1 video corto para redes (reel)", "Te ayudamos a elegir qué ponerte"] }
     ],
     faqs: [
-      ["¿Cuánto cuesta una sesión de fotos en Managua?", "Desde $45: 45 minutos y 10 fotos editadas. La Sesión estándar cuesta $75, la Sesión completa $140 y la Sesión de quince años $190. Es el precio completo, sin cobros sorpresa."],
+      ["¿Cuánto cuesta una sesión de fotos en Managua?", "Desde $45: 45 minutos y 10 fotos editadas. La Sesión estándar cuesta $75 y la Sesión completa $140. Es el precio completo, sin cobros sorpresa."],
       ["Nunca he posado, ¿qué hago?", "Nada especial. Te vamos diciendo cómo pararte, dónde poner las manos y hacia dónde mirar durante toda la sesión."],
       ["¿Me ayudan a elegir la ropa y el lugar?", "Sí. La ayuda con la ropa viene en la Sesión completa y la puedes sumar a las otras. También te proponemos lugares según tu estilo."],
       ["¿Cómo reservo y cómo pago?", "Reservas tu fecha con el 50% y pagas el resto el día de la sesión. Puedes pagar en dólares o en córdobas al tipo de cambio oficial del día."],
-      ["¿Hacen fotos de quince años?", "Sí. Hacemos la sesión de fotos antes de la fiesta: 2 horas y media, hasta 2 vestidos (tú los traes), 2 lugares, 40 fotos y un video corto por $190. No cubrimos la fiesta."],
+      ["¿Hacen fotos para eventos como quince años?", "Sí, la sesión de fotos antes de tu quince años, graduación o cumpleaños. Con la Sesión completa son 2 horas, 2 lugares, 35 fotos y un video corto por $140. Tú traes la ropa o el vestido. No cubrimos la fiesta."],
       ["¿Y si llueve, cambio la fecha o quiero más fotos?", "Puedes cambiar la fecha una vez sin costo si nos avisas 48 horas antes. Si llueve y la sesión es al aire libre, buscamos otra fecha contigo. Cada foto adicional cuesta $6."],
       ["¿Cuándo recibo mis fotos?", "El Mini retrato se entrega en 3 días. En las otras sesiones acordamos la fecha por escrito antes de empezar."]
     ]
