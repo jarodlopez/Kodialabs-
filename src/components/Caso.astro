@@ -1,0 +1,16 @@
+---
+// Caso de un cliente real, con los datos de PROYECTOS_BASE (portafolio.js). Solo lo que consta ahí: sin métricas inventadas.
+import { PROYECTOS_BASE } from "../portafolio.js";
+const { id } = Astro.props;
+const p = PROYECTOS_BASE.find((x) => x.id === id);
+---
+{p && (
+  <article class="caso">
+    <h2>Un caso real: {p.nombre}</h2>
+    <dl>
+      <div><dt>Lo que necesitaba</dt><dd>{p.reto}</dd></div>
+      <div><dt>Lo que hicimos</dt><dd><ul>{p.hice.map((t) => <li>{t}</li>)}</ul></dd></div>
+      <div><dt>Cómo quedó</dt><dd>{p.resultado}{" "}<a href={p.url} target="_blank" rel="noopener">Ver la tienda ↗</a></dd></div>
+    </dl>
+  </article>
+)}

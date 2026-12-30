@@ -5,7 +5,7 @@ El portafolio tiene dos tipos de contenido, ambos administrados en **`/jarod/adm
 - **Proyectos** (webs, tiendas, sistemas, estrategias): tarjetas con portada y una ficha (Reto, Lo que hice, Resultado, herramientas y enlace). Campo `proyectos` del documento.
 - **Galerías de fotos**: filas de fotos que se desplazan solas. Campo `portafolio` del documento.
 
-En `/jarod` aparece una vista corta: hasta 3 proyectos **destacados** (los marcados «Mostrar en /jarod»; si no marcas ninguno, los primeros 3), una fila con fotos de las galerías y el botón «Ver portafolio completo». Todo está en **`/jarod/portafolio`**, con filtros por tipo.
+En `/jarod` aparece una vista corta: hasta 3 proyectos **destacados** (los marcados «Mostrar en /jarod»; si no marcas ninguno, los primeros 3), una fila con fotos de las galerías y el botón «Ver portafolio completo». Todo está en **`/jarod/portafolio`**, con filtros por tipo. El mismo contenido, con la marca kodialabs, está en **`/portafolio`** (ahí llevan la home y las páginas de servicio).
 
 No hay nada que configurar: usa lo que ya tiene Kodiashop.
 

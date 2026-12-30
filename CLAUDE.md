@@ -6,12 +6,12 @@ Comandos: `npm run dev` · `npm run build` · `npm run preview` · **`npm test`*
 
 ## Mapa
 
-- `src/data.js`: **fuente única de contenido** (`WA`, `GA_ID`, `GSC`, `LEAD_URL`, `ORDER`, `S` segmentos/paquetes, `PRECIO()`, `ADD`, `PT`, `RUSH`, `EARLY`, `MARCAS`, `HERRAMIENTAS`, `wa()`). Precios, paquetes y textos se cambian solo aquí; páginas, "Desde $X", SEO y JSON-LD se recalculan.
+- `src/data.js`: **fuente única de contenido** (`WA`, `GA_ID`, `GSC`, `LEAD_URL`, `ORDER`, `S` segmentos/paquetes, `PRECIO()`, `ADD`, `PT`, `RUSH`, `EARLY`, `MARCAS`, `TESTIMONIOS`, `COMBOS`, `wa()`). Precios, paquetes y textos se cambian solo aquí; páginas, "Desde $X", SEO y JSON-LD se recalculan.
 - `src/seo.js` (`SITE`, `SEO`, `ESLOGAN`, JSON-LD), `src/personal.js` (contenido de `/jarod`), `src/portafolio.js` (Firestore, `PROYECTOS_BASE`), `src/quiz.js`, `src/fotos.js`.
 - `src/layouts/Base.astro`: layout único (head, nav, pie, bloque del fundador, barra fija, chat). Props: `title`, `desc`, `seg`, `sticky`, `noindex`, `schema`, `bare`, `image`/`imageAlt`.
-- `src/pages/`: `index`, `[seg]` (`ORDER`), `404`, `privacidad` (describe los datos reales que se guardan: actualízala si eso cambia), `diagnostico/[...seg]` (quiz, noindex), `jarod`, `jarod/portafolio`, `jarod/admin`, `sitemap.xml.js`. **Solo páginas** aquí (componentes en `components/`, layouts en `layouts/`).
+- `src/pages/`: `index`, `[seg]` (`ORDER`), `portafolio` (marca kodialabs), `404`, `privacidad` (describe los datos reales que se guardan: actualízala si eso cambia), `diagnostico/[...seg]` (quiz, noindex), `jarod`, `jarod/portafolio`, `jarod/admin`, `sitemap.xml.js`. **Solo páginas** aquí (componentes en `components/`, layouts en `layouts/`).
 - `src/styles/`: `base.css` (global), `portafolio.css` (`.pt-`), `admin.css`. `src/scripts/`: `attr`, `track`, `rv`, `rv-init`, `wa`, `faq` (en línea desde `Base` con `?raw`), `portafolio-ui.js` y `armador.js` (los empaqueta Astro), `admin.js` (en línea, config en `window.__ADM`).
-- `public/`: `foto-*.jpg` o `.webp` (`foto-hero.webp` + `foto-hero-m.webp` para celular, `-empresas`, `-personas`, `-digital`, `-galeria-1…6`; si falta una, ese bloque no se muestra), `jarod.jpg` y `jarod-m.webp` (miniatura del pie: cambia las dos), `og*.jpg` (1200x630), `proyectos/`, `tech/`, `marcas/`. Imágenes <~300 KB.
+- `public/`: `foto-*.jpg` o `.webp` (`foto-hero.webp` + `foto-hero-m.webp` para celular, `-empresas`, `-personas`, `-digital` (ilustraciones de las tarjetas del inicio), `-trabajo-empresas|personas|digital` (portada de cada servicio: trabajo real, mínimo 1200 px de ancho; si falta se usa la ilustración. Hoy falta `-trabajo-personas`), `-galeria-1…6`; si falta una, ese bloque no se muestra), `jarod.jpg` y `jarod-m.webp` (miniatura del pie: cambia las dos), `og*.jpg` (1200x630), `proyectos/`, `tech/`, `marcas/`. Imágenes <~300 KB.
 - `docs/`: `LEADS.md`, `leads-apps-script.gs`, `UTM.md` (UTM, eventos de Analytics), `PORTAFOLIO.md`. No se publican.
 
 ## Decisiones del dueño (no revertir sin que lo pida)
@@ -22,12 +22,15 @@ Comandos: `npm run dev` · `npm run build` · `npm run preview` · **`npm test`*
 - **Bloque del fundador** (`.fund`, antes del pie, no en `/jarod`): foto `jarod.jpg`, «Jarod López», «Fundador de kodialabs», debajo «Estratega digital», enlazado a `/jarod`. Sin más texto.
 - **Eslogan**: H1 del inicio = "Ideas que se convierten en experiencias digitales". SEO de agencia: "agencia" + "Nicaragua/Managua" en títulos y descripciones.
 - **`bodas` y `eventos`** existen en `S` pero están fuera de `ORDER` (no hay portafolio). Si se reactivan: entrada en `SEO`, ícono en `ICON` de `index.astro` y en el mapa de `Ico` en `[seg].astro`.
-- **Web y sistemas (`digital`)**: **sin membresía** (decisión del dueño), pago único. 4 paquetes: Página de presentación desde $120 (hosting 1 año), Sitio web de empresa, Tienda en línea (destacado) y Sistema a tu medida. `p: null` = sin precio publicado ("Te cotizamos"); al poner un número aparece en toda la web, el quiz y el PDF. **No inventes precios.** **No se promete aumentar visitas ni ventas.** Pagos en línea aún no. Dominio/licencias aparte. `planesOcultos` oculto a propósito.
+- **Web y sistemas (`digital`)**: **sin membresía** (decisión del dueño), pago único, precios «desde» aprobados en dic. 2026: Página $180, Sitio $380, Tienda $550 (destacada), Sistema $900. Página, sitio y tienda incluyen dominio .com y hosting del primer año; renovar cuesta hasta $60 al año. `p: null` = "Te cotizamos" (solo asistente con IA y mantenimiento). **No inventes precios.** **No se promete aumentar visitas ni ventas.** Pagos en línea aún no. `planesOcultos` oculto a propósito.
+- **Precios de fotos** (dic. 2026): empresas 85/195/420 + Contenido mensual $220 al mes (`mes: 1`, mínimo 3 meses; no es web); personas 45/75/140 + Sesión de quince años $190 (sin cubrir la fiesta). **Combos** foto + web en `COMBOS`.
+- **Quiz**: los extras se sugieren **sin marcar**, nunca se suman solos. El 10% por reserva anticipada se informa, no se resta. `npm test` lo comprueba.
+- **Páginas de servicio**: el portafolio va antes de los precios.
 - **«Arma tu proyecto / tu sesión»** (`Armador.astro` + `scripts/armador.js`): paquetes + extras que se tocan → lista por WhatsApp. Extras: `S.digital.extras` en web, `ADD` en fotos.
 - **Tarjetas de servicios del inicio**: con la ilustración oscura (`tile-*`), **sin fotos reales** (se probó y se rechazó: "se ve desordenado").
 - **Textos para gente común**: nada de landing, embudo, SEO, hosting, CRM, lifestyle u outfit sin explicar. El botón principal siempre dice "Cotizar gratis".
 - **El detalle del agente virtual (proveedor, costo) no va en la web ni en el repo** (es público).
-- **`MARCAS`**: solo clientes reales y con permiso. **`HERRAMIENTAS`**: solo lo que realmente se usa.
+- **`MARCAS`**: solo clientes reales y con permiso. `hizo` = qué se hizo para esa marca. **`TESTIMONIOS`**: solo reales y con permiso; vacío = no se muestra. Las herramientas solo van en `/jarod` (`personal.js`).
 
 ## `/jarod` (página personal)
 
@@ -46,7 +49,7 @@ Quiz → nombre y WhatsApp (correo/empresa opcionales) → mensaje de WhatsApp, 
 
 ## Reglas
 
-- Si cambia el dominio, actualiza `SITE` en `Base.astro`, `seo.js`, `sitemap.xml.js` y `public/robots.txt`.
+- Si cambia el dominio, actualiza `SITE` en `seo.js` y `public/robots.txt` (y `LOGO` en `docs/leads-apps-script.gs`).
 - Sin dependencias nuevas salvo necesidad (hoy: astro, jspdf, @fontsource).
 - **No hagas push a `main` ni crees PRs salvo que el dueño lo pida**; trabaja en la rama de la sesión.
 - Para ahorrar tokens: no leas archivos enteros si basta una búsqueda, evita capturas salvo que se necesite ver el diseño y no pegues salidas largas.

@@ -5,29 +5,29 @@ import { S, ADD, PRECIO, wa } from "../data.js";
 const { seg } = Astro.props;
 const s = S[seg];
 const web = !!s.extras;
-const extras = s.extras || [["", ADD[seg].filter(Boolean).map(([n, p, max]) => ({ n, p, b: s.pk.map((_, i) => i).filter((i) => i <= max) }))]];
+const extras = s.extras || [["", ADD[seg].filter(Boolean).map(([n, p, max]) => ({ n, p, b: s.pk.map((_, i) => i).filter((i) => i <= max && !s.pk[i].mes) }))]];
 const ini = Math.max(0, s.pk.findIndex((x) => x.feat));
 const vale = (e, i) => !e.b || e.b.includes(i);
 ---
 <h2 id="arma">{web ? "Arma tu proyecto" : "Arma tu sesión"}</h2>
-<p class="note">Toca lo que necesitas y mándanos tu lista. {web ? "Te respondemos con el precio, gratis y sin compromiso." : "Ves el total al instante, sin compromiso."}</p>
+<p class="note">Toca lo que necesitas y mándanos tu lista. {web ? "Ves un estimado al instante y te confirmamos el precio por escrito, gratis." : "Ves el total al instante, sin compromiso."}</p>
 <form class="ar" data-seg={seg} data-label={s.label}>
   <fieldset>
     <legend>1. ¿Qué quieres?</legend>
     <div class="ar-p">
       {s.pk.map((x, i) => (
-        <label><input type="radio" name="base" value={i} data-n={x.n} data-p={x.p ?? ""} data-desde={x.r ? "1" : undefined} checked={i === ini} /><span>{x.n}{x.p != null && <small>{PRECIO(x)}</small>}</span></label>
+        <label><input type="radio" name="base" value={i} data-n={x.n} data-p={x.p ?? ""} data-desde={x.r ? "1" : undefined} data-mes={x.mes ? "1" : undefined} checked={i === ini} /><span>{x.n}{x.p != null && <small>{PRECIO(x)}{x.mes && " al mes"}</small>}</span></label>
       ))}
     </div>
   </fieldset>
-  <fieldset>
+  <fieldset data-extras>
     <legend>2. ¿Le sumas algo? <small>Opcional</small></legend>
     {extras.map(([t, l]) => (
       <div class="ar-g" hidden={!l.some((e) => vale(e, ini))}>
         {t && <p>{t}</p>}
         <div class="ar-p">
           {l.map((e) => (
-            <label hidden={!vale(e, ini)}><input type="checkbox" value={e.n} data-p={e.p ?? ""} data-b={e.b ? e.b.join(",") : undefined} disabled={!vale(e, ini)} /><span>{e.n}{e.p != null && <small>+${e.p}</small>}</span></label>
+            <label hidden={!vale(e, ini)}><input type="checkbox" value={e.n} data-p={e.p ?? ""} data-t={e.t} data-b={e.b ? e.b.join(",") : undefined} disabled={!vale(e, ini)} /><span>{e.n}{e.p != null && <small>{e.t || `+$${e.p}`}</small>}</span></label>
           ))}
         </div>
       </div>

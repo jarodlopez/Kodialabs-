@@ -1,9 +1,11 @@
 ---
 import Base from "../layouts/Base.astro";
-import { ORDER, S, PRECIO, HERRAMIENTAS, wa } from "../data.js";
+import { ORDER, S, PRECIO, wa } from "../data.js";
 import { foto } from "../fotos.js";
 import Ico from "../components/Ico.astro";
 import Armador from "../components/Armador.astro";
+import Combos from "../components/Combos.astro";
+import Caso from "../components/Caso.astro";
 import Portafolio from "../components/Portafolio.astro";
 import { SEO, SITE, crumbs, faq } from "../seo.js";
 
@@ -13,7 +15,9 @@ export function getStaticPaths() {
 const { seg } = Astro.params;
 const s = S[seg];
 const web = seg === "digital";
-const img = foto(seg);
+// Portada: un trabajo real (foto-trabajo-*). Si falta, la ilustración de la tarjeta.
+const real = foto(`trabajo-${seg}`);
+const img = real || foto(seg);
 const seo = SEO[seg] || { title: `${s.label} | kodialabs`, desc: s.lead, service: s.label };
 const desde = Math.min(...s.pk.filter((x) => x.p != null).map((x) => x.p));
 const schema = [
@@ -33,7 +37,7 @@ const schema = [
         "@type": "Offer",
         name: x.n,
         description: x.para,
-        ...(x.p != null ? { priceSpecification: { "@type": "PriceSpecification", ...(x.r ? { minPrice: x.p } : { price: x.p }), priceCurrency: "USD" } } : {}),
+        ...(x.p != null ? { priceSpecification: { "@type": x.mes ? "UnitPriceSpecification" : "PriceSpecification", ...(x.mes ? { unitText: "MONTH" } : {}), ...(x.r ? { minPrice: x.p } : { price: x.p }), priceCurrency: "USD" } } : {}),
         url: `${SITE}/${seg}#paquetes`,
       })),
     },
@@ -52,14 +56,15 @@ const pasos = s.pasos || [["Nos cuentas qué necesitas", "Por WhatsApp o en 4 pr
       <h1>{s.k && <span class="ey">{s.k} </span>}{s.h}</h1>
       <p class="lead" style="margin-top:24px">{s.lead}</p>
       <div class="cta-row"><a class="btn" href="#paquetes">Ver paquetes y precios</a><a class="btn line" href={wa(`Hola kodialabs, quiero información de ${s.label.toLowerCase()}`)}>Escribir por WhatsApp</a></div>
-      {img && <img class="seg-img" src={img} alt={`${s.k || s.label}, kodialabs`} width="1200" height="900" decoding="async" />}
+      {img && <img class={real ? "seg-img real" : "seg-img"} src={img} alt={real ? (web ? "Tienda en línea de Kura Studio, hecha por kodialabs" : `Trabajo real de kodialabs: ${s.label.toLowerCase()}`) : `${s.k || s.label}, kodialabs`} width="1200" height="900" decoding="async" />}
     </div>
   </section>
 
   <section class="seg" style="padding-top:8px">
     <div class="wrap">
+      <Portafolio seg={seg} voz="nosotros" reserva />
       <h2 id="paquetes">{web ? "¿Qué necesita tu negocio?" : "Paquetes y precios"}</h2>
-      <p class="note">{web ? "Un solo pago en dólares (USD), sin membresía. El dominio (tu dirección, como tunegocio.com) va aparte y queda a tu nombre." : "Precio completo en dólares (USD), sin cobros sorpresa. Cada paquete incluye todo lo del anterior."}</p>
+      <p class="note">{web ? "Un solo pago en dólares (USD), sin membresía. El precio final depende de lo que necesites y te lo damos por escrito antes de empezar." : "Precio completo en dólares (USD), sin cobros sorpresa."}</p>
       <div class={`cards${s.pk.length === 4 ? " c4" : ""}`}>
         {s.pk.map((x, i) => (
           <article class={`card${x.feat ? " feat" : ""}`}>
@@ -69,10 +74,12 @@ const pasos = s.pasos || [["Nos cuentas qué necesitas", "Por WhatsApp o en 4 pr
             <div class={`price${x.p == null ? " cot" : ""}`}>{PRECIO(x)}<small>{x.p == null ? "gratis y sin compromiso" : x.u}</small></div>
             {x.extra && <p class="mas">Todo lo de {s.pk[i - 1].n}, y además:</p>}
             <ul>{(x.items || x.extra).map((t) => <li>{t}</li>)}</ul>
-            <a class={`btn${x.feat ? "" : " line"}`} aria-label={`${x.btn || "Quiero este paquete"}: ${x.n}`} href={wa(x.p == null ? `Hola kodialabs, quiero saber el precio de: ${x.n}` : `Hola kodialabs, me interesa: ${x.n} (${PRECIO(x)})`)}>{x.btn || "Quiero este paquete"}</a>
+            <a class={`btn${x.feat ? "" : " line"}`} aria-label={`${x.btn || "Quiero este paquete"}: ${x.n}`} href={wa(x.p == null ? `Hola kodialabs, quiero saber el precio de: ${x.n}` : `Hola kodialabs, me interesa: ${x.n} (${PRECIO(x)}${x.mes ? " al mes" : ""})`)}>{x.btn || "Quiero este paquete"}</a>
           </article>
         ))}
       </div>
+
+      <Combos seg={seg} />
 
       <Armador seg={seg} />
 
@@ -94,10 +101,17 @@ const pasos = s.pasos || [["Nos cuentas qué necesitas", "Por WhatsApp o en 4 pr
         </>
       )}
 
-      <Portafolio seg={seg} voz="nosotros" />
+      {web && <Caso id="kura" />}
 
       <h2>Así de fácil</h2>
       <ol class="steps">{pasos.map(([t, d]) => <li><b>{t}</b><span>{d}</span></li>)}</ol>
+
+      {s.recibes && (
+        <>
+          <h2>Qué recibes al final</h2>
+          <ul class="recibes">{s.recibes.map((t) => <li>{t}</li>)}</ul>
+        </>
+      )}
 
       {s.faqs && (
         <>
@@ -106,22 +120,6 @@ const pasos = s.pasos || [["Nos cuentas qué necesitas", "Por WhatsApp o en 4 pr
         </>
       )}
     </div>
-    {web && HERRAMIENTAS.length > 0 && (
-      <div class="tec">
-        <div class="wrap"><p class="note">Tecnología con la que trabajamos</p></div>
-        <div class="tl-wrap">
-          <div class="tl-track">
-            {[0, 1].map((copia) => (
-              <ul class="tl" aria-hidden={copia ? "true" : undefined}>
-                {[0, 1, 2].map((rep) => HERRAMIENTAS.map((t) => (
-                  <li class={rep || copia ? "dup" : undefined}><img src={`/tech/${t.logo}`} alt="" width="22" height="22" loading="lazy" decoding="async" /><span>{t.n}</span></li>
-                )))}
-              </ul>
-            ))}
-          </div>
-        </div>
-      </div>
-    )}
   </section>
 
   <section class="final">

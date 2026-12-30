@@ -1,5 +1,6 @@
 // Datos estructurados (JSON-LD) y textos SEO por página.
-import { WA } from "./data.js";
+import { WA, S, ORDER } from "./data.js";
+// Dominio del sitio: cámbialo aquí (lo usan Base.astro y el sitemap) y en public/robots.txt.
 export const SITE = "https://kodialabs-chi.vercel.app";
 
 export const ESLOGAN = "Ideas que se convierten en experiencias digitales";
@@ -15,7 +16,7 @@ export const negocio = {
   logo: SITE + "/logo.png",
   description: "Agencia creativa en Managua, Nicaragua: fotografía, video, páginas web, tiendas en línea y sistemas para personas y negocios.",
   telephone: "+" + WA.split("/").pop(),
-  priceRange: "Desde $40 USD",
+  priceRange: `Desde $${Math.min(...ORDER.flatMap((k) => S[k].pk.map((x) => x.p ?? Infinity)))} USD`,
   founder: { "@type": "Person", name: "Jarod López", url: SITE + "/jarod" },
   address: { "@type": "PostalAddress", addressLocality: "Managua", addressRegion: "Managua", addressCountry: "NI" },
   areaServed: [{ "@type": "City", name: "Managua" }, { "@type": "Country", name: "Nicaragua" }],
@@ -56,7 +57,7 @@ export const SEO = {
   },
   personas: {
     title: "Sesiones de fotos y retratos en Managua | kodialabs",
-    desc: "Sesiones de fotos en Managua, Nicaragua: retratos, familia y marca personal. Te guiamos en cada pose. Mira paquetes y precios.",
+    desc: "Sesiones de fotos en Managua, Nicaragua: retratos, familia, quince años y marca personal. Te guiamos en cada pose. Mira paquetes y precios.",
     service: "Fotografía de retratos y familia",
     anchor: "Sesiones de fotos y retratos en Managua",
   },

@@ -41,20 +41,25 @@ export function result(Q) {
   const s = S[Q.seg], a = Q.a;
   const i = noSabe(s, a) ? PT[Q.seg][a.pain] : a.sc;
   const x = s.pk[i];
-  let ad = ADD[Q.seg][a.pain];
-  if (ad && i > ad[2]) ad = null;
+  // Extra sugerido según la preocupación: se ofrece sin marcar y solo suma si el cliente lo elige (Q.extra).
+  let sug = ADD[Q.seg][a.pain];
+  if (sug && (x.mes || i > sug[2])) sug = null;
+  const ad = Q.extra ? sug : null;
   let adj = 0, al = "";
-  if (a.when === 0 && x.p != null) {
+  if (a.when === 0 && x.p != null && !x.mes) {
     adj = Math.max(RUSH.min, Math.round(x.p * RUSH.pct)); al = "Urgencia (menos de 2 semanas)";
     // La urgencia nunca debe dejar el total igual o por encima del paquete siguiente
     const nx = s.pk[i + 1];
-    if (nx && nx.p != null) adj = Math.max(0, Math.min(adj, nx.p - 1 - x.p - (ad ? ad[1] : 0)));
+    if (nx && nx.p > x.p) adj = Math.min(adj, nx.p - 1 - x.p);
     if (!adj) al = "";
   }
-  if (a.when === 2 && x.p != null && x.p >= EARLY.minPrice) { adj = -Math.round(x.p * EARLY.pct); al = "Descuento por reservar con anticipación"; }
+  // Reserva anticipada: se informa cuánto ahorra, no se resta hasta que pague el anticipo.
+  const pronto = a.when === 2 && !x.mes && x.p >= EARLY.minPrice ? Math.round(x.p * EARLY.pct) : 0;
   const tot = x.p == null ? null : x.p + (ad ? ad[1] : 0) + adj;
-  return { s, a, i, x, ad, adj, al, tot, seg: Q.seg };
+  return { s, a, i, x, sug, ad, adj, al, pronto, tot, seg: Q.seg };
 }
+
+const prontoTxt = (n) => `Si reservas con ${EARLY.dias} días o más de anticipación y pagas el 50%, te descontamos $${n}.`;
 
 export function pdf(J, R, logo) {
   const d = new J({ unit: "mm", format: "a4" }), W = 210, s = R.s, x = R.x, a = R.a, pv = R.i ? s.pk[R.i - 1] : null;
@@ -82,7 +87,7 @@ export function pdf(J, R, logo) {
   if (R.adj) rows.push([R.al, R.adj]);
   rows.forEach((r) => { y += 8; ens(8); tx(r[0], 15, 11, K, 0); tx(r[1] == null ? COTIZAR : (r[1] < 0 ? "–" : "") + (r === rows[0] ? desdeTxt(x) : "") + "$" + Math.abs(r[1]), W - 15, 11, K, 0, { align: "right" }); });
   y += 5; d.setDrawColor(210, 205, 200); d.setLineWidth(0.2); d.line(15, y, W - 15, y);
-  y += 9; d.setFillColor(L[0], L[1], L[2]); d.roundedRect(W - 15 - 44, y - 8.5, 44, 12.5, 3, 3, "F"); tx("TOTAL", 15, 12, K, 1); tx(usd(x, R.tot), W - 15 - 4, R.tot == null ? 13 : 18, K, 1, { align: "right" });
+  y += 9; d.setFillColor(L[0], L[1], L[2]); d.roundedRect(W - 15 - 44, y - 8.5, 44, 12.5, 3, 3, "F"); tx("TOTAL", 15, 12, K, 1); tx(usd(x, R.tot) + (x.mes ? "/mes" : ""), W - 15 - 4, R.tot == null ? 13 : 18, K, 1, { align: "right" });
   y += 14; ens(14); tx("QUÉ INCLUYE", 15, 8, G, 1);
   const inc = [];
   if (pv && x.extra) inc.push("Todo lo del paquete " + pv.n + ", y además:");
@@ -92,14 +97,15 @@ export function pdf(J, R, logo) {
   y += 12; ens(26); tx("LO QUE NOS CONTASTE", 15, 8, G, 1);
   y += 6; tx(s.pain[a.pain][0], 15, 11, K, 1);
   d.splitTextToSize("Cómo lo resolvemos: " + s.pain[a.pain][1], 180).forEach((l) => { y += 6; ens(7); tx(l, 15, 11, T, 0); });
-  y += 14; ens(36); d.setFillColor(244, 244, 242); d.roundedRect(15, y - 5, W - 30, 33, 2, 2, "F");
-  y += 2; tx("Condiciones", 20, 10, K, 1);
-  y += 6; tx("Cotización válida por 7 días. La fecha se reserva con un anticipo del 50%.", 20, 9.5, [70, 70, 70], 0);
-  y += 5.5; tx("Pago en dólares o en córdobas al tipo de cambio oficial del BCN del día.", 20, 9.5, [70, 70, 70], 0);
-  if (x.p == null) { y += 5.5; tx("Te enviamos el precio cerrado por escrito antes de empezar. Pago único; dominio y licencias aparte.", 20, 9.5, [70, 70, 70], 0); }
-  else if (x.r) { y += 5.5; tx("Precio inicial: el precio cerrado se confirma por escrito. Dominio y licencias aparte.", 20, 9.5, [70, 70, 70], 0); }
-  y += 5.5; tx("No incluye viáticos fuera de Managua.", 20, 9.5, [70, 70, 70], 0);
-  y += 5.5; tx("Para confirmar, comparte tu número de orden por WhatsApp.", 20, 9.5, [70, 70, 70], 0);
+  const con = ["Cotización válida por 7 días. La fecha se reserva con un anticipo del 50%.", "Pago en dólares o en córdobas al tipo de cambio oficial del BCN del día."];
+  if (x.p == null) con.push("Te enviamos el precio cerrado por escrito antes de empezar. Pago único; licencias aparte.");
+  else if (x.r) con.push("Precio inicial: el precio cerrado se confirma por escrito. Licencias aparte.");
+  if (R.pronto) con.push(prontoTxt(R.pronto));
+  con.push("No incluye viáticos fuera de Managua.", "Para confirmar, comparte tu número de orden por WhatsApp.");
+  const alto = 11 + con.length * 5.5;
+  y += 14; ens(alto + 3); d.setFillColor(244, 244, 242); d.roundedRect(15, y - 5, W - 30, alto, 2, 2, "F");
+  y += 2; tx("Condiciones", 20, 10, K, 1); y += 0.5;
+  con.forEach((t) => { y += 5.5; tx(t, 20, 9.5, [70, 70, 70], 0); });
   d.setPage(d.getNumberOfPages()); y = 285;
   tx("kodialabs · WhatsApp +" + WA.split("/").pop() + " · Instagram @kodialabs", W / 2, 9, G, 0, { align: "center" });
   return d.output("blob");
@@ -107,7 +113,7 @@ export function pdf(J, R, logo) {
 
 export function initQuiz(el) {
   const pre = el.dataset.seg || "";
-  const Q = { seg: pre, a: {}, i: 0, ord: "", ts: 0, sent: "", lead: null };
+  const Q = { seg: pre, a: {}, i: 0, ord: "", ts: 0, sent: "", lead: null, extra: false };
   const steps = () => (pre ? ["uso", "pain", "sc", "when"] : ["seg", "uso", "pain", "sc", "when"]);
 
   function view() {
@@ -131,9 +137,9 @@ export function initQuiz(el) {
   function resultView() {
     if (!Q.ord) { Q.ord = newOrder(); Q.ts = Date.now(); }
     const R = result(Q); R.ord = Q.ord; R.ts = Q.ts; R.lead = Q.lead; Q.R = R;
-    const { s, a, x, ad, adj, al, tot, i } = R;
+    const { s, a, x, sug, ad, adj, al, pronto, tot, i } = R;
     const L = Q.lead;
-    const m = `Hola kodialabs, soy ${L.nombre}${L.empresa ? " (" + L.empresa + ")" : ""}. Quiero cotizar ${s.label.toLowerCase()}. Uso: ${s.uso[a.uso]}. Mi mayor preocupación: ${s.pain[a.pain][0]}. Tamaño: ${s.sc[a.sc]}. Lo necesito: ${WHEN[a.when].toLowerCase()}. Opción: ${x.n}${ad ? " + " + ad[0] : ""}${tot == null ? "" : " = " + usd(x, tot)}. Cotización N.º ${Q.ord}.`;
+    const m = `Hola kodialabs, soy ${L.nombre}${L.empresa ? " (" + L.empresa + ")" : ""}. Quiero cotizar ${s.label.toLowerCase()}. Uso: ${s.uso[a.uso]}. Mi mayor preocupación: ${s.pain[a.pain][0]}. Tamaño: ${s.sc[a.sc]}. Lo necesito: ${WHEN[a.when].toLowerCase()}. Opción: ${x.n}${ad ? " + " + ad[0] : ""}${tot == null ? "" : " = " + usd(x, tot) + (x.mes ? " al mes" : "")}. Cotización N.º ${Q.ord}.`;
     if (Q.sent !== Q.ord) {
       Q.sent = Q.ord;
       if (LEAD_URL && !L.spam) {
@@ -141,7 +147,7 @@ export function initQuiz(el) {
           fecha: new Date(Q.ts).toISOString(), orden: Q.ord, estado: "Nuevo",
           nombre: L.nombre, whatsapp: "+" + L.wa, correo: L.correo, empresa: L.empresa,
           servicio: s.label, uso: s.uso[a.uso], preocupacion: s.pain[a.pain][0], tamano: s.sc[a.sc], plazo: WHEN[a.when],
-          paquete: x.n + (tot == null ? " (a cotizar)" : ""), extra: ad ? ad[0] : "", ajuste: adj, total: tot ?? "", urgente: a.when === 0, pagina: location.pathname,
+          paquete: x.n + (tot == null ? " (a cotizar)" : ""), extra: sug ? "Sugerido: " + sug[0] : "", ajuste: adj, total: tot ?? "", urgente: a.when === 0, pagina: location.pathname,
           ...atr(),
         });
       }
@@ -150,7 +156,7 @@ export function initQuiz(el) {
     }
     const bd = tot == null || (!ad && !adj) ? "" : `<div class="bd"><div><span>${s.extras ? "" : "Paquete "}${x.n}</span><span>${usd(x, x.p)}</span></div>${ad ? `<div><span>${ad[0]}</span><span>+$${ad[1]}</span></div>` : ""}${adj ? `<div><span>${al}</span><span>${adj > 0 ? "+" : "–"}$${Math.abs(adj)}</span></div>` : ""}<div class="tot"><span>Total</span><span>${usd(x, tot)}</span></div></div>`;
     const li = (x.items || x.extra).map((t) => `<li${x.extra ? ' class="new"' : ""}>${t}</li>`).join("");
-    return `<button class="linkbtn" data-back>← Cambiar respuestas</button><h2 style="margin-top:18px">Tu cotización</h2><p class="lead" style="margin-top:16px">${noSabe(s, a) ? "Como aún no lo tienes claro, te recomendamos esto según lo que más te preocupa." : "Según lo que nos contaste, esto es lo que te conviene."}</p><div class="res"><article class="card feat"><h3>${x.n}</h3><div class="price">${usd(x, tot)}<small>${tot == null ? "gratis, en menos de 24 horas" : x.u}</small></div>${bd}<p class="sub">${x.extra ? "Todo lo de " + s.pk[i - 1].n.toLowerCase() + ", y además:" : "Incluye:"}</p><ul>${li}</ul><a class="btn" href="${wa(m)}">${tot == null ? "Pedir mi precio por WhatsApp" : "Reservar por WhatsApp"}</a><button class="btn line" style="width:100%;margin-top:12px;cursor:pointer" data-dl>Descargar cotización en PDF</button><p class="sm" id="dlmsg" role="status">Cotización N.º ${Q.ord} para ${esc(L.nombre)} · válida por 7 días. Sin compromiso.</p></article><p class="why"><b style="font-weight:500">Para lo que te preocupa:</b> ${s.pain[a.pain][1]}</p><div class="cta-row"><a class="btn line" href="/${Q.seg}#paquetes">Ver las otras opciones</a></div></div>`;
+    return `<button class="linkbtn" data-back>← Cambiar respuestas</button><h2 style="margin-top:18px">Tu cotización</h2><p class="lead" style="margin-top:16px">${noSabe(s, a) ? "Como aún no lo tienes claro, te recomendamos esto según lo que más te preocupa." : "Según lo que nos contaste, esto es lo que te conviene."}</p><div class="res"><article class="card feat"><h3>${x.n}</h3><div class="price">${usd(x, tot)}<small>${tot == null ? "gratis, en menos de 24 horas" : x.u}</small></div>${bd}${pronto ? `<p class="sm" style="text-align:left">${prontoTxt(pronto)}</p>` : ""}<p class="sub">${x.extra ? "Todo lo de " + s.pk[i - 1].n.toLowerCase() + ", y además:" : "Incluye:"}</p><ul>${li}</ul>${sug ? `<label class="sug"><input type="checkbox" data-extra${ad ? " checked" : ""}><span>¿Le sumas ${sug[0].charAt(0).toLowerCase() + sug[0].slice(1)}? <small>Opcional, +$${sug[1]}</small></span></label>` : ""}<a class="btn" href="${wa(m)}">${tot == null ? "Pedir mi precio por WhatsApp" : "Reservar por WhatsApp"}</a><button class="btn line" style="width:100%;margin-top:12px;cursor:pointer" data-dl>Descargar cotización en PDF</button><p class="sm" id="dlmsg" role="status">Cotización N.º ${Q.ord} para ${esc(L.nombre)} · válida por 7 días. Sin compromiso.</p></article><p class="why"><b style="font-weight:500">Para lo que te preocupa:</b> ${s.pain[a.pain][1]}</p><div class="cta-row"><a class="btn line" href="/${Q.seg}#paquetes">Ver las otras opciones</a></div></div>`;
   }
 
   const draw = () => { el.innerHTML = view(); window.scrollTo(0, 0); };
@@ -185,8 +191,17 @@ export function initQuiz(el) {
     if (!wa) return fail("Escribe un WhatsApp válido: 8 dígitos de Nicaragua o con código de país.", "wa");
     if (correo && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) return fail("Revisa tu correo.", "correo");
     Q.lead = { nombre, wa, correo, empresa, spam: !!v.contacto_alt };
+    Q.extra = false;
     Q.ord = "";
     draw();
+  });
+
+  // Extra opcional en el resultado: recalcula sin perder la posición ni crear otra orden.
+  el.addEventListener("change", (e) => {
+    if (!e.target.matches("[data-extra]")) return;
+    Q.extra = e.target.checked;
+    el.innerHTML = view();
+    el.querySelector("[data-extra]").focus({ preventScroll: true });
   });
 
   el.addEventListener("click", (e) => {
@@ -195,7 +210,7 @@ export function initQuiz(el) {
       const c = steps()[Q.i], j = +b.dataset.j;
       if (c === "seg") Q.seg = ORDER[j]; else Q.a[c] = j;
       try { if (window.gtag) window.gtag("event", Q.i === 0 ? "quiz_inicio" : "quiz_respuesta", { paso: Q.i + 1, servicio: Q.seg || pre || "" }); } catch (e) {}
-      Q.i++; Q.ord = ""; draw(); return;
+      Q.i++; Q.ord = ""; Q.extra = false; draw(); return;
     }
     if (e.target.closest("[data-back]")) {
       if (Q.i > 0) { Q.i--; Q.ord = ""; draw(); } else location.href = pre ? "/" + pre : "/";
