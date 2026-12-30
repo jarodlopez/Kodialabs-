@@ -17,11 +17,16 @@ const { title, desc, h1, fecha } = Astro.props;
   .legal{max-width:720px}
   .legal h1{font-size:clamp(2.4rem,8vw,4rem)}
   .legal h1+p{margin-top:20px}
+  .legal .aviso{border-left:3px solid var(--lime);padding:2px 0 2px 16px}
+  /* Cláusulas numeradas: 1. / 1.1 */
+  .legal{counter-reset:s}
+  .legal h2{counter-increment:s;counter-reset:c}
+  .legal h2::before{content:counter(s) ". "}
   .legal h2{font-size:1.4rem;letter-spacing:-.02em;line-height:1.2;margin:36px 0 10px}
   .legal p,.legal li{color:var(--muted)}
-  .legal ul{margin:0;padding-left:1.1em}
-  .legal li{margin:8px 0}
-  .legal li::marker{color:var(--lime)}
+  .legal ul{margin:0;padding:0;list-style:none}
+  .legal li{margin:10px 0;padding-left:2.6em;position:relative;counter-increment:c}
+  .legal li::before{content:counter(s) "." counter(c);position:absolute;left:0;color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
   .legal strong{color:var(--ink);font-weight:600}
   .legal p a:not(.btn),.legal li a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--lime)}
   .legal .fecha{margin-top:40px;font-size:.9rem}

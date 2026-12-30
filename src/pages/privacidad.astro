@@ -1,23 +1,53 @@
 ---
 // Describe lo que el sitio hace de verdad con los datos (quiz, hoja de cotizaciones, Analytics). Si eso cambia, actualiza este texto.
-// Contenido y plazos según la Ley 787 (arts. 6, 7, 9, 10, 17, 19, 25 y 26).
+// Tono jurídico (pedido por el dueño). Contenido y plazos según la Ley 787 (arts. 6, 7, 9, 10, 17, 19, 25 y 26).
 import Legal from "../layouts/Legal.astro";
 import { wa } from "../data.js";
 ---
-<Legal title="Cómo cuidamos tus datos | kodialabs" desc="Qué datos pide kodialabs cuando cotizas en la web, para qué los usa y cómo pedir que los borremos." h1="Cómo cuidamos tus datos" fecha="30 de diciembre de 2026">
-  <h2>Quién los guarda</h2>
-  <p>kodialabs, en Managua, Nicaragua. El responsable es Jarod López.</p>
-  <h2>Qué te pedimos</h2>
-  <p>Cuando cotizas en la web te pedimos tu nombre y tu WhatsApp: sin ellos no podemos enviarte la cotización. El correo y el nombre de tu negocio son opcionales. También guardamos tus respuestas y desde qué enlace llegaste (por ejemplo, Instagram).</p>
-  <h2>Para qué los usamos</h2>
-  <p>Solo para enviarte tu cotización, darte seguimiento y hacer tu proyecto si nos contratas. No los vendemos ni se los damos a otros para hacer publicidad. Si alguna vez te enviamos una promoción y no la quieres, dinos y no te mandamos más.</p>
-  <h2>Dónde y cuánto tiempo</h2>
-  <p>Los guardamos en una hoja privada de Google, así que pueden estar en servidores fuera de Nicaragua. Al enviar el formulario nos das permiso para guardarlos así. Cuando ya no hacen falta para tu cotización o tu proyecto, los borramos.</p>
-  <h2>Tus fotos y videos</h2>
-  <p>Solo los publicamos en nuestro portafolio o redes si nos das permiso. Si sale un menor de edad, el permiso lo da su mamá, su papá o su tutor. Puedes cambiar de idea y pedir que los quitemos.</p>
-  <h2>Estadísticas de la web</h2>
-  <p>Usamos Google Analytics para saber cuánta gente entra y qué páginas ve. Ahí no enviamos tu nombre, tu teléfono ni tu correo.</p>
-  <h2>Tus derechos</h2>
-  <p>Puedes pedirnos ver, corregir o borrar tus datos cuando quieras, y es gratis. Te los mostramos en un máximo de 10 días hábiles y los corregimos o borramos en un máximo de 5, como dice la Ley 787 de Nicaragua. <a href={wa("Hola kodialabs, quiero saber qué datos míos tienen")}>Escríbenos por WhatsApp</a>.</p>
-  <p>¿Buscas cómo trabajamos, los pagos o las cancelaciones? Está en los <a href="/terminos">Términos y condiciones</a>.</p>
+<Legal title="Política de privacidad | kodialabs" desc="Qué datos personales recopila kodialabs, con qué finalidad y cómo ejercer tus derechos conforme a la Ley 787 de Nicaragua." h1="Política de privacidad" fecha="30 de diciembre de 2026">
+  <p class="aviso"><strong>Aviso legal.</strong> La presente Política se fundamenta en las leyes de la República de Nicaragua, en particular la Ley N.º 787, Ley de Protección de Datos Personales, y su Reglamento.</p>
+
+  <h2>Responsable de los datos</h2>
+  <ul>
+    <li>El responsable del tratamiento de los datos es kodialabs, agencia establecida en Managua, Nicaragua, y dirigida por Jarod López.</li>
+  </ul>
+
+  <h2>Datos que se recopilan</h2>
+  <ul>
+    <li>Al solicitar una cotización en el sitio web se requieren el nombre y el número de WhatsApp. Sin ellos no es posible remitir la cotización.</li>
+    <li>El correo electrónico y el nombre del negocio son facultativos.</li>
+    <li>También se registran las respuestas del formulario y el enlace de procedencia (por ejemplo, Instagram).</li>
+  </ul>
+
+  <h2>Finalidad</h2>
+  <ul>
+    <li>Los datos se utilizarán exclusivamente para remitir la cotización, darle seguimiento y ejecutar el servicio contratado.</li>
+    <li>kodialabs no vende los datos ni los cede a terceros con fines publicitarios.</li>
+    <li>Si el titular recibe promociones, podrá solicitar en cualquier momento y sin costo que no se le envíen más.</li>
+  </ul>
+
+  <h2>Almacenamiento y conservación</h2>
+  <ul>
+    <li>Los datos se almacenan en una hoja de cálculo privada de Google, por lo que pueden alojarse en servidores fuera de Nicaragua.</li>
+    <li>Al enviar el formulario, el titular otorga su consentimiento para dicho almacenamiento. Podrá revocarlo cuando lo estime conveniente.</li>
+    <li>Los datos se eliminarán cuando dejen de ser necesarios para la finalidad indicada.</li>
+  </ul>
+
+  <h2>Fotografías y videos</h2>
+  <ul>
+    <li>Las imágenes de los clientes se publicarán en el portafolio o en redes sociales únicamente con su consentimiento previo, el cual podrá revocarse.</li>
+    <li>Cuando se trate de menores de edad, el consentimiento deberá otorgarlo su madre, padre o tutor.</li>
+  </ul>
+
+  <h2>Estadísticas del sitio</h2>
+  <ul>
+    <li>El sitio utiliza Google Analytics para medir las visitas y las páginas consultadas. No se envían a esa herramienta el nombre, el teléfono ni el correo del titular.</li>
+  </ul>
+
+  <h2>Derechos del titular</h2>
+  <ul>
+    <li>El titular podrá solicitar de forma gratuita el acceso, la rectificación, la modificación o la cancelación de sus datos <a href={wa("Hola kodialabs, deseo ejercer mis derechos sobre mis datos personales.\nNombre: \nSolicitud: ")}>por WhatsApp</a>.</li>
+    <li>kodialabs informará sobre los datos en un plazo máximo de <strong>diez (10) días hábiles</strong> y los rectificará o cancelará en un plazo máximo de <strong>cinco (5) días hábiles</strong>, conforme a los artículos 17 y 19 de la Ley N.º 787.</li>
+    <li>Las condiciones de contratación constan en los <a href="/terminos">Términos y condiciones</a>.</li>
+  </ul>
 </Legal>

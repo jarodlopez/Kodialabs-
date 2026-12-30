@@ -1,73 +1,79 @@
 ---
-// Términos y condiciones. Regla: aquí solo va lo que el sitio ya promete (data.js, preguntas frecuentes, PDF) o lo que pide la ley. Nada de plazos o políticas inventadas.
-// Ley 842 (consumidores): arts. 6, 8, 9, 10, 37, 78, 81, 82 y 100, y su reglamento, arts. 40, 41 y 51. Ley 312 (derecho de autor): arts. 13, 22, 46 y 49. Ley 787 (datos): arts. 6, 17 y 19.
-// Cancelación: la mitad del anticipo es decisión del dueño; el art. 37 anula quedarse con todo.
+// Términos y condiciones, en tono jurídico (pedido por el dueño). Regla: aquí solo va lo que el sitio ya promete (data.js, preguntas frecuentes, PDF) o lo que pide la ley. Nada de plazos o políticas inventadas.
+// Artículos citados, leídos en el texto oficial: Ley 842 arts. 6, 9, 10, 37, 78, 81, 82 y 100; Reglamento (Decreto 36-2013) arts. 41 y 51; Ley 312 arts. 13, 22, 46 y 49; Ley 787 arts. 6, 17 y 19.
+// Cancelación: la mitad del anticipo es decisión del dueño; el art. 37 deja sin efecto quedarse con todo.
 import Legal from "../layouts/Legal.astro";
 import { wa, RUSH, EARLY } from "../data.js";
 const pct = (n) => Math.round(n * 100) + "%";
 ---
-<Legal title="Términos y condiciones | kodialabs" desc="Cómo trabajamos en kodialabs: precio, anticipo, cancelaciones, entregas, uso de fotos, páginas web y reclamos." h1="Términos y condiciones" fecha="30 de diciembre de 2026">
-  <p>Al aceptar tu cotización y pagar el anticipo, aceptas estos términos.</p>
+<Legal title="Términos y condiciones | kodialabs" desc="Términos y condiciones de kodialabs conforme a las leyes de Nicaragua: precio, anticipo, cancelación, entrega, derechos de autor y reclamos." h1="Términos y condiciones" fecha="30 de diciembre de 2026">
+  <p class="aviso"><strong>Aviso legal.</strong> Los presentes Términos y Condiciones se fundamentan en las leyes de la República de Nicaragua, en particular la Ley N.º 842, Ley de Protección de los Derechos de las Personas Consumidoras y Usuarias; la Ley N.º 312, Ley de Derecho de Autor y Derechos Conexos; la Ley N.º 787, Ley de Protección de Datos Personales; y los reglamentos aplicables. Ninguna de sus cláusulas implica renuncia a los derechos que dichas leyes reconocen.</p>
 
-  <h2>1. Cotización y precio</h2>
+  <h2>Objeto y aceptación</h2>
   <ul>
-    <li>La cotización es gratis y vale por <strong>7 días</strong>.</li>
-    <li>El precio, lo que incluye y la fecha de entrega quedan por escrito antes de empezar.</li>
-    <li>El precio incluye impuestos. No cobramos nada que no esté en tu cotización.</li>
-    <li>Sesiones en menos de 2 semanas: se suma {pct(RUSH.pct)} (mínimo ${RUSH.min}). Reservas anticipadas: {pct(EARLY.pct)} de descuento en paquetes desde ${EARLY.minPrice}.</li>
-    <li>El transporte fuera de Managua se cotiza aparte.</li>
+    <li>Los presentes Términos regulan la contratación de los servicios de fotografía, video, páginas web y sistemas que presta kodialabs, agencia creativa establecida en Managua, Nicaragua, y dirigida por Jarod López, a la persona natural o jurídica que los contrata (en adelante, «el Cliente»).</li>
+    <li>El Cliente acepta estos Términos al aprobar por escrito su cotización, incluso por WhatsApp, y efectuar el pago del anticipo.</li>
+    <li>Previo al pago, kodialabs facilitará al Cliente por escrito su nombre completo, domicilio y medios de contacto, conforme a los artículos 78 y 82 de la Ley N.º 842.</li>
   </ul>
 
-  <h2>2. Reserva y pagos</h2>
+  <h2>Cotización y precio</h2>
   <ul>
-    <li>Reservas con el <strong>50% de anticipo</strong>.</li>
-    <li>En fotos y video pagas el resto el día de la sesión. En páginas web queda escrito en tu cotización.</li>
-    <li>Puedes pagar en dólares o en córdobas, al tipo de cambio oficial del día.</li>
-    <li>Te damos comprobante de cada pago.</li>
+    <li>La cotización es gratuita y tendrá una vigencia de <strong>siete (7) días</strong>.</li>
+    <li>El precio, el alcance del servicio y la fecha de entrega se harán constar por escrito antes de iniciar.</li>
+    <li>El precio cotizado incluye los impuestos correspondientes. No se exigirán cargos que no consten en la cotización, conforme al artículo 10 de la Ley N.º 842.</li>
+    <li>Las sesiones solicitadas con menos de dos (2) semanas de antelación tendrán un recargo del {pct(RUSH.pct)}, con un mínimo de ${RUSH.min}. Las reservas anticipadas tendrán un descuento del {pct(EARLY.pct)} en paquetes a partir de ${EARLY.minPrice}.</li>
+    <li>El transporte fuera de Managua se cotizará por separado.</li>
   </ul>
 
-  <h2>3. Cancelaciones</h2>
+  <h2>Reserva y forma de pago</h2>
   <ul>
-    <li><strong>Si cancelas tu sesión de fotos o video</strong>, o no llegas, nos quedamos con la mitad del anticipo, porque apartamos esa fecha solo para ti. Te devolvemos la otra mitad.</li>
-    <li><strong>Si cancelas tu página web</strong>, te devolvemos lo que pagaste menos el trabajo que ya esté hecho.</li>
-    <li><strong>Si cancelamos nosotros</strong>, te devolvemos todo lo que pagaste.</li>
-    <li>Si quieres cambiar la fecha en vez de cancelar, escríbenos y acordamos otra.</li>
+    <li>La reserva se formalizará con el pago de un anticipo equivalente al <strong>cincuenta por ciento (50%)</strong> del precio.</li>
+    <li>En servicios de fotografía y video, el saldo se pagará el día de la sesión. En páginas web y sistemas, la forma de pago del saldo se establecerá en la cotización.</li>
+    <li>El pago podrá efectuarse en dólares o en córdobas, al tipo de cambio oficial del día publicado por el Banco Central de Nicaragua.</li>
+    <li>kodialabs emitirá comprobante de cada pago recibido, conforme al artículo 9 de la Ley N.º 842.</li>
   </ul>
 
-  <h2>4. Entregas</h2>
+  <h2>Cancelación</h2>
   <ul>
-    <li>Entregamos en la fecha acordada por escrito.</li>
-    <li>Tu paquete dice cuántas rondas de cambios incluye. Las demás se cotizan aparte.</li>
-    <li>Si algo no es lo que acordamos o tiene una falla, lo corregimos sin costo. Si no se puede, te devolvemos el dinero de esa parte.</li>
-    <li>Si contrataste a distancia y lo que recibes no es lo ofrecido, tienes 5 días hábiles desde que lo recibes para echarte atrás.</li>
+    <li><strong>Sesiones de fotografía y video.</strong> Si el Cliente cancela la sesión o no se presenta a ella, kodialabs retendrá la mitad del anticipo en concepto de compensación por la reserva exclusiva de la fecha, y reembolsará la otra mitad.</li>
+    <li><strong>Páginas web y sistemas.</strong> Si el Cliente cancela el proyecto, kodialabs reembolsará las sumas recibidas, previa deducción del valor del trabajo ya realizado.</li>
+    <li><strong>Cancelación por parte de kodialabs.</strong> Si kodialabs cancela el servicio, reembolsará al Cliente la totalidad de las sumas recibidas.</li>
+    <li>El Cliente podrá solicitar el cambio de fecha en lugar de la cancelación. La nueva fecha se fijará de común acuerdo y por escrito.</li>
   </ul>
 
-  <h2>5. Fotos y videos</h2>
+  <h2>Entrega, corrección y retracto</h2>
   <ul>
-    <li>Los paquetes para empresas incluyen permiso de uso comercial para tus redes y tu página web.</li>
-    <li>Las fotos y videos son obra de kodialabs. Cualquier otro uso comercial se acuerda por escrito.</li>
-    <li>Solo publicamos tus fotos en nuestro portafolio o redes si nos das permiso. Si sale un menor de edad, el permiso lo da su mamá, su papá o su tutor.</li>
+    <li>kodialabs entregará el servicio en la fecha acordada por escrito.</li>
+    <li>El Cliente tendrá derecho a las rondas de cambios que incluya su paquete. Las adicionales se cotizarán por separado.</li>
+    <li>Si el servicio no se ajusta a lo acordado o presenta defectos, kodialabs lo corregirá o lo ejecutará nuevamente sin costo. De no ser posible, reembolsará la cantidad que corresponda, conforme al artículo 6 de la Ley N.º 842.</li>
+    <li>En las contrataciones a distancia, si el servicio recibido no es conforme a lo ofrecido o presenta defectos, el Cliente podrá ejercer su derecho de retracto dentro de los cinco (5) días hábiles siguientes a su recepción, conforme al artículo 81 de la Ley N.º 842 y al artículo 41 de su Reglamento.</li>
   </ul>
 
-  <h2>6. Páginas web</h2>
+  <h2>Derechos de autor y uso de imagen</h2>
   <ul>
-    <li>Es un solo pago, sin mensualidades. El mantenimiento es opcional.</li>
-    <li>El dominio (tu dirección en internet) va aparte y queda a tu nombre. Las licencias también van aparte.</li>
-    <li>La Página de presentación incluye 1 año de hosting, el espacio donde vive tu página. En los demás proyectos queda escrito en tu cotización.</li>
-    <li>No prometemos una cantidad de visitas ni de ventas.</li>
+    <li>Las fotografías y videos son obras protegidas por la Ley N.º 312, cuya autoría corresponde a kodialabs.</li>
+    <li>Los paquetes para empresas incluyen autorización de uso comercial en las redes sociales y la página web del Cliente. Cualquier otro uso comercial deberá pactarse por escrito.</li>
+    <li>kodialabs publicará imágenes del Cliente en su portafolio o redes sociales únicamente con su consentimiento previo, el cual podrá revocarse. Cuando se trate de menores de edad, el consentimiento deberá otorgarlo su madre, padre o tutor.</li>
   </ul>
 
-  <h2>7. Reclamos</h2>
+  <h2>Páginas web y sistemas</h2>
   <ul>
-    <li><a href={wa("Hola kodialabs, quiero poner un reclamo. Mi nombre es: \nMi número de orden o fecha del servicio es: \nLo que pasó: ")}>Escríbenos por WhatsApp</a> dentro de los 30 días hábiles después de recibir el servicio. Te damos un comprobante del reclamo.</li>
-    <li>Te respondemos en un máximo de <strong>10 días hábiles</strong>.</li>
-    <li>Si no quedas conforme, puedes acudir a la DIPRODEC, la oficina que protege a los consumidores.</li>
+    <li>El precio se paga una sola vez y no genera mensualidades. El mantenimiento es opcional y se contrata por separado.</li>
+    <li>El dominio (dirección en internet) y las licencias no están incluidos en el precio. El dominio se registrará a nombre del Cliente.</li>
+    <li>La Página de presentación incluye un (1) año de alojamiento web (hosting). En los demás proyectos, el alojamiento se establecerá en la cotización.</li>
+    <li>kodialabs no garantiza una cantidad determinada de visitas ni de ventas.</li>
   </ul>
 
-  <h2>8. Quiénes somos y qué leyes aplican</h2>
+  <h2>Reclamos</h2>
   <ul>
-    <li>kodialabs es una agencia creativa en Managua, Nicaragua, dirigida por Jarod López. Antes de que pagues te damos por escrito nuestro nombre completo y dirección.</li>
-    <li>Aplican las leyes de Nicaragua: Ley 842 (consumidores), Ley 312 (derecho de autor) y Ley 787 (datos personales). Estos términos no te quitan ningún derecho que te den esas leyes.</li>
-    <li>Cómo guardamos tu información está en <a href="/privacidad">Cómo cuidamos tus datos</a>.</li>
+    <li>El Cliente podrá presentar su reclamo <a href={wa("Hola kodialabs, deseo presentar un reclamo.\nNombre: \nNúmero de orden o fecha del servicio: \nMotivo: ")}>por WhatsApp</a> dentro de los treinta (30) días hábiles siguientes a la recepción del servicio o de la factura. kodialabs le remitirá el comprobante respectivo.</li>
+    <li>kodialabs resolverá el reclamo en un plazo máximo de <strong>diez (10) días hábiles</strong>.</li>
+    <li>De no estar conforme, o de no recibir respuesta en dicho plazo, el Cliente podrá acudir a la DIPRODEC, autoridad de protección al consumidor, dentro de los treinta (30) días hábiles siguientes, conforme al artículo 100 de la Ley N.º 842.</li>
+  </ul>
+
+  <h2>Datos personales y legislación aplicable</h2>
+  <ul>
+    <li>El tratamiento de los datos personales del Cliente se rige por la Ley N.º 787 y por nuestra <a href="/privacidad">Política de privacidad</a>.</li>
+    <li>Estos Términos se interpretarán y aplicarán conforme a las leyes de la República de Nicaragua. En caso de contradicción, prevalecerá lo dispuesto en la ley.</li>
   </ul>
 </Legal>
