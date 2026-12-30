@@ -1,26 +1,57 @@
 ---
-// Términos y condiciones, en tono jurídico (pedido por el dueño). Regla: aquí solo va lo que el sitio ya promete (data.js, preguntas frecuentes, PDF) o lo que pide la ley. Nada de plazos o políticas inventadas.
-// Artículos citados, leídos en el texto oficial: Ley 842 arts. 6, 7, 8, 9, 10, 37, 81 y 100; Reglamento (Decreto 36-2013) arts. 41 y 51; Ley 312 arts. 13, 22, 46 y 49; Ley 787 arts. 6, 17 y 19.
-// Cancelación: retener la mitad del anticipo es decisión del dueño; el art. 37 deja sin efecto quedarse con todo. La tabla cita la cláusula 7 (Entrega y corrección): si cambia el orden, corrígela.
+// Términos y condiciones, en tono jurídico y redactados desde los derechos y responsabilidades de kodialabs (pedido por el dueño: no remitir al cliente a DIPRODEC ni a otra entidad).
+// Artículos en que se apoya, leídos en el texto oficial: Ley 842 arts. 6 a 10, 37, 81, 82 y 100; Ley 312 arts. 13, 22, 46 y 49; Ley 787 arts. 6, 17 y 19.
+// Precios, recargos y pagos deben coincidir con data.js, las preguntas frecuentes y el PDF. Retener la mitad del anticipo es decisión del dueño.
 // No agregar: límites de responsabilidad por fallas propias, silencio como aceptación, arbitraje obligatorio ni «sin devolución» general (nulos según el art. 37).
 import Legal from "../layouts/Legal.astro";
 import { wa, RUSH, EARLY } from "../data.js";
 const pct = (n) => Math.round(n * 100) + "%";
 ---
-<Legal title="Términos y condiciones | kodialabs" desc="Términos y condiciones de kodialabs conforme a las leyes de Nicaragua: precio, anticipo, cancelación, entrega, derechos de autor y reclamos." h1="Términos y condiciones" fecha="30 de diciembre de 2026">
+<Legal title="Términos y condiciones | kodialabs" desc="Términos y condiciones de kodialabs conforme a las leyes de Nicaragua: derechos, responsabilidades, pagos, cancelación y derechos de autor." h1="Términos y condiciones" fecha="30 de diciembre de 2026">
   <p class="aviso"><strong>Aviso legal.</strong> Los presentes Términos y Condiciones se fundamentan en las leyes de la República de Nicaragua, en particular la Ley N.º 842, Ley de Protección de los Derechos de las Personas Consumidoras y Usuarias; la Ley N.º 312, Ley de Derecho de Autor y Derechos Conexos; la Ley N.º 787, Ley de Protección de Datos Personales; y los reglamentos aplicables.</p>
 
   <h2>Objeto y aceptación</h2>
   <ul>
-    <li>Los presentes Términos regulan la contratación de los servicios de fotografía, video, páginas web y sistemas que presta kodialabs, agencia creativa establecida en Managua, Nicaragua, y dirigida por Jarod López, a la persona natural o jurídica que los contrata (en adelante, «el Cliente»).</li>
-    <li>El Cliente acepta estos Términos al aprobar por escrito su cotización, incluso por WhatsApp, y efectuar el pago del anticipo.</li>
+    <li>Los presentes Términos regulan los servicios de fotografía, video, páginas web y sistemas que presta kodialabs, agencia creativa establecida en Managua, Nicaragua, y dirigida por Jarod López, a la persona natural o jurídica que los contrata (en adelante, «el Cliente»).</li>
+    <li>La aprobación escrita de la cotización, incluso por WhatsApp, y el pago del anticipo constituyen la aceptación de estos Términos.</li>
+  </ul>
+
+  <h2>Derechos de kodialabs</h2>
+  <ul>
+    <li><strong>Exigir el cumplimiento.</strong> kodialabs podrá exigir al Cliente el cumplimiento de lo contratado y reclamar por las vías legales las sumas adeudadas, conforme al artículo 8 de la Ley N.º 842.</li>
+    <li><strong>Retener la entrega.</strong> Podrá retener las fotografías, los videos, la publicación de la página web y los accesos hasta recibir el pago total.</li>
+    <li><strong>Suspender el servicio.</strong> Podrá suspenderlo mientras el Cliente no pague, no entregue lo necesario o no responda, y fijar una nueva fecha de entrega según su disponibilidad.</li>
+    <li><strong>Rescindir el contrato.</strong> Podrá rescindirlo si el Cliente incumple lo pactado, conforme al artículo 8 de la Ley N.º 842, y retener los montos previstos en la cláusula 7.</li>
+    <li><strong>Cobrar lo adicional.</strong> Todo servicio, cambio o material no descrito en la cotización se cobrará por separado, previa aprobación del Cliente.</li>
+    <li><strong>Criterio creativo.</strong> Las preferencias de gusto o estilo sobre un trabajo que cumple lo acordado no constituyen defecto ni dan lugar a reembolso.</li>
+    <li><strong>Material y archivos.</strong> El material sin editar no forma parte de la entrega, salvo pacto escrito. kodialabs no está obligada a conservar los archivos después de la entrega.</li>
+  </ul>
+
+  <h2>Responsabilidades de kodialabs</h2>
+  <ul>
+    <li>Prestar el servicio descrito en la cotización y entregarlo en la fecha acordada por escrito, siempre que el Cliente haya cumplido sus obligaciones.</li>
+    <li>Realizar las rondas de cambios que incluya el paquete contratado.</li>
+    <li>Corregir sin costo el servicio que no se ajuste a lo acordado o presente defectos. De no ser posible, reembolsar la cantidad que corresponda. En contrataciones a distancia, el retracto por estas mismas causas podrá ejercerse dentro de los cinco (5) días hábiles siguientes a la recepción.</li>
+    <li>Reembolsar la totalidad de lo pagado si cancela o no presta el servicio.</li>
+    <li>Resolver en un máximo de <strong>diez (10) días hábiles</strong> los reclamos que reciba por escrito, <a href={wa("Hola kodialabs, deseo presentar un reclamo.\nNombre: \nNúmero de orden o fecha del servicio: \nMotivo: ")}>por WhatsApp</a>, dentro de los treinta (30) días hábiles siguientes a la recepción del servicio.</li>
+    <li>kodialabs no responde por fallas causadas por servicios de terceros, por modificaciones que realicen el Cliente u otras personas después de la entrega, ni por caso fortuito o fuerza mayor.</li>
+  </ul>
+
+  <h2>Obligaciones del Cliente</h2>
+  <ul>
+    <li>Pagar en el tiempo, modo y condiciones convenidos, conforme al artículo 7 de la Ley N.º 842.</li>
+    <li>Entregar a tiempo la información, los contenidos, los accesos y las aprobaciones que el servicio requiera. Todo atraso del Cliente prorrogará la fecha de entrega por el mismo tiempo.</li>
+    <li>Presentarse puntualmente a la sesión. El tiempo de retraso se descontará del tiempo contratado.</li>
+    <li>Contar con los derechos o permisos sobre los textos, logotipos, fotografías y demás materiales que entregue, y responder por los reclamos de terceros que su uso origine.</li>
+    <li>Obtener los permisos del lugar que elija para la sesión y el consentimiento de las personas que participen por invitación suya.</li>
+    <li>Descargar y respaldar sus archivos al recibirlos.</li>
+    <li>Mantener un trato respetuoso con el equipo de kodialabs.</li>
   </ul>
 
   <h2>Cotización y precio</h2>
   <ul>
     <li>La cotización es gratuita y tendrá una vigencia de <strong>siete (7) días</strong>.</li>
-    <li>El precio, el alcance del servicio y la fecha de entrega se harán constar por escrito antes de iniciar.</li>
-    <li>El precio cotizado incluye los impuestos correspondientes y cubre únicamente lo descrito en la cotización. Todo servicio, cambio o material adicional se cobrará por separado, previa aprobación del Cliente.</li>
+    <li>El precio, el alcance del servicio y la fecha de entrega se harán constar por escrito antes de iniciar. El precio incluye los impuestos correspondientes.</li>
     <li>Las sesiones solicitadas con menos de dos (2) semanas de antelación tendrán un recargo del {pct(RUSH.pct)}, con un mínimo de ${RUSH.min}. Las reservas anticipadas tendrán un descuento del {pct(EARLY.pct)} en paquetes a partir de ${EARLY.minPrice}.</li>
     <li>El transporte fuera de Managua se cotizará por separado.</li>
   </ul>
@@ -32,65 +63,29 @@ const pct = (n) => Math.round(n * 100) + "%";
     <li>El pago podrá efectuarse en dólares o en córdobas, al tipo de cambio oficial del día publicado por el Banco Central de Nicaragua.</li>
   </ul>
 
-  <h2>Obligaciones del Cliente</h2>
-  <ul>
-    <li>Pagar en el tiempo, modo y condiciones convenidos, y cumplir los compromisos asumidos, conforme al artículo 7 de la Ley N.º 842.</li>
-    <li>Entregar a tiempo la información, los contenidos, los accesos y las aprobaciones que el servicio requiera. Todo atraso del Cliente prorrogará la fecha de entrega por el mismo tiempo.</li>
-    <li>Presentarse puntualmente a la sesión. El tiempo de retraso del Cliente se descontará del tiempo contratado.</li>
-    <li>Contar con los derechos o permisos sobre los textos, logotipos, fotografías y demás materiales que entregue, y responder por los reclamos de terceros que su uso origine.</li>
-    <li>Obtener los permisos del lugar que elija para la sesión y el consentimiento de las personas que participen por invitación suya.</li>
-    <li>Mantener un trato respetuoso con el equipo de kodialabs.</li>
-  </ul>
-
-  <h2>Derechos de kodialabs</h2>
-  <ul>
-    <li><strong>Retener la entrega.</strong> kodialabs podrá retener las fotografías, los videos, la publicación de la página web y los accesos hasta recibir el pago total.</li>
-    <li><strong>Suspender el trabajo.</strong> Podrá suspenderlo mientras el Cliente no pague, no entregue lo necesario o no responda, y fijar una nueva fecha de entrega según su disponibilidad.</li>
-    <li><strong>Rescindir el contrato.</strong> Podrá rescindirlo si el Cliente incumple lo pactado, conforme al artículo 8 de la Ley N.º 842. En ese caso se aplicarán los montos previstos para la cancelación por parte del Cliente.</li>
-    <li><strong>Exigir el pago.</strong> Podrá reclamar por las vías legales las sumas adeudadas por trabajo realizado.</li>
-    <li><strong>Hechos ajenos.</strong> No responde por fallas causadas por servicios de terceros, por modificaciones que realicen el Cliente u otras personas después de la entrega, ni por caso fortuito o fuerza mayor.</li>
-  </ul>
-
-  <h2>Cancelación y reembolsos</h2>
+  <h2>Cancelación por parte del Cliente</h2>
   <ul>
     <li>Toda cancelación deberá comunicarse por escrito, incluso por WhatsApp.</li>
-    <li>El reembolso se determinará según el caso, conforme a la tabla siguiente:</li>
+    <li>kodialabs retendrá los montos siguientes y reembolsará el resto de lo pagado:</li>
   </ul>
   <table>
-    <thead><tr><th scope="col">Caso</th><th scope="col">Reembolso al Cliente</th></tr></thead>
+    <thead><tr><th scope="col">Caso</th><th scope="col">Monto que retiene kodialabs</th></tr></thead>
     <tbody>
       <tr><th colspan="2" scope="colgroup">Fotografía y video</th></tr>
-      <tr><td>El Cliente cancela antes de la sesión</td><td><strong>La mitad del anticipo.</strong> kodialabs retiene la otra mitad (25% del precio) como compensación por la reserva exclusiva de la fecha.</td></tr>
-      <tr><td>El Cliente no se presenta a la sesión</td><td><strong>La mitad del anticipo</strong>, en los mismos términos.</td></tr>
-      <tr><td>El Cliente cancela después de realizada la sesión</td><td><strong>Sin reembolso</strong>, por tratarse de un servicio ejecutado. kodialabs entrega el material acordado.</td></tr>
-      <tr><td>La sesión no puede realizarse por lluvia u otra causa de fuerza mayor</td><td>Se fija nueva fecha de común acuerdo y se conserva el anticipo. Si no hay acuerdo, <strong>100% de lo pagado.</strong></td></tr>
+      <tr><td>Cancela antes de la sesión o no se presenta</td><td><strong>La mitad del anticipo</strong> (25% del precio), como compensación por la reserva exclusiva de la fecha.</td></tr>
+      <tr><td>Cancela después de realizada la sesión</td><td><strong>La totalidad del precio</strong>, por tratarse de un servicio ejecutado.</td></tr>
+      <tr><td>La sesión no puede realizarse por lluvia u otra causa de fuerza mayor</td><td><strong>El anticipo</strong>, que se aplicará a la nueva fecha. Si no hay acuerdo sobre la fecha, se reembolsará.</td></tr>
     </tbody>
     <tbody>
       <tr><th colspan="2" scope="colgroup">Páginas web y sistemas</th></tr>
-      <tr><td>El Cliente cancela antes de iniciado el trabajo</td><td><strong>100% de lo pagado</strong>, menos el dominio y las licencias ya adquiridos a su nombre.</td></tr>
-      <tr><td>El Cliente cancela con el trabajo iniciado</td><td><strong>Lo pagado menos el avance realizado</strong> (precio total multiplicado por el porcentaje de avance), y menos el dominio y las licencias ya adquiridos. Si el avance supera lo pagado, no hay reembolso. kodialabs entrega el detalle por escrito.</td></tr>
-      <tr><td>El Cliente cancela después de la entrega</td><td><strong>Sin reembolso</strong>, por tratarse de un servicio ejecutado.</td></tr>
-      <tr><td>El Cliente cancela el mantenimiento mensual</td><td>Puede hacerlo en cualquier momento y sin penalidad. Se reembolsan <strong>los meses pagados que no hayan iniciado.</strong></td></tr>
-    </tbody>
-    <tbody>
-      <tr><th colspan="2" scope="colgroup">En todos los servicios</th></tr>
-      <tr><td>kodialabs rescinde por incumplimiento del Cliente</td><td>Los mismos montos que si cancelara el Cliente.</td></tr>
-      <tr><td>kodialabs cancela o no presta el servicio</td><td><strong>100% de lo pagado</strong>, de forma inmediata, conforme al artículo 9 de la Ley N.º 842.</td></tr>
-      <tr><td>El servicio no es conforme a lo ofrecido o presenta defectos</td><td>Se aplican la corrección, el reembolso y el retracto previstos en la cláusula 7.</td></tr>
+      <tr><td>Cancela antes de iniciado el trabajo</td><td><strong>El dominio y las licencias</strong> ya adquiridos a su nombre.</td></tr>
+      <tr><td>Cancela con el trabajo iniciado</td><td><strong>El valor del avance realizado</strong> (precio total multiplicado por el porcentaje de avance), más el dominio y las licencias ya adquiridos.</td></tr>
+      <tr><td>Cancela después de la entrega</td><td><strong>La totalidad del precio</strong>, por tratarse de un servicio ejecutado.</td></tr>
+      <tr><td>Cancela el mantenimiento mensual</td><td><strong>Los meses ya iniciados.</strong> Podrá cancelarse en cualquier momento.</td></tr>
     </tbody>
   </table>
   <ul>
     <li>El Cliente podrá solicitar el cambio de fecha en lugar de la cancelación. La nueva fecha estará sujeta a la disponibilidad de kodialabs y se acordará por escrito, conservándose el anticipo. De no haber acuerdo, se considerará cancelación por parte del Cliente.</li>
-  </ul>
-
-  <h2>Entrega y corrección</h2>
-  <ul>
-    <li>kodialabs entregará el servicio en la fecha acordada por escrito, siempre que el Cliente haya cumplido sus obligaciones.</li>
-    <li>El Cliente tendrá derecho a las rondas de cambios que incluya su paquete. Las adicionales se cotizarán por separado.</li>
-    <li>Las preferencias de gusto o estilo sobre un trabajo que cumple lo acordado no constituyen defecto ni dan lugar a reembolso.</li>
-    <li>Si el servicio no se ajusta a lo acordado o presenta defectos, kodialabs lo corregirá sin costo y, de no ser posible, reembolsará la cantidad que corresponda. En las contrataciones a distancia, el Cliente podrá ejercer por esas mismas causas su derecho de retracto dentro de los cinco (5) días hábiles siguientes a la recepción, conforme al artículo 81 de la Ley N.º 842.</li>
-    <li>El material sin editar no forma parte de la entrega, salvo pacto escrito.</li>
-    <li>El Cliente deberá descargar y respaldar sus archivos al recibirlos. kodialabs no está obligada a conservarlos después de la entrega.</li>
   </ul>
 
   <h2>Derechos de autor y uso de imagen</h2>
@@ -98,7 +93,7 @@ const pct = (n) => Math.round(n * 100) + "%";
     <li>Las fotografías y videos son obras protegidas por la Ley N.º 312, cuya autoría corresponde a kodialabs. La autorización de uso se otorga con el pago total.</li>
     <li>Los paquetes para empresas incluyen autorización de uso comercial en las redes sociales y la página web del Cliente. Cualquier otro uso comercial deberá pactarse por escrito.</li>
     <li>El Cliente no podrá vender, ceder ni autorizar a terceros el uso de las obras sin permiso escrito de kodialabs.</li>
-    <li>kodialabs publicará imágenes del Cliente en su portafolio o redes sociales únicamente con su consentimiento previo, el cual podrá revocarse. Cuando se trate de menores de edad, el consentimiento deberá otorgarlo su madre, padre o tutor.</li>
+    <li>kodialabs podrá publicar las imágenes en su portafolio y redes sociales con el consentimiento previo del Cliente. Cuando se trate de menores de edad, lo otorgará su madre, padre o tutor.</li>
   </ul>
 
   <h2>Páginas web y sistemas</h2>
@@ -109,15 +104,9 @@ const pct = (n) => Math.round(n * 100) + "%";
     <li>kodialabs no garantiza una cantidad determinada de visitas ni de ventas.</li>
   </ul>
 
-  <h2>Reclamos</h2>
-  <ul>
-    <li>Todo reclamo deberá presentarse primero a kodialabs, por escrito y <a href={wa("Hola kodialabs, deseo presentar un reclamo.\nNombre: \nNúmero de orden o fecha del servicio: \nMotivo: ")}>por WhatsApp</a>, dentro de los treinta (30) días hábiles siguientes a la recepción del servicio o de la factura.</li>
-    <li>kodialabs remitirá el comprobante respectivo y resolverá en un plazo máximo de <strong>diez (10) días hábiles</strong>. Agotada esta etapa, el Cliente podrá acudir a la DIPRODEC, conforme al artículo 100 de la Ley N.º 842.</li>
-  </ul>
-
   <h2>Datos personales y legislación aplicable</h2>
   <ul>
-    <li>El tratamiento de los datos personales del Cliente se rige por la Ley N.º 787 y por nuestra <a href="/privacidad">Política de privacidad</a>.</li>
+    <li>Los datos personales se tratarán conforme a la Ley N.º 787 y a la <a href="/privacidad">Política de privacidad</a>.</li>
     <li>Estos Términos se interpretarán y aplicarán conforme a las leyes de la República de Nicaragua. En caso de contradicción, prevalecerá lo dispuesto en la ley.</li>
   </ul>
 </Legal>
