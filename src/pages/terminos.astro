@@ -1,92 +1,73 @@
 ---
-// Términos y condiciones. Base legal (Nicaragua): Ley 842 (consumidores) arts. 6, 9, 10, 37, 78, 81, 82 y 100, y su reglamento (Decreto 36-2013) arts. 40, 41, 51 y 52;
-// Ley 312 (derecho de autor) arts. 13, 22, 46, 47 y 49; Ley 787 (datos personales). Ojo: el art. 37 anula cláusulas como «el anticipo no se devuelve».
-// Las condiciones de pago, plazos y recargos deben coincidir con data.js, las preguntas frecuentes y el PDF del quiz.
+// Términos y condiciones. Regla: aquí solo va lo que el sitio ya promete (data.js, preguntas frecuentes, PDF) o lo que pide la ley. Nada de plazos o políticas inventadas.
+// Ley 842 (consumidores): arts. 6, 8, 9, 10, 37, 78, 81, 82 y 100, y su reglamento, arts. 40, 41 y 51. Ley 312 (derecho de autor): arts. 13, 22, 46 y 49. Ley 787 (datos): arts. 6, 17 y 19.
+// Cancelación: la mitad del anticipo es decisión del dueño; el art. 37 anula quedarse con todo.
 import Legal from "../layouts/Legal.astro";
 import { wa, RUSH, EARLY } from "../data.js";
 const pct = (n) => Math.round(n * 100) + "%";
 ---
-<Legal title="Términos y condiciones | kodialabs" desc="Cómo trabajamos en kodialabs: cotización, anticipo, cambios de fecha, cancelaciones, entregas, uso de fotos, páginas web y reclamos." h1="Términos y condiciones" fecha="30 de diciembre de 2026">
-  <p>Aquí te contamos cómo trabajamos, en palabras sencillas. Cuando aceptas tu cotización y pagas el anticipo, aceptas estos términos. Nada de lo que dice aquí te quita los derechos que te dan las leyes de Nicaragua.</p>
+<Legal title="Términos y condiciones | kodialabs" desc="Cómo trabajamos en kodialabs: precio, anticipo, cancelaciones, entregas, uso de fotos, páginas web y reclamos." h1="Términos y condiciones" fecha="30 de diciembre de 2026">
+  <p>Al aceptar tu cotización y pagar el anticipo, aceptas estos términos.</p>
 
-  <h2>1. Quiénes somos</h2>
-  <p>kodialabs es una agencia creativa en Managua, Nicaragua, dirigida por Jarod López. Nos encuentras por <a href={wa("Hola kodialabs, tengo una pregunta sobre los términos")}>WhatsApp</a>. Antes de que pagues, te damos por escrito nuestro nombre completo y dirección.</p>
-
-  <h2>2. Tu cotización</h2>
+  <h2>1. Cotización y precio</h2>
   <ul>
-    <li>Es gratis, no te compromete a nada y vale por <strong>7 días</strong>.</li>
-    <li>Lo que acordemos por escrito (por WhatsApp también cuenta) dice qué incluye, cuánto cuesta y cuándo te lo entregamos. Si algo es distinto a lo que dice esta página, vale lo que acordamos contigo.</li>
-    <li>El precio que aceptas es el que pagas, con impuestos incluidos. No agregamos cobros que no estén escritos en tu cotización.</li>
-    <li>«Desde» quiere decir que es el precio inicial: el precio final te lo damos por escrito antes de empezar.</li>
-    <li>Si necesitas tu sesión en menos de 2 semanas, se suma {pct(RUSH.pct)} (mínimo ${RUSH.min}). Si reservas con bastante anticipación, te descontamos {pct(EARLY.pct)} en paquetes de ${EARLY.minPrice} o más. Siempre lo ves en tu cotización.</li>
+    <li>La cotización es gratis y vale por <strong>7 días</strong>.</li>
+    <li>El precio, lo que incluye y la fecha de entrega quedan por escrito antes de empezar.</li>
+    <li>El precio incluye impuestos. No cobramos nada que no esté en tu cotización.</li>
+    <li>Sesiones en menos de 2 semanas: se suma {pct(RUSH.pct)} (mínimo ${RUSH.min}). Reservas anticipadas: {pct(EARLY.pct)} de descuento en paquetes desde ${EARLY.minPrice}.</li>
     <li>El transporte fuera de Managua se cotiza aparte.</li>
   </ul>
 
-  <h2>3. Reserva y pagos</h2>
+  <h2>2. Reserva y pagos</h2>
   <ul>
-    <li>Reservas con un <strong>anticipo del 50%</strong>.</li>
-    <li>En fotos y video pagas el resto el día de la sesión. En páginas web, las fechas de pago quedan escritas en tu cotización.</li>
-    <li>Puedes pagar en córdobas, al tipo de cambio oficial del Banco Central de ese día, o en dólares.</li>
-    <li>Te damos un comprobante de cada pago.</li>
+    <li>Reservas con el <strong>50% de anticipo</strong>.</li>
+    <li>En fotos y video pagas el resto el día de la sesión. En páginas web queda escrito en tu cotización.</li>
+    <li>Puedes pagar en dólares o en córdobas, al tipo de cambio oficial del día.</li>
+    <li>Te damos comprobante de cada pago.</li>
   </ul>
 
-  <h2>4. Si necesitas cambiar la fecha</h2>
+  <h2>3. Cancelaciones</h2>
   <ul>
-    <li>Avísanos con al menos <strong>48 horas</strong> y la movemos una vez sin costo.</li>
-    <li>Si avisas con menos tiempo, solo te cobramos lo que ya hayamos gastado para ese día, como un lugar alquilado.</li>
-    <li>Si llueve en una sesión al aire libre o pasa algo que nadie puede controlar, buscamos otra fecha sin costo.</li>
+    <li><strong>Si cancelas tu sesión de fotos o video</strong>, o no llegas, nos quedamos con la mitad del anticipo, porque apartamos esa fecha solo para ti. Te devolvemos la otra mitad.</li>
+    <li><strong>Si cancelas tu página web</strong>, te devolvemos lo que pagaste menos el trabajo que ya esté hecho.</li>
+    <li><strong>Si cancelamos nosotros</strong>, te devolvemos todo lo que pagaste.</li>
+    <li>Si quieres cambiar la fecha en vez de cancelar, escríbenos y acordamos otra.</li>
   </ul>
 
-  <h2>5. Si se cancela</h2>
+  <h2>4. Entregas</h2>
   <ul>
-    <li><strong>Si cancelamos nosotros</strong> o no cumplimos lo acordado, te devolvemos de inmediato todo lo que pagaste por lo que no recibiste. Si prefieres, te damos otra fecha.</li>
-    <li><strong>Si cancelas tú</strong>, te devolvemos lo que pagaste menos el trabajo hecho y los gastos de tu proyecto hasta ese día. Te mostramos el detalle.</li>
+    <li>Entregamos en la fecha acordada por escrito.</li>
+    <li>Tu paquete dice cuántas rondas de cambios incluye. Las demás se cotizan aparte.</li>
+    <li>Si algo no es lo que acordamos o tiene una falla, lo corregimos sin costo. Si no se puede, te devolvemos el dinero de esa parte.</li>
+    <li>Si contrataste a distancia y lo que recibes no es lo ofrecido, tienes 5 días hábiles desde que lo recibes para echarte atrás.</li>
   </ul>
 
-  <h2>6. Entregas y cambios</h2>
+  <h2>5. Fotos y videos</h2>
   <ul>
-    <li>La fecha de entrega queda escrita antes de empezar. En páginas web cuenta desde que tenemos tu anticipo y tu contenido: textos, fotos, logo y accesos.</li>
-    <li>Cada paquete dice cuántas rondas de cambios incluye. Si quieres más, te decimos el precio antes de hacerlas.</li>
-    <li>Si algo no es lo que acordamos o tiene una falla, lo corregimos o lo hacemos de nuevo sin costo. Si no se puede, te devolvemos lo que pagaste por esa parte.</li>
-    <li>Si contrataste a distancia y lo que recibiste no es lo ofrecido o tiene un defecto, la ley te da 5 días hábiles desde que lo recibes para echarte atrás. Solo tienes que escribirnos.</li>
-    <li>Descarga y guarda tus archivos cuando los recibas. Conservamos una copia por <strong>30 días</strong>.</li>
+    <li>Los paquetes para empresas incluyen permiso de uso comercial para tus redes y tu página web.</li>
+    <li>Las fotos y videos son obra de kodialabs. Cualquier otro uso comercial se acuerda por escrito.</li>
+    <li>Solo publicamos tus fotos en nuestro portafolio o redes si nos das permiso. Si sale un menor de edad, el permiso lo da su mamá, su papá o su tutor.</li>
   </ul>
 
-  <h2>7. Cómo puedes usar tus fotos y videos</h2>
+  <h2>6. Páginas web</h2>
   <ul>
-    <li>Somos los autores de las fotos y videos, y al terminar de pagar te damos permiso para usarlos en cualquier país y sin límite de tiempo.</li>
-    <li>En <strong>sesiones para personas</strong>, puedes usarlos para todo lo personal: imprimirlos, compartirlos y publicarlos en tus redes.</li>
-    <li>En <strong>paquetes para empresas</strong>, el permiso incluye uso comercial en tus redes y tu página web.</li>
-    <li>Si necesitas otro uso, como vendérselos a otra marca, lo acordamos por escrito.</li>
+    <li>Es un solo pago, sin mensualidades. El mantenimiento es opcional.</li>
+    <li>El dominio (tu dirección en internet) va aparte y queda a tu nombre. Las licencias también van aparte.</li>
+    <li>La Página de presentación incluye 1 año de hosting, el espacio donde vive tu página. En los demás proyectos queda escrito en tu cotización.</li>
+    <li>No prometemos una cantidad de visitas ni de ventas.</li>
   </ul>
 
-  <h2>8. Si queremos mostrar tu trabajo</h2>
+  <h2>7. Reclamos</h2>
   <ul>
-    <li>Solo publicamos tus fotos, tus videos o tu proyecto en nuestro portafolio y redes <strong>si nos das permiso</strong>. Puedes decir que no: el precio y el servicio son los mismos.</li>
-    <li>Si salen menores de edad, el permiso lo da por escrito su mamá, su papá o su tutor.</li>
-    <li>Si cambias de idea, avísanos y lo quitamos en un máximo de 5 días hábiles.</li>
+    <li><a href={wa("Hola kodialabs, quiero poner un reclamo. Mi nombre es: \nMi número de orden o fecha del servicio es: \nLo que pasó: ")}>Escríbenos por WhatsApp</a> dentro de los 30 días hábiles después de recibir el servicio. Te damos un comprobante del reclamo.</li>
+    <li>Te respondemos en un máximo de <strong>10 días hábiles</strong>.</li>
+    <li>Si no quedas conforme, puedes acudir a la DIPRODEC, la oficina que protege a los consumidores.</li>
   </ul>
 
-  <h2>9. Páginas web y sistemas</h2>
+  <h2>8. Quiénes somos y qué leyes aplican</h2>
   <ul>
-    <li>Es un <strong>pago único</strong>, sin mensualidades. El mantenimiento es opcional.</li>
-    <li>Al terminar de pagar, la página y su contenido son tuyos. Tu dominio (la dirección de tu página) se registra a tu nombre.</li>
-    <li>El dominio y las licencias se pagan aparte. Las herramientas de otras empresas que use tu página tienen sus propias condiciones.</li>
-    <li>La Página de presentación incluye un año de hosting, el servicio que la mantiene en línea. Antes de que venza te avisamos cuánto cuesta renovarlo.</li>
-    <li>Los textos, fotos y logos que nos mandes tienen que ser tuyos, o debes tener permiso para usarlos.</li>
-    <li>No prometemos cuántas visitas o ventas vas a tener.</li>
+    <li>kodialabs es una agencia creativa en Managua, Nicaragua, dirigida por Jarod López. Antes de que pagues te damos por escrito nuestro nombre completo y dirección.</li>
+    <li>Aplican las leyes de Nicaragua: Ley 842 (consumidores), Ley 312 (derecho de autor) y Ley 787 (datos personales). Estos términos no te quitan ningún derecho que te den esas leyes.</li>
+    <li>Cómo guardamos tu información está en <a href="/privacidad">Cómo cuidamos tus datos</a>.</li>
   </ul>
-
-  <h2>10. Si algo no te gustó</h2>
-  <ul>
-    <li><a href={wa("Hola kodialabs, quiero poner un reclamo. Mi nombre es: \nMi número de orden o fecha del servicio es: \nLo que pasó: ")}>Escríbenos tu reclamo por WhatsApp</a>. Te respondemos con un número de reclamo para que quede constancia.</li>
-    <li>Tienes 30 días hábiles desde que recibes el servicio o la factura. Nosotros te damos una solución en un máximo de <strong>10 días hábiles</strong>.</li>
-    <li>Si no quedas conforme, puedes acudir a la DIPRODEC, la oficina que protege a los consumidores en Nicaragua, dentro de los 30 días hábiles siguientes.</li>
-  </ul>
-
-  <h2>11. Tus datos</h2>
-  <p>Qué guardamos, para qué y cómo pedir que lo borremos está en <a href="/privacidad">Cómo cuidamos tus datos</a>.</p>
-
-  <h2>12. Leyes y cambios</h2>
-  <p>Estos términos siguen las leyes de Nicaragua, en especial la Ley 842 (consumidores), la Ley 312 (derecho de autor) y la Ley 787 (datos personales). Si los cambiamos, lo nuevo aplica solo a lo que contrates después.</p>
 </Legal>
