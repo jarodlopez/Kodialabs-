@@ -1,0 +1,28 @@
+---
+// Páginas de texto legal (/terminos y /privacidad): mismo ancho y estilo de lectura.
+import Base from "./Base.astro";
+const { title, desc, h1, fecha } = Astro.props;
+---
+<Base title={title} desc={desc} sticky={false}>
+  <section class="hero">
+    <div class="wrap legal">
+      <a class="back" href="/">← Inicio</a>
+      <h1>{h1}</h1>
+      <slot />
+      <p class="fecha">Última actualización: {fecha}.</p>
+    </div>
+  </section>
+</Base>
+<style is:global>
+  .legal{max-width:720px}
+  .legal h1{font-size:clamp(2.4rem,8vw,4rem)}
+  .legal h1+p{margin-top:20px}
+  .legal h2{font-size:1.4rem;letter-spacing:-.02em;line-height:1.2;margin:36px 0 10px}
+  .legal p,.legal li{color:var(--muted)}
+  .legal ul{margin:0;padding-left:1.1em}
+  .legal li{margin:8px 0}
+  .legal li::marker{color:var(--lime)}
+  .legal strong{color:var(--ink);font-weight:600}
+  .legal p a:not(.btn),.legal li a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--lime)}
+  .legal .fecha{margin-top:40px;font-size:.9rem}
+</style>

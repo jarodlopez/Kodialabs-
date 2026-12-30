@@ -1,28 +1,23 @@
 ---
 // Describe lo que el sitio hace de verdad con los datos (quiz, hoja de cotizaciones, Analytics). Si eso cambia, actualiza este texto.
-import Base from "../layouts/Base.astro";
+// Contenido y plazos según la Ley 787 (arts. 6, 7, 9, 10, 17, 19, 25 y 26).
+import Legal from "../layouts/Legal.astro";
 import { wa } from "../data.js";
 ---
-<Base title="Cómo cuidamos tus datos | kodialabs" desc="Qué datos pide kodialabs cuando cotizas en la web, para qué los usa y cómo pedir que los borremos." sticky={false}>
-  <section class="hero">
-    <div class="wrap priv">
-      <a class="back" href="/">← Inicio</a>
-      <h1>Cómo cuidamos tus datos</h1>
-      <h2>Qué te pedimos</h2>
-      <p>Cuando cotizas en la web te pedimos tu nombre y tu WhatsApp. El correo y el nombre de tu negocio son opcionales. También guardamos tus respuestas y desde qué enlace llegaste (por ejemplo, Instagram).</p>
-      <h2>Para qué los usamos</h2>
-      <p>Solo para enviarte tu cotización y darte seguimiento. Los guardamos en una hoja privada de Google.</p>
-      <h2>Estadísticas de la web</h2>
-      <p>Usamos Google Analytics para saber cuánta gente entra y qué páginas ve. Ahí no enviamos tu nombre, tu teléfono ni tu correo.</p>
-      <h2>Tus derechos</h2>
-      <p>Puedes pedirnos ver, corregir o borrar tus datos cuando quieras. <a href={wa("Hola kodialabs, quiero saber qué datos míos tienen")}>Escríbenos por WhatsApp</a>.</p>
-    </div>
-  </section>
-</Base>
-<style>
-  .priv{max-width:720px}
-  .priv h1{font-size:clamp(2.4rem,8vw,4rem)}
-  .priv h2{font-size:1.4rem;letter-spacing:-.02em;line-height:1.2;margin:36px 0 10px}
-  .priv p{color:var(--muted)}
-  .priv p a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--lime)}
-</style>
+<Legal title="Cómo cuidamos tus datos | kodialabs" desc="Qué datos pide kodialabs cuando cotizas en la web, para qué los usa y cómo pedir que los borremos." h1="Cómo cuidamos tus datos" fecha="30 de diciembre de 2026">
+  <h2>Quién los guarda</h2>
+  <p>kodialabs, en Managua, Nicaragua. El responsable es Jarod López.</p>
+  <h2>Qué te pedimos</h2>
+  <p>Cuando cotizas en la web te pedimos tu nombre y tu WhatsApp: sin ellos no podemos enviarte la cotización. El correo y el nombre de tu negocio son opcionales. También guardamos tus respuestas y desde qué enlace llegaste (por ejemplo, Instagram).</p>
+  <h2>Para qué los usamos</h2>
+  <p>Solo para enviarte tu cotización, darte seguimiento y hacer tu proyecto si nos contratas. No los vendemos ni se los damos a otros para hacer publicidad. Si alguna vez te enviamos una promoción y no la quieres, dinos y no te mandamos más.</p>
+  <h2>Dónde y cuánto tiempo</h2>
+  <p>Los guardamos en una hoja privada de Google, así que pueden estar en servidores fuera de Nicaragua. Al enviar el formulario nos das permiso para guardarlos así. Cuando ya no hacen falta para tu cotización o tu proyecto, los borramos.</p>
+  <h2>Tus fotos y videos</h2>
+  <p>Solo los publicamos en nuestro portafolio o redes si nos das permiso. Si sale un menor de edad, el permiso lo da su mamá, su papá o su tutor. Puedes cambiar de idea y pedir que los quitemos.</p>
+  <h2>Estadísticas de la web</h2>
+  <p>Usamos Google Analytics para saber cuánta gente entra y qué páginas ve. Ahí no enviamos tu nombre, tu teléfono ni tu correo.</p>
+  <h2>Tus derechos</h2>
+  <p>Puedes pedirnos ver, corregir o borrar tus datos cuando quieras, y es gratis. Te los mostramos en un máximo de 10 días hábiles y los corregimos o borramos en un máximo de 5, como dice la Ley 787 de Nicaragua. <a href={wa("Hola kodialabs, quiero saber qué datos míos tienen")}>Escríbenos por WhatsApp</a>.</p>
+  <p>¿Buscas cómo trabajamos, los pagos o las cancelaciones? Está en los <a href="/terminos">Términos y condiciones</a>.</p>
+</Legal>
