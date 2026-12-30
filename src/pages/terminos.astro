@@ -1,7 +1,7 @@
 ---
 // Términos y condiciones, en tono jurídico (pedido por el dueño). Regla: aquí solo va lo que el sitio ya promete (data.js, preguntas frecuentes, PDF) o lo que pide la ley. Nada de plazos o políticas inventadas.
 // Artículos citados, leídos en el texto oficial: Ley 842 arts. 6, 9, 10, 37, 78, 81, 82 y 100; Reglamento (Decreto 36-2013) arts. 41 y 51; Ley 312 arts. 13, 22, 46 y 49; Ley 787 arts. 6, 17 y 19.
-// Cancelación: la mitad del anticipo es decisión del dueño; el art. 37 deja sin efecto quedarse con todo.
+// Cancelación: retener la mitad del anticipo es decisión del dueño; el art. 37 deja sin efecto quedarse con todo. La tabla cita la cláusula 5 (Entrega, corrección y retracto): si cambia el orden, corrígela.
 import Legal from "../layouts/Legal.astro";
 import { wa, RUSH, EARLY } from "../data.js";
 const pct = (n) => Math.round(n * 100) + "%";
@@ -33,12 +33,36 @@ const pct = (n) => Math.round(n * 100) + "%";
     <li>kodialabs emitirá comprobante de cada pago recibido, conforme al artículo 9 de la Ley N.º 842.</li>
   </ul>
 
-  <h2>Cancelación</h2>
+  <h2>Cancelación y reembolsos</h2>
   <ul>
-    <li><strong>Sesiones de fotografía y video.</strong> Si el Cliente cancela la sesión o no se presenta a ella, kodialabs retendrá la mitad del anticipo en concepto de compensación por la reserva exclusiva de la fecha, y reembolsará la otra mitad.</li>
-    <li><strong>Páginas web y sistemas.</strong> Si el Cliente cancela el proyecto, kodialabs reembolsará las sumas recibidas, previa deducción del valor del trabajo ya realizado.</li>
-    <li><strong>Cancelación por parte de kodialabs.</strong> Si kodialabs cancela el servicio, reembolsará al Cliente la totalidad de las sumas recibidas.</li>
-    <li>El Cliente podrá solicitar el cambio de fecha en lugar de la cancelación. La nueva fecha se fijará de común acuerdo y por escrito.</li>
+    <li>Toda cancelación deberá comunicarse por escrito, incluso por WhatsApp.</li>
+    <li>El reembolso se determinará según el caso, conforme a la tabla siguiente:</li>
+  </ul>
+  <table>
+    <thead><tr><th scope="col">Caso</th><th scope="col">Reembolso al Cliente</th></tr></thead>
+    <tbody>
+      <tr><th colspan="2" scope="colgroup">Fotografía y video</th></tr>
+      <tr><td>El Cliente cancela antes de la sesión</td><td><strong>La mitad del anticipo.</strong> kodialabs retiene la otra mitad (25% del precio) como compensación por la reserva exclusiva de la fecha.</td></tr>
+      <tr><td>El Cliente no se presenta a la sesión</td><td><strong>La mitad del anticipo</strong>, en los mismos términos.</td></tr>
+      <tr><td>El Cliente cancela después de realizada la sesión</td><td><strong>Sin reembolso</strong>, por tratarse de un servicio ejecutado. kodialabs entrega el material acordado.</td></tr>
+      <tr><td>La sesión no puede realizarse por lluvia u otra causa de fuerza mayor</td><td>Se fija nueva fecha de común acuerdo y se conserva el anticipo. Si no hay acuerdo, <strong>100% de lo pagado.</strong></td></tr>
+    </tbody>
+    <tbody>
+      <tr><th colspan="2" scope="colgroup">Páginas web y sistemas</th></tr>
+      <tr><td>El Cliente cancela antes de iniciado el trabajo</td><td><strong>100% de lo pagado</strong>, menos el dominio y las licencias ya adquiridos a su nombre.</td></tr>
+      <tr><td>El Cliente cancela con el trabajo iniciado</td><td><strong>Lo pagado menos el avance realizado</strong> (precio total multiplicado por el porcentaje de avance), y menos el dominio y las licencias ya adquiridos. Si el avance supera lo pagado, no hay reembolso. kodialabs entrega el detalle por escrito.</td></tr>
+      <tr><td>El Cliente cancela después de la entrega</td><td><strong>Sin reembolso</strong>, por tratarse de un servicio ejecutado.</td></tr>
+      <tr><td>El Cliente cancela el mantenimiento mensual</td><td>Puede hacerlo en cualquier momento y sin penalidad. Se reembolsan <strong>los meses pagados que no hayan iniciado.</strong></td></tr>
+    </tbody>
+    <tbody>
+      <tr><th colspan="2" scope="colgroup">En todos los servicios</th></tr>
+      <tr><td>kodialabs cancela o no presta el servicio</td><td><strong>100% de lo pagado</strong>, de forma inmediata, conforme al artículo 9 de la Ley N.º 842.</td></tr>
+      <tr><td>El servicio no es conforme a lo ofrecido o presenta defectos</td><td>Se aplican la corrección, el reembolso y el retracto previstos en la cláusula 5.</td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li>El Cliente podrá solicitar el cambio de fecha en lugar de la cancelación. La nueva fecha se fijará de común acuerdo y por escrito, y el anticipo se conservará.</li>
+    <li>La falta de reembolso por servicio ejecutado no limita los derechos del Cliente en caso de defectos o incumplimiento.</li>
   </ul>
 
   <h2>Entrega, corrección y retracto</h2>
