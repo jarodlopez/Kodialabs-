@@ -1,0 +1,26 @@
+---
+// Combos de foto y web (COMBOS en data.js). Se muestra en los servicios que forman parte de algún combo.
+import { S, COMBOS, wa } from "../data.js";
+const { seg } = Astro.props;
+const lista = COMBOS.filter((c) => c.de.some(([k]) => k === seg)).map((c) => {
+  const pk = c.de.map(([k, i]) => ({ ...S[k].pk[i], n: k === "digital" ? S[k].pk[i].n : `Paquete ${S[k].pk[i].n} de fotos` }));
+  return { ...c, pk, sep: pk.reduce((t, x) => t + x.p, 0) };
+});
+---
+{lista.length > 0 && (
+  <>
+    <h2 id="combos">Fotos y web, juntas</h2>
+    <p class="note">La misma persona toma tus fotos y construye tu página. Si contratas las dos cosas, pagas menos.</p>
+    <div class="cards c2">
+      {lista.map((c) => (
+        <article class="card">
+          <h3>{c.n}</h3>
+          <p class="para">{c.para}</p>
+          <div class="price">Desde ${c.p}<small>por separado, desde ${c.sep}</small></div>
+          <ul>{c.pk.map((x) => <li>{x.n}</li>)}</ul>
+          <a class="btn line" aria-label={`Quiero este combo: ${c.n}`} href={wa(`Hola kodialabs, me interesa el combo ${c.n} (desde $${c.p}): ${c.pk.map((x) => x.n).join(" + ")}`)}>Quiero este combo</a>
+        </article>
+      ))}
+    </div>
+  </>
+)}

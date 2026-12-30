@@ -52,7 +52,8 @@ const pct = (n) => Math.round(n * 100) + "%";
   <ul>
     <li>La cotización es gratuita y tendrá una vigencia de <strong>siete (7) días</strong>.</li>
     <li>El precio, el alcance del servicio y la fecha de entrega se harán constar por escrito antes de iniciar. El precio incluye los impuestos correspondientes.</li>
-    <li>Las sesiones solicitadas con menos de dos (2) semanas de antelación tendrán un recargo del {pct(RUSH.pct)}, con un mínimo de ${RUSH.min}. Las reservas anticipadas tendrán un descuento del {pct(EARLY.pct)} en paquetes a partir de ${EARLY.minPrice}.</li>
+    <li>Las sesiones solicitadas con menos de dos (2) semanas de antelación tendrán un recargo del {pct(RUSH.pct)}, con un mínimo de ${RUSH.min}. Las reservas con anticipo pagado y al menos {EARLY.dias} días de antelación tendrán un descuento del {pct(EARLY.pct)} en paquetes a partir de ${EARLY.minPrice}. Estos ajustes no aplican a planes mensuales.</li>
+    <li>El plan Contenido mensual se paga cada mes y tiene un plazo mínimo de tres (3) meses.</li>
     <li>El transporte fuera de Managua se cotizará por separado.</li>
   </ul>
 
@@ -85,7 +86,7 @@ const pct = (n) => Math.round(n * 100) + "%";
     </tbody>
   </table>
   <ul>
-    <li>El Cliente podrá solicitar el cambio de fecha en lugar de la cancelación. La nueva fecha estará sujeta a la disponibilidad de kodialabs y se acordará por escrito, conservándose el anticipo. De no haber acuerdo, se considerará cancelación por parte del Cliente.</li>
+    <li>El Cliente podrá cambiar la fecha una (1) vez sin costo si lo comunica con al menos cuarenta y ocho (48) horas de antelación. Cualquier otro cambio requerirá la aprobación de kodialabs. La nueva fecha estará sujeta a disponibilidad y se acordará por escrito, conservándose el anticipo. De no haber acuerdo, se considerará cancelación por parte del Cliente.</li>
   </ul>
 
   <h2>Derechos de autor y uso de imagen</h2>
@@ -99,8 +100,9 @@ const pct = (n) => Math.round(n * 100) + "%";
   <h2>Páginas web y sistemas</h2>
   <ul>
     <li>El precio se paga una sola vez y no genera mensualidades. El mantenimiento es opcional y se contrata por separado.</li>
-    <li>El dominio (dirección en internet) y las licencias no están incluidos en el precio. El dominio se registrará a nombre del Cliente.</li>
-    <li>La Página de presentación incluye un (1) año de alojamiento web (hosting). En los demás proyectos, el alojamiento se establecerá en la cotización.</li>
+    <li>La Página de presentación, el Sitio web de empresa y la Tienda en línea incluyen el dominio .com (dirección en internet) y el alojamiento web (hosting) del primer año. A partir del segundo año, el Cliente asumirá su renovación, de hasta $60 al año.</li>
+    <li>En los sistemas a la medida, el dominio y el alojamiento se establecerán en la cotización. Las licencias no están incluidas en el precio.</li>
+    <li>El dominio se registrará a nombre del Cliente.</li>
     <li>kodialabs no garantiza una cantidad determinada de visitas ni de ventas.</li>
   </ul>
 

@@ -1,0 +1,30 @@
+---
+// Portafolio completo con la marca kodialabs. (/jarod/portafolio es el mismo contenido en la página personal.)
+import Base from "../layouts/Base.astro";
+import Portafolio from "../components/Portafolio.astro";
+import { crumbs } from "../seo.js";
+import { wa } from "../data.js";
+---
+<Base
+  title="Portafolio de fotos y páginas web en Managua | kodialabs"
+  desc="Trabajos reales de kodialabs en Managua, Nicaragua: fotos de quince años, retratos, marcas, páginas web y tiendas en línea."
+  schema={[crumbs([["Inicio", "/"], ["Portafolio", "/portafolio"]])]}
+>
+  <section class="hero">
+    <div class="wrap">
+      <h1>Nuestro trabajo.</h1>
+      <p class="lead" style="margin:24px 0 36px">Fotos, páginas y tiendas que hemos hecho. Toca cualquiera para verla en grande.</p>
+      <Portafolio completo voz="nosotros" />
+    </div>
+  </section>
+  <section class="final">
+    <div class="wrap">
+      <h2>¿Quieres algo así?</h2>
+      <p>Cuéntanos qué necesitas y te damos precio y fecha. Gratis y sin compromiso.</p>
+      <div class="cta-row">
+        <a class="btn" href="/diagnostico">Cotizar gratis</a>
+        <a class="btn line" href={wa("Hola kodialabs, vi su portafolio y quiero cotizar")}>Escribir por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</Base>

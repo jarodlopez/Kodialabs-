@@ -4,6 +4,9 @@
   .pt-lead{margin:0 0 8px;color:var(--muted);max-width:34em}
   .pt-sp{position:absolute;pointer-events:none;opacity:.9}
   .pt-sp.s1{right:4px;top:18px}.pt-sp.s2{right:56px;top:64px}
+  @media (max-width:700px){.pt-sp{display:none}}
+  .pt.espera{min-height:480px}
+  .pt.full{min-height:1000px}
   .pt.full{margin-top:0;border-top:0;padding-top:0}
   .pt-vacio{color:var(--muted);padding:24px 0}
   .pt-cta{margin-top:26px}

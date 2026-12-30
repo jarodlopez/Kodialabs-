@@ -1,7 +1,7 @@
 ---
 import Portafolio from "../components/Portafolio.astro";
 import Base from "../layouts/Base.astro";
-import { ORDER, S, wa, MARCAS } from "../data.js";
+import { ORDER, S, wa, MARCAS, TESTIMONIOS } from "../data.js";
 import { foto, galeria } from "../fotos.js";
 import Ico from "../components/Ico.astro";
 import { negocio, sitio, faq, SEO, ESLOGAN } from "../seo.js";
@@ -13,7 +13,7 @@ const trabajos = galeria();
 const desde = (k) => Math.min(...S[k].pk.filter((x) => x.p != null).map((x) => x.p));
 const FAQ = [
   ["¿Qué hace kodialabs?", "Somos una agencia creativa en Managua, Nicaragua. Hacemos tres cosas: fotos y video para negocios, sesiones de fotos para personas y familias, y páginas web, tiendas en línea y sistemas."],
-  ["¿Cuánto cuesta una sesión de fotos o una página web en Managua?", `Las sesiones para personas cuestan desde $${desde("personas")}, las de empresas desde $${desde("empresas")} y las páginas web desde $${desde("digital")}. Las tiendas en línea y los sistemas los cotizamos gratis según lo que necesites. Siempre sabes el precio completo, por escrito, antes de empezar.`],
+  ["¿Cuánto cuesta una sesión de fotos o una página web en Managua?", `Las sesiones para personas cuestan desde $${desde("personas")}, las de empresas desde $${desde("empresas")} y las páginas web desde $${desde("digital")} y las tiendas en línea desde $${S.digital.pk[2].p}. Siempre sabes el precio completo, por escrito, antes de empezar.`],
   ["¿Cómo reservo y cómo pago?", "Nos escribes por WhatsApp, acordamos fecha y precio, y reservas con el 50%. En fotos y video pagas el resto el día de la sesión; en páginas web lo dejamos por escrito en tu cotización. Puedes pagar en dólares o en córdobas al tipo de cambio oficial del día."],
   ["¿Cuánto tardan en entregar?", "Los paquetes de fotos más sencillos, 3 días. Una página de presentación, de 5 a 7 días. En lo demás acordamos la fecha por escrito antes de empezar."],
   ["¿Dónde trabajan?", "En Managua. Si la sesión es fuera de la ciudad, el transporte se cotiza aparte. Las páginas web las hacemos para cualquier parte de Nicaragua."],
@@ -71,9 +71,18 @@ const FAQ = [
         <ul class="marcas">
           {MARCAS.map((m) => {
             const img = <img class={m.color ? "color" : undefined} src={`/marcas/${m.logo}`} alt={`Logo de ${m.n}`} height="44" style={m.alto ? `height:${m.alto}px` : undefined} loading="lazy" decoding="async" />;
-            return <li>{m.url ? <a href={m.url} target="_blank" rel="noopener nofollow" aria-label={m.n}>{img}</a> : img}</li>;
+            return <li>{m.url ? <a href={m.url} target="_blank" rel="noopener nofollow" aria-label={m.n}>{img}</a> : img}{m.hizo && <small>{m.hizo}</small>}</li>;
           })}
         </ul>
+      </div>
+    </section>
+  )}
+
+  {TESTIMONIOS.length > 0 && (
+    <section>
+      <div class="wrap">
+        <h2>Lo que dicen nuestros clientes</h2>
+        <ul class="testi">{TESTIMONIOS.map((x) => <li><p>«{x.t}»</p><b>{x.n}</b>{x.c && <span>{x.c}</span>}</li>)}</ul>
       </div>
     </section>
   )}
@@ -96,7 +105,7 @@ const FAQ = [
       <div>
         <h2>Nuestra historia</h2>
         <p>kodialabs nació en Managua, fundado por Jarod López. Después de más de cinco años vendiendo por internet, vio lo mismo una y otra vez: negocios con buenos productos que pierden clientes porque sus fotos no los muestran bien o porque no tienen un lugar propio donde vender.</p>
-        <p>Por eso unió las dos cosas: buenas fotos y videos, y páginas web donde esas imágenes trabajen por ti. Aquí hablas directo con quien toma tus fotos y construye tu página, sin intermediarios.</p>
+        <p>Por eso unió las dos cosas: buenas fotos y videos, y páginas web donde esas imágenes trabajen por ti. Aquí hablas directo con quien toma tus fotos y construye tu página, sin intermediarios. Si necesitas las dos cosas, mira nuestros <a href="/digital#combos">combos de fotos y web</a>.</p>
       </div>
       <div class="pill">
         <div><Ico name="compass" size="sm" /><p><b>Te guiamos</b><span>No necesitas saber posar ni qué pedir.</span></p></div>

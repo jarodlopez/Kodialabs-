@@ -2,17 +2,20 @@
 // Portafolio de /jarod. Dos modos:
 //  - vista (por defecto): una sola fila con lo mejor de las galerías y un botón a /jarod/portafolio. Se oculta si no hay fotos.
 //  - completo: todas las galerías (página /jarod/portafolio).
+//  - voz="nosotros": textos de kodialabs y enlaces a /portafolio. reserva: guarda el espacio mientras cargan los datos (evita saltos).
 // Las galerías se administran en /jarod/admin y viven en Firestore.
 import "../styles/portafolio.css";
-const { completo = false, seg = "", voz = "yo" } = Astro.props;
+const { completo = false, seg = "", voz = "yo", reserva = false } = Astro.props;
+const nos = voz === "nosotros";
+const todo = nos ? "/portafolio" : "/jarod/portafolio";
 ---
-<section class={completo ? "pt full" : "pt"} id="portafolio" data-modo={completo ? "completo" : "vista"} data-seg={seg} hidden={!completo}>
+<section class={completo ? "pt full" : reserva ? "pt espera" : "pt"} id="portafolio" data-modo={completo ? "completo" : "vista"} data-seg={seg} data-voz={voz} data-todo={todo} hidden={!completo && !reserva}>
   {!completo && (
     <>
       <svg class="pt-sp s1" width="34" height="34" viewBox="-22 -22 44 44" aria-hidden="true"><path d="M0 -20Q2.4 -2.4 20 0Q2.4 2.4 0 20Q-2.4 2.4 -20 0Q-2.4 -2.4 0 -20Z" fill="#c7fd1c"></path></svg>
       <svg class="pt-sp s2" width="22" height="22" viewBox="-22 -22 44 44" aria-hidden="true"><path d="M0 -20Q2.4 -2.4 20 0Q2.4 2.4 0 20Q-2.4 2.4 -20 0Q-2.4 -2.4 0 -20Z" fill="#fff1e0"></path></svg>
       <h2 class="pt-tag">Portafolio</h2>
-      <p class="pt-lead">{voz === "nosotros" ? "Una muestra de nuestro trabajo. Toca un proyecto o una foto para verlo en grande." : "Una muestra de mi trabajo. Toca un proyecto para ver los detalles."}</p>
+      <p class="pt-lead">{nos ? "Una muestra de nuestro trabajo. Toca un proyecto o una foto para verlo en grande." : "Una muestra de mi trabajo. Toca un proyecto para ver los detalles."}</p>
     </>
   )}
   <p class="pt-nota" hidden></p>
@@ -30,8 +33,8 @@ const { completo = false, seg = "", voz = "yo" } = Astro.props;
       <div class="pt-sites"></div>
     </div>
   </div>
-  <p class="pt-vacio" hidden>Estoy preparando mi portafolio. Vuelve pronto.</p>
-  {!completo && <div class="pt-cta" hidden><a class="btn" href="/jarod/portafolio" data-todo>Ver portafolio completo</a></div>}
+  <p class="pt-vacio" hidden>{nos ? "Estamos preparando el portafolio. Vuelve pronto." : "Estoy preparando mi portafolio. Vuelve pronto."}</p>
+  {!completo && <div class="pt-cta" hidden><a class="btn" href={todo} data-todo>Ver portafolio completo</a></div>}
   <dialog class="pt-lb" aria-label="Visor de fotos">
     <button class="pt-x" type="button" aria-label="Cerrar">×</button>
     <button class="pt-nav pt-p" type="button" aria-label="Foto anterior">‹</button>

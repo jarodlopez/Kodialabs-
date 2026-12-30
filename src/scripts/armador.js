@@ -11,13 +11,14 @@ document.querySelectorAll("form.ar").forEach((f) => {
       c.closest("label").hidden = !si; c.disabled = !si; if (!si) c.checked = false;
     });
     f.querySelectorAll(".ar-g").forEach((g) => { g.hidden = !g.querySelector("label:not([hidden])"); });
+    const sin = f.querySelector("[data-extras]"); if (sin) sin.hidden = !f.querySelector(".ar-g:not([hidden])");
     const xs = [...f.querySelectorAll("input[type=checkbox]:checked")];
     const suma = [b, ...xs].reduce((t, x) => t + (+x.dataset.p || 0), 0);
     const abierto = b.dataset.desde || xs.some((x) => x.dataset.p === "");
-    const total = b.dataset.p === "" ? COTIZAR : (abierto ? "Desde " : "Total ") + "$" + suma;
+    const total = b.dataset.p === "" ? COTIZAR : (abierto ? "Desde " : "Total ") + "$" + suma + (b.dataset.mes ? " al mes" : "");
     f.querySelector("[data-lista]").textContent = b.dataset.n + (xs.length ? ` + ${xs.length} ${xs.length === 1 ? "extra" : "extras"}` : "");
     f.querySelector("[data-total]").textContent = total;
-    f.querySelector("[data-ir]").href = wa(`Hola kodialabs, me interesa: ${b.dataset.n}.` + (xs.length ? "\nQuiero sumarle:" + xs.map((x) => `\n• ${x.value}${x.dataset.p ? ` (+$${x.dataset.p})` : ""}`).join("") : "") + (total === COTIZAR ? "\n¿Me pasan el precio?" : `\nEstimado: ${total}`));
+    f.querySelector("[data-ir]").href = wa(`Hola kodialabs, me interesa: ${b.dataset.n}.` + (xs.length ? "\nQuiero sumarle:" + xs.map((x) => `\n• ${x.value}${x.dataset.t ? ` (${x.dataset.t})` : x.dataset.p ? ` (+$${x.dataset.p})` : ""}`).join("") : "") + (total === COTIZAR ? "\n¿Me pasan el precio?" : `\nEstimado: ${total}`));
   };
   f.addEventListener("submit", (e) => e.preventDefault());
   f.addEventListener("change", (e) => {

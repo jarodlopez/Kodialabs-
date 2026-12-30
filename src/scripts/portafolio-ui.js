@@ -20,11 +20,11 @@
     ps = ps.filter((p) => p && p.nombre && delSeg(p));
     if (completo && seg && NOM[seg]) {
       const nota = root.querySelector(".pt-nota");
-      nota.innerHTML = `Mostrando trabajos de <b>${esc(NOM[seg])}</b>.<a href="/jarod/portafolio">Ver todo</a>`;
+      nota.innerHTML = `Mostrando trabajos de <b>${esc(NOM[seg])}</b>.<a href="${esc(root.dataset.todo)}">Ver todo</a>`;
       nota.hidden = false;
     }
     if (!gs.length && !ps.length) {
-      if (completo) root.querySelector(".pt-vacio").hidden = false;
+      if (completo) root.querySelector(".pt-vacio").hidden = false; else root.hidden = true;
       return;
     }
     // Si la versión mediana falla, usa la foto original.
@@ -61,11 +61,12 @@
     }
 
     root.hidden = false;
+    root.classList.remove("espera");
     const cta = root.querySelector(".pt-cta");
     if (cta) {
       cta.hidden = false;
       const a = cta.querySelector("a");
-      if (root.dataset.seg) a.href = "/jarod/portafolio?seg=" + encodeURIComponent(root.dataset.seg);
+      if (root.dataset.seg) a.href = root.dataset.todo + "?seg=" + encodeURIComponent(root.dataset.seg);
       a.addEventListener("click", () => ev("click_portafolio_completo", { desde: root.dataset.seg || "jarod" }));
     }
 
@@ -114,7 +115,7 @@
           (p.resumen ? `<p>${esc(p.resumen)}</p>` : "") +
           (tools.length ? `<div class="pt-tools" style="margin-top:12px">${tools.map((t) => `<span>${esc(t)}</span>`).join("")}</div>` : "") +
           (p.reto ? `<h4>Reto</h4><p>${esc(p.reto)}</p>` : "") +
-          (hice.length ? `<h4>Lo que hice</h4><ul>${hice.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>` : "") +
+          (hice.length ? `<h4>${root.dataset.voz === "nosotros" ? "Lo que hicimos" : "Lo que hice"}</h4><ul>${hice.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>` : "") +
           (p.resultado ? `<h4>Resultado</h4><p>${esc(p.resultado)}</p>` : "") +
           (url ? `<a class="btn" href="${esc(url)}" target="_blank" rel="noopener" data-sitio>Ver el sitio ↗</a>` : "") + `</div>`;
         fb.querySelectorAll(".pt-th button").forEach((b) => b.addEventListener("click", () => {
