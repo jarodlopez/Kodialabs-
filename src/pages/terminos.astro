@@ -7,7 +7,7 @@ import Legal from "../layouts/Legal.astro";
 import { wa, RUSH, EARLY } from "../data.js";
 const pct = (n) => Math.round(n * 100) + "%";
 ---
-<Legal title="Términos y condiciones | kodialabs" desc="Términos y condiciones de kodialabs conforme a las leyes de Nicaragua: derechos, responsabilidades, pagos, cancelación y derechos de autor." h1="Términos y condiciones" fecha="30 de diciembre de 2026">
+<Legal title="Términos y condiciones | kodialabs" desc="Términos y condiciones de kodialabs conforme a las leyes de Nicaragua: derechos, responsabilidades, pagos, cancelación y derechos de autor." h1="Términos y condiciones" fecha="31 de diciembre de 2026">
   <p class="aviso"><strong>Aviso legal.</strong> Los presentes Términos y Condiciones se fundamentan en las leyes de la República de Nicaragua, en particular la Ley N.º 842, Ley de Protección de los Derechos de las Personas Consumidoras y Usuarias; la Ley N.º 312, Ley de Derecho de Autor y Derechos Conexos; la Ley N.º 787, Ley de Protección de Datos Personales; y los reglamentos aplicables.</p>
 
   <h2>Objeto y aceptación</h2>
@@ -30,6 +30,7 @@ const pct = (n) => Math.round(n * 100) + "%";
   <h2>Responsabilidades de kodialabs</h2>
   <ul>
     <li>Prestar el servicio descrito en la cotización y entregarlo en la fecha acordada por escrito, siempre que el Cliente haya cumplido sus obligaciones.</li>
+        <li>En eventos personales, como quince años, graduaciones o cumpleaños, realizar la sesión de fotos previa. La cobertura de la celebración no está incluida.</li>
     <li>Realizar las rondas de cambios que incluya el paquete contratado.</li>
     <li>Corregir sin costo el servicio que no se ajuste a lo acordado o presente defectos. De no ser posible, reembolsar la cantidad que corresponda. En contrataciones a distancia, el retracto por estas mismas causas podrá ejercerse dentro de los cinco (5) días hábiles siguientes a la recepción.</li>
     <li>Reembolsar la totalidad de lo pagado si cancela o no presta el servicio.</li>
@@ -43,7 +44,8 @@ const pct = (n) => Math.round(n * 100) + "%";
     <li>Entregar a tiempo la información, los contenidos, los accesos y las aprobaciones que el servicio requiera. Todo atraso del Cliente prorrogará la fecha de entrega por el mismo tiempo.</li>
     <li>Presentarse puntualmente a la sesión. El tiempo de retraso se descontará del tiempo contratado.</li>
     <li>Contar con los derechos o permisos sobre los textos, logotipos, fotografías y demás materiales que entregue, y responder por los reclamos de terceros que su uso origine.</li>
-    <li>Obtener los permisos del lugar que elija para la sesión y el consentimiento de las personas que participen por invitación suya.</li>
+    <li>Llevar a la sesión la ropa, los vestidos y los accesorios que desee usar.</li>
+        <li>Obtener los permisos del lugar que elija para la sesión y el consentimiento de las personas que participen por invitación suya.</li>
     <li>Descargar y respaldar sus archivos al recibirlos.</li>
     <li>Mantener un trato respetuoso con el equipo de kodialabs.</li>
   </ul>
@@ -52,8 +54,10 @@ const pct = (n) => Math.round(n * 100) + "%";
   <ul>
     <li>La cotización es gratuita y tendrá una vigencia de <strong>siete (7) días</strong>.</li>
     <li>El precio, el alcance del servicio y la fecha de entrega se harán constar por escrito antes de iniciar. El precio incluye los impuestos correspondientes.</li>
-    <li>Las sesiones solicitadas con menos de dos (2) semanas de antelación tendrán un recargo del {pct(RUSH.pct)}, con un mínimo de ${RUSH.min}. Las reservas con anticipo pagado y al menos {EARLY.dias} días de antelación tendrán un descuento del {pct(EARLY.pct)} en paquetes a partir de ${EARLY.minPrice}. Estos ajustes no aplican a planes mensuales.</li>
-    <li>El plan Contenido mensual se paga cada mes y tiene un plazo mínimo de tres (3) meses.</li>
+    <li>Los servicios solicitados con menos de dos (2) semanas de antelación tendrán un recargo por urgencia del {pct(RUSH.pct)}, con un mínimo de ${RUSH.min}, sin que el paquete con recargo alcance el precio del paquete siguiente. Las reservas con anticipo pagado y al menos {EARLY.dias} días de antelación tendrán un descuento del {pct(EARLY.pct)} en paquetes a partir de ${EARLY.minPrice}. Estos ajustes no aplican a planes mensuales.</li>
+    <li>El plan Contenido mensual se paga cada mes y tiene un plazo mínimo de tres (3) meses. Comprende la sesión, las fotografías y los videos descritos en el plan; no incluye la publicación ni la administración de las cuentas del Cliente.</li>
+        <li>Los servicios adicionales que sugiera el cuestionario del sitio web solo se cobrarán si el Cliente los selecciona o aprueba. Cada fotografía adicional a las incluidas en el paquete tiene un precio de $6.</li>
+        <li>En los combos de fotografía y página web, cada servicio se regirá por las cláusulas que le correspondan.</li>
     <li>El transporte fuera de Managua se cotizará por separado.</li>
   </ul>
 
@@ -92,14 +96,14 @@ const pct = (n) => Math.round(n * 100) + "%";
   <h2>Derechos de autor y uso de imagen</h2>
   <ul>
     <li>Las fotografías y videos son obras protegidas por la Ley N.º 312, cuya autoría corresponde a kodialabs. La autorización de uso se otorga con el pago total.</li>
-    <li>Los paquetes para empresas incluyen autorización de uso comercial en las redes sociales y la página web del Cliente. Cualquier otro uso comercial deberá pactarse por escrito.</li>
+    <li>Los paquetes para empresas incluyen autorización de uso comercial en las redes sociales y la página web del Cliente, incluida la publicidad que difunda en esos medios. Los paquetes para personas incluyen autorización de uso personal y de marca personal en sus propias redes. Cualquier otro uso comercial deberá pactarse por escrito.</li>
     <li>El Cliente no podrá vender, ceder ni autorizar a terceros el uso de las obras sin permiso escrito de kodialabs.</li>
     <li>kodialabs podrá publicar las imágenes en su portafolio y redes sociales con el consentimiento previo del Cliente. Cuando se trate de menores de edad, lo otorgará su madre, padre o tutor.</li>
   </ul>
 
   <h2>Páginas web y sistemas</h2>
   <ul>
-    <li>El precio se paga una sola vez y no genera mensualidades. El mantenimiento es opcional y se contrata por separado.</li>
+    <li>El precio se paga una sola vez y no genera mensualidades. Los precios publicados con la palabra «desde» son iniciales; el precio definitivo se confirma por escrito antes de iniciar. El mantenimiento es opcional y se contrata por separado.</li>
     <li>La Página de presentación, el Sitio web de empresa y la Tienda en línea incluyen el dominio .com (dirección en internet) y el alojamiento web (hosting) del primer año. A partir del segundo año, el Cliente asumirá su renovación, de hasta $60 al año.</li>
     <li>En los sistemas a la medida, el dominio y el alojamiento se establecerán en la cotización. Las licencias no están incluidas en el precio.</li>
     <li>El dominio se registrará a nombre del Cliente.</li>
