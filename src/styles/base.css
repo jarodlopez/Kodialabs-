@@ -141,8 +141,8 @@ details p{color:var(--muted);margin-top:12px;max-width:36em}
 @keyframes par{to{transform:translateY(70px) scale(1.07)}}
 @keyframes prog{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media (prefers-reduced-motion:no-preference){
-  html.js :is(.tiles>*,.cards>*,.steps>li,.band,.gallery>img,.story>div,details,.final h2,.final p,.final .cta-row,section>.wrap:not(.qwrap)>h2):not(.in){opacity:0}
-  :is(.tiles>*,.cards>*,.steps>li,.band,.gallery>img,.story>div,details,.final h2,.final p,.final .cta-row,section>.wrap:not(.qwrap)>h2).in{animation:rise .7s cubic-bezier(.2,.7,.2,1) var(--d,0s) backwards}
+  html.js :is(.tiles>*,.cards>*,.steps>li,.band,.gallery>img,.story>div,details,.final h2,.final p,.final .cta-row,section>.wrap:not(.qwrap,.legal)>h2):not(.in){opacity:0}
+  :is(.tiles>*,.cards>*,.steps>li,.band,.gallery>img,.story>div,details,.final h2,.final p,.final .cta-row,section>.wrap:not(.qwrap,.legal)>h2).in{animation:rise .7s cubic-bezier(.2,.7,.2,1) var(--d,0s) backwards}
   .hero:not(.qwrap) .wrap:not(.qwrap)>*{animation:rise .8s cubic-bezier(.2,.7,.2,1) var(--d,0s) backwards}
   .hero .wrap:not(.qwrap)>:nth-child(2){--d:.1s}.hero .wrap:not(.qwrap)>:nth-child(3){--d:.2s}.hero .wrap:not(.qwrap)>:nth-child(4){--d:.3s}
   .qwrap>*{animation:rise .4s ease-out backwards}

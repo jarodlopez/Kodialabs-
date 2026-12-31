@@ -19,7 +19,7 @@ const existe = (url) => {
 
 ok(existsSync(D), "No existe dist/. Ejecuta npm run build.");
 if (!fallos.length) {
-  const paginas = ["index.html", "404.html", "privacidad/index.html", "diagnostico/index.html", "portafolio/index.html", "jarod/index.html", "jarod/portafolio/index.html", "jarod/admin/index.html", ...ORDER.map((s) => `${s}/index.html`)];
+  const paginas = ["index.html", "404.html", "privacidad/index.html", "terminos/index.html", "diagnostico/index.html", "portafolio/index.html", "jarod/index.html", "jarod/portafolio/index.html", "jarod/admin/index.html", ...ORDER.map((s) => `${s}/index.html`)];
   paginas.forEach((p) => ok(existsSync(join(D, p)), `Falta la página ${p}`));
 
   for (const p of paginas.filter((x) => existsSync(join(D, x)))) {

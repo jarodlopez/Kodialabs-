@@ -93,19 +93,24 @@ export function pdf(J, R, logo) {
   if (pv && x.extra) inc.push("Todo lo del paquete " + pv.n + ", y además:");
   (x.items || x.extra).forEach((t) => inc.push("• " + t));
   if (R.ad) inc.push("• Extra: " + R.ad[0]);
-  inc.forEach((t) => { y += 6.5; ens(7); tx(t, 15, 11, T, 0); });
+  const paso = inc.length > 5 ? 5.4 : 6.5; // listas largas más juntas: la cotización cabe en una hoja
+  inc.forEach((t) => { y += paso; ens(7); tx(t, 15, 11, T, 0); });
   y += 12; ens(26); tx("LO QUE NOS CONTASTE", 15, 8, G, 1);
   y += 6; tx(s.pain[a.pain][0], 15, 11, K, 1);
   d.splitTextToSize("Cómo lo resolvemos: " + s.pain[a.pain][1], 180).forEach((l) => { y += 6; ens(7); tx(l, 15, 11, T, 0); });
-  const con = ["Cotización válida por 7 días. La fecha se reserva con un anticipo del 50%.", "Pago en dólares o en córdobas al tipo de cambio oficial del BCN del día."];
-  if (x.p == null) con.push("Te enviamos el precio cerrado por escrito antes de empezar. Pago único; licencias aparte.");
-  else if (x.r) con.push("Precio inicial: el precio cerrado se confirma por escrito. Licencias aparte.");
-  if (R.pronto) con.push(prontoTxt(R.pronto));
-  con.push("No incluye viáticos fuera de Managua.", "Para confirmar, comparte tu número de orden por WhatsApp.");
-  const alto = 11 + con.length * 5.5;
-  y += 14; ens(alto + 3); d.setFillColor(244, 244, 242); d.roundedRect(15, y - 5, W - 30, alto, 2, 2, "F");
-  y += 2; tx("Condiciones", 20, 10, K, 1); y += 0.5;
-  con.forEach((t) => { y += 5.5; tx(t, 20, 9.5, [70, 70, 70], 0); });
+  const cond = [
+    "Cotización válida por 7 días. La fecha se reserva con un anticipo del 50%.",
+    "Pago en dólares o en córdobas al tipo de cambio oficial del BCN del día. No incluye viáticos fuera de Managua.",
+    x.p == null ? "Te enviamos el precio cerrado por escrito antes de empezar. Pago único; licencias aparte."
+      : x.r ? "Precio inicial: el precio cerrado se confirma por escrito. Licencias aparte." : "",
+    R.pronto ? prontoTxt(R.pronto) : "",
+    "Para confirmar, comparte tu número de orden por WhatsApp.",
+    "Términos y condiciones completos: " + location.host + "/terminos",
+  ].filter(Boolean);
+  const alto = 11 + cond.length * 5;
+  y += 11; ens(alto - 8); d.setFillColor(244, 244, 242); d.roundedRect(15, y - 5, W - 30, alto, 2, 2, "F");
+  y += 2; tx("Condiciones", 20, 10, K, 1);
+  cond.forEach((c, n) => { y += n ? 5 : 5.5; tx(c, 20, 9, [70, 70, 70], 0); });
   d.setPage(d.getNumberOfPages()); y = 285;
   tx("kodialabs · WhatsApp +" + WA.split("/").pop() + " · Instagram @kodialabs", W / 2, 9, G, 0, { align: "center" });
   return d.output("blob");
@@ -131,7 +136,7 @@ export function initQuiz(el) {
 
   function leadView() {
     const campo = (n, t, label, extra) => `<label><span>${label}</span><input name="${n}" type="${t}" ${extra}></label>`;
-    return `<button class="linkbtn" data-back>← Atrás</button><div class="prog"><i style="width:100%"></i></div><span class="note">Último paso</span><h2>¿A quién le enviamos la cotización?</h2><form class="lf" id="lf" novalidate>${campo("nombre", "text", "Nombre", 'autocomplete="name" maxlength="80" required')}${campo("wa", "tel", "WhatsApp", 'inputmode="tel" autocomplete="tel" maxlength="20" placeholder="8401 6969" required')}${campo("correo", "email", "Correo <small>(opcional)</small>", 'autocomplete="email" maxlength="120"')}${campo("empresa", "text", "Empresa o negocio <small>(opcional)</small>", 'autocomplete="organization" maxlength="80"')}<input class="hp" name="contacto_alt" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="err" id="lferr" role="alert"></p><button class="btn" type="submit">Ver mi cotización</button><p class="sm">Usamos tus datos solo para enviarte la cotización y darte seguimiento. Sin compromiso. <a href="/privacidad" target="_blank" rel="noopener" style="text-decoration:underline">Cómo cuidamos tus datos</a></p></form>`;
+    return `<button class="linkbtn" data-back>← Atrás</button><div class="prog"><i style="width:100%"></i></div><span class="note">Último paso</span><h2>¿A quién le enviamos la cotización?</h2><form class="lf" id="lf" novalidate>${campo("nombre", "text", "Nombre", 'autocomplete="name" maxlength="80" required')}${campo("wa", "tel", "WhatsApp", 'inputmode="tel" autocomplete="tel" maxlength="20" placeholder="8401 6969" required')}${campo("correo", "email", "Correo <small>(opcional)</small>", 'autocomplete="email" maxlength="120"')}${campo("empresa", "text", "Empresa o negocio <small>(opcional)</small>", 'autocomplete="organization" maxlength="80"')}<input class="hp" name="contacto_alt" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="err" id="lferr" role="alert"></p><button class="btn" type="submit">Ver mi cotización</button><p class="sm">Al enviar, aceptas que guardemos tus datos para enviarte la cotización y darte seguimiento. Sin compromiso. <a href="/privacidad" target="_blank" rel="noopener" style="text-decoration:underline">Política de privacidad</a> · <a href="/terminos" target="_blank" rel="noopener" style="text-decoration:underline">Términos</a></p></form>`;
   }
 
   function resultView() {
