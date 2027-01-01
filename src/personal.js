@@ -78,6 +78,6 @@ export const TARJETA = {
   rol: "Estratega digital",
   sub: "Fundador de kodialabs",
   datos: [["+5 años", "en ventas digitales"], ["Managua", "Nicaragua"]],
-  temas: ["Ventas", "Fotografía", "Video", "Páginas web", "Tiendas en línea", "CRM"],
+  temas: [["Ventas", "ventas"], ["Fotografía", "foto"], ["Video", "video"], ["Páginas web", "web"], ["Tiendas en línea", "tienda"], ["CRM", "crm"]], // [texto, ícono de ICO en tarjeta.astro]
   historia: ["Ayudo a negocios a verse bien y vender en internet.", "Fundé kodialabs para unir en un solo lugar las fotos, los videos y la tecnología que una marca necesita."],
 };
