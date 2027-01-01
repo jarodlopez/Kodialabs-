@@ -11,3 +11,6 @@ b.addEventListener("click", async () => {
   try { await navigator.clipboard.writeText(url); decir("Enlace copiado"); } catch { decir(url); }
 });
 document.querySelectorAll("[data-ev]").forEach((a) => a.addEventListener("click", () => ev(a.dataset.ev)));
+// «Mi historia»: abre y cierra el texto.
+const h = document.querySelector("[data-historia]"), caja = document.getElementById("historia");
+h.addEventListener("click", () => { caja.hidden = !caja.hidden; h.setAttribute("aria-expanded", String(!caja.hidden)); });
