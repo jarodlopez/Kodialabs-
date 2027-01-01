@@ -65,7 +65,7 @@ Todos se ven en GA4 en Informes → Interacción → Eventos, sin datos personal
 | Evento | Qué mide | Datos |
 |---|---|---|
 | `click_whatsapp` | Clic en cualquier botón de WhatsApp | `ubicacion` (menu, hero, tarjeta_servicio, barra_fija, burbuja_whatsapp, cierre, pie, cotizacion, armador o `plan: Tienda en línea`…) y `pagina` |
-| `tarjeta_accion` | Toque en la tarjeta digital `/jarod/tarjeta` | `accion` (compartir, guardar_contacto, portafolio, LinkedIn, fondo_qr…) |
+| `tarjeta_accion` | Toque en la tarjeta digital `/jarod/tarjeta` | `accion` (compartir, guardar_contacto, portafolio, LinkedIn…) |
 | `click_quiz` | Clic para entrar al quiz | `ubicacion`, `pagina` |
 | `click_servicio` | Clic en una tarjeta de servicio del inicio | `servicio` |
 | `ver_seccion` | Una sección entró en pantalla (una vez por visita) | `seccion`, `pagina` |
