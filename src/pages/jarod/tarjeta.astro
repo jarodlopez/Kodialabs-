@@ -1,0 +1,103 @@
+---
+// Tarjeta digital de Jarod (tipo linktree). Textos en personal.js (TARJETA, ENLACES). Solo datos reales.
+// noindex: la página que debe salir en Google es /jarod.
+import Base from "../../layouts/Base.astro";
+import { wa } from "../../data.js";
+import { YO, TARJETA as T, ENLACES } from "../../personal.js";
+const redes = ENLACES.filter((e) => e.url && e.ext && e.ico !== "whatsapp");
+const hablar = wa("Hola Jarod, vi tu tarjeta y quiero hablar contigo");
+const ext = { target: "_blank", rel: "noopener" };
+---
+<Base bare noindex title="Jarod López | Tarjeta digital" desc="Jarod López, estratega digital y fundador de kodialabs. Escríbele, guarda su contacto o mira su trabajo." image={YO.og} imageAlt="Jarod López, fundador de kodialabs">
+  <div class="tj">
+    <article class="ca">
+      <header>
+        <img class="port" src="/foto-empresas.jpg" alt="" width="1200" height="900" />
+        <img class="yo" src={YO.foto} alt={`Foto de ${YO.nombre}`} width="720" height="720" fetchpriority="high" />
+        <h1>{YO.nombre}</h1>
+        <p class="rol">{T.rol}</p>
+        <p class="sub">{T.sub}</p>
+        <ul class="datos">{T.datos.map(([a, b]) => <li><b>{a}</b><span>{b}</span></li>)}</ul>
+      </header>
+      <div class="cu">
+        <ul class="temas" aria-label="Temas" tabindex="0">{T.temas.map((t) => <li>{t}</li>)}</ul>
+        <a class="btn pr" href={hablar} {...ext}><img src="/redes/whatsapp.svg" alt="" width="20" height="20" />Hablemos</a>
+        <div class="dos">
+          <button class="btn line" type="button" data-compartir><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0L8 7m4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>Compartir</button>
+          <a class="btn line" href="/jarod.vcf" data-ev="guardar_contacto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 20v-1a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v1M8.5 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM19 8v6m3-3h-6"/></svg>Guardar contacto</a>
+        </div>
+        <p class="aviso" role="status" data-aviso></p>
+        <nav class="lista" aria-label="Enlaces de Jarod">
+          <a href="/jarod/portafolio" data-ev="portafolio"><span>Mira mi trabajo</span><i aria-hidden="true">→</i></a>
+          <a href="/" data-ev="kodialabs"><span>Conoce kodialabs</span><i aria-hidden="true">→</i></a>
+          {redes.map((e) => <a href={e.url} {...ext} data-ev={e.n}><span><img src={`/redes/${e.ico}.svg`} alt="" width="20" height="20" />{e.n}</span><i aria-hidden="true">↗</i></a>)}
+        </nav>
+        <details><summary>Mi historia</summary><div>{T.historia.map((p) => <p>{p}</p>)}<a href="/jarod" data-ev="historia">Leer más sobre mí</a></div></details>
+        <a class="verqr" href="#qr">Ver mi código QR</a>
+      </div>
+    </article>
+    <aside class="cq" id="qr">
+      <img class="logo" src="/logo.png" alt="kodialabs" width="122" height="26" />
+      <p class="nom">{YO.nombre}</p>
+      <p class="rol">{T.rol}</p>
+      <img class="qr" src="/tarjeta/qr.svg" alt="Código QR que abre la tarjeta digital de Jarod López" width="200" height="200" />
+      <p class="sub">Escanéalo con la cámara del teléfono</p>
+      <a class="btn line" href="/tarjeta/fondo-qr.jpg" download="jarod-lopez-qr.jpg" data-ev="fondo_qr">Descargar como fondo de pantalla</a>
+    </aside>
+  </div>
+</Base>
+<script>import "../../scripts/tarjeta.js";</script>
+<style>
+  .tj{position:relative;z-index:1;max-width:430px;margin:0 auto;padding:16px 16px calc(32px + env(safe-area-inset-bottom,0px));display:grid;gap:20px}
+  .ca,.cq{border:1px solid var(--line);border-radius:36px;background:#0c0c0d;overflow:hidden;text-align:center}
+  header{position:relative;isolation:isolate;padding:44px 20px 22px}
+  .port{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 40%;z-index:-1;opacity:.55;-webkit-mask-image:linear-gradient(#000 35%,transparent);mask-image:linear-gradient(#000 35%,transparent)}
+  .yo{display:block;width:148px;height:148px;margin:0 auto 18px;border-radius:50%;border:4px solid #fff;object-fit:cover}
+  h1{font-size:2.3rem;line-height:1.05}
+  .rol{font:600 1.15rem var(--display);margin-top:6px}
+  .sub{color:var(--muted);font-size:.95rem;margin-top:2px}
+  ul{list-style:none;margin:0;padding:0}
+  .datos{display:flex;justify-content:center;margin-top:18px}
+  .datos li{padding:0 20px}
+  .datos li+li{border-left:1px solid rgba(255,255,255,.25)}
+  .datos b{display:block;font:600 1.1rem var(--display)}
+  .datos span{color:var(--muted);font-size:.85rem}
+  .cu{padding:0 20px 20px}
+  .temas{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -20px 18px;padding:2px 20px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 20px calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,transparent,#000 20px calc(100% - 36px),transparent)}
+  .temas::-webkit-scrollbar{display:none}
+  .temas li{flex:none;padding:7px 14px;border:1px solid var(--line);border-radius:999px;font-size:.9rem;color:var(--muted)}
+  .btn{display:flex;align-items:center;justify-content:center;gap:9px;min-height:50px;cursor:pointer}
+  .pr img{filter:brightness(0)}
+  .dos{display:grid;grid-template-columns:1fr 1.35fr;gap:10px;margin-top:10px}
+  .dos .btn{padding:12px 8px;font-size:.95rem;white-space:nowrap}
+  svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .aviso{color:var(--lime);font-size:.9rem;overflow-wrap:anywhere}
+  .aviso:not(:empty){margin-top:10px}
+  .lista{display:block;padding:0;margin-top:16px;text-align:left}
+  .lista a,summary{display:flex;justify-content:space-between;align-items:center;min-height:54px;border-top:1px solid var(--line);transition:color .2s;cursor:pointer;list-style:none}
+  .lista a:hover,summary:hover{color:var(--lime)}
+  .lista span{display:flex;align-items:center;gap:12px}
+  .lista img{filter:brightness(0) invert(1)}
+  .lista i{font-style:normal;color:var(--lime)}
+  .cu summary{font:inherit;letter-spacing:inherit}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--lime);font-size:1.3rem;line-height:1}
+  details[open] summary::after{content:"–"}
+  .cu details{padding:0;opacity:1!important;animation:none!important;text-align:left;border-bottom:1px solid var(--line)}
+  details div{padding-bottom:18px;color:var(--muted)}
+  details p+p{margin-top:8px}
+  details a,.verqr{display:inline-block;color:var(--ink);text-decoration:underline;text-decoration-color:var(--lime);text-underline-offset:4px;padding:10px 0}
+  .verqr{margin-top:8px}
+  @media(max-width:359px){.dos{grid-template-columns:1fr}.datos li{padding:0 12px}}
+  .cq{padding:34px 24px 28px;display:flex;flex-direction:column;align-items:center;scroll-margin-top:16px}
+  .cq .logo{height:26px;width:auto}
+  .nom{font:700 1.7rem var(--display);letter-spacing:-.03em;margin-top:26px}
+  .cq .rol{margin-top:2px;color:var(--muted);font-weight:500;font-size:1.05rem}
+  .qr{display:block;width:216px;height:216px;border-radius:20px;background:#fff;margin:22px 0 14px}
+  .cq .btn{margin-top:22px;width:100%;font-size:.95rem;padding:12px}
+  @media(min-width:860px){
+    .tj{max-width:820px;grid-template-columns:420px 360px;justify-content:center;align-items:center;min-height:100vh;padding:32px 16px;gap:28px}
+    .verqr{display:none}
+    .cu{padding-bottom:28px}
+  }
+</style>

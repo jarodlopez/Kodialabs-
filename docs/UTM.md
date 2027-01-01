@@ -31,6 +31,8 @@ Para no pegar enlaces largos, `vercel.json` redirige estos atajos a la página c
 | `https://kodialabs-chi.vercel.app/ig` | /jarod | instagram / bio (campaña jarod) |
 | `/ig-historia` | /jarod | instagram / historia |
 | `/in` | /jarod | linkedin / bio |
+| `/tarjeta` | /jarod/tarjeta | sin etiquetas |
+| `/qr` | /jarod/tarjeta | qr / tarjeta (es el enlace del código QR: no lo borres) |
 | `/ig-kodia` | inicio | instagram / bio (campaña kodialabs) |
 | `/fb` | inicio | facebook / post |
 | `/wa` | inicio | whatsapp / estado |
@@ -63,6 +65,7 @@ Todos se ven en GA4 en Informes → Interacción → Eventos, sin datos personal
 | Evento | Qué mide | Datos |
 |---|---|---|
 | `click_whatsapp` | Clic en cualquier botón de WhatsApp | `ubicacion` (menu, hero, tarjeta_servicio, barra_fija, burbuja_whatsapp, cierre, pie, cotizacion, armador o `plan: Tienda en línea`…) y `pagina` |
+| `tarjeta_accion` | Toque en la tarjeta digital `/jarod/tarjeta` | `accion` (compartir, guardar_contacto, portafolio, LinkedIn, fondo_qr…) |
 | `click_quiz` | Clic para entrar al quiz | `ubicacion`, `pagina` |
 | `click_servicio` | Clic en una tarjeta de servicio del inicio | `servicio` |
 | `ver_seccion` | Una sección entró en pantalla (una vez por visita) | `seccion`, `pagina` |

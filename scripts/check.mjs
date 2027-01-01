@@ -19,7 +19,7 @@ const existe = (url) => {
 
 ok(existsSync(D), "No existe dist/. Ejecuta npm run build.");
 if (!fallos.length) {
-  const paginas = ["index.html", "404.html", "privacidad/index.html", "terminos/index.html", "diagnostico/index.html", "portafolio/index.html", "jarod/index.html", "jarod/portafolio/index.html", "jarod/admin/index.html", ...ORDER.map((s) => `${s}/index.html`)];
+  const paginas = ["index.html", "404.html", "privacidad/index.html", "terminos/index.html", "diagnostico/index.html", "portafolio/index.html", "jarod/index.html", "jarod/portafolio/index.html", "jarod/tarjeta/index.html", "jarod/admin/index.html", ...ORDER.map((s) => `${s}/index.html`)];
   paginas.forEach((p) => ok(existsSync(join(D, p)), `Falta la página ${p}`));
 
   for (const p of paginas.filter((x) => existsSync(join(D, x)))) {
@@ -41,7 +41,7 @@ if (!fallos.length) {
   }
 
   // Páginas que no deben indexarse ni medir
-  ["diagnostico/index.html", "jarod/admin/index.html"].forEach((p) => existsSync(join(D, p)) && ok(/noindex/.test(leer(p)), `${p}: debe llevar noindex`));
+  ["diagnostico/index.html", "jarod/tarjeta/index.html", "jarod/admin/index.html"].forEach((p) => existsSync(join(D, p)) && ok(/noindex/.test(leer(p)), `${p}: debe llevar noindex`));
   if (existsSync(join(D, "jarod/admin/index.html"))) ok(!/googletagmanager|gtag\(/.test(leer("jarod/admin/index.html")), "El admin no debe cargar Analytics");
   if (existsSync(join(D, "jarod/portafolio/index.html"))) ok(/id="portafolio"/.test(leer("jarod/portafolio/index.html")), "/jarod/portafolio sin el componente del portafolio");
 

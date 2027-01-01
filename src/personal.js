@@ -72,3 +72,12 @@ export const AYUDA = [
 export const PASOS = [["Cuéntame tu caso", "Por WhatsApp, con calma."], ["Recibe una propuesta", "Pensada para lo que necesitas."], ["Trabajamos juntos", "Hablas directo conmigo."]];
 
 export const FLOTANTES = ["astro.svg", "firebase.svg", "vercel.svg", "github.svg", "hubspot.svg", "googleanalytics.svg", "lightroom.svg"];
+
+// Tarjeta digital /jarod/tarjeta (tipo linktree). El QR lleva a /qr, que vercel.json redirige: se puede cambiar el destino sin reimprimir.
+export const TARJETA = {
+  rol: "Estratega digital",
+  sub: "Fundador de kodialabs",
+  datos: [["+5 años", "en ventas digitales"], ["Managua", "Nicaragua"]],
+  temas: ["Ventas", "Fotografía", "Video", "Páginas web", "Tiendas en línea", "CRM"],
+  historia: ["Ayudo a negocios a verse bien y vender en internet.", "Fundé kodialabs para unir en un solo lugar las fotos, los videos y la tecnología que una marca necesita."],
+};
