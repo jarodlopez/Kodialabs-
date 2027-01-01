@@ -1,7 +1,7 @@
 ---
 // Términos y condiciones, en tono jurídico y redactados desde los derechos y responsabilidades de kodialabs (pedido por el dueño: no remitir al cliente a DIPRODEC ni a otra entidad).
 // Artículos en que se apoya, leídos en el texto oficial: Ley 842 arts. 6 a 10, 37, 81, 82 y 100; Ley 312 arts. 13, 22, 46 y 49; Ley 787 arts. 6, 17 y 19.
-// Precios, recargos y pagos deben coincidir con data.js, las preguntas frecuentes y el PDF. Retener la mitad del anticipo es decisión del dueño.
+// Precios, recargos y pagos deben coincidir con data.js, las preguntas frecuentes y el PDF. Retener la mitad del anticipo, y el anticipo completo si dejan Contenido mensual antes de los 3 meses, es decisión del dueño.
 // No agregar: límites de responsabilidad por fallas propias, silencio como aceptación, arbitraje obligatorio ni «sin devolución» general (nulos según el art. 37).
 import Legal from "../layouts/Legal.astro";
 import { wa, RUSH, EARLY } from "../data.js";
@@ -80,6 +80,7 @@ const pct = (n) => Math.round(n * 100) + "%";
       <tr><td>Cancela antes de la sesión o no se presenta</td><td><strong>La mitad del anticipo</strong> (25% del precio), como compensación por la reserva exclusiva de la fecha.</td></tr>
       <tr><td>Cancela después de realizada la sesión</td><td><strong>La totalidad del precio</strong>, por tratarse de un servicio ejecutado.</td></tr>
       <tr><td>La sesión no puede realizarse por lluvia u otra causa de fuerza mayor</td><td><strong>El anticipo</strong>, que se aplicará a la nueva fecha. Si no hay acuerdo sobre la fecha, se reembolsará.</td></tr>
+      <tr><td>Cancela el plan Contenido mensual ya iniciado, antes de cumplir los tres (3) meses</td><td><strong>El precio de los meses ya iniciados y el anticipo.</strong></td></tr>
     </tbody>
     <tbody>
       <tr><th colspan="2" scope="colgroup">Páginas web y sistemas</th></tr>
