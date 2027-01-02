@@ -5,7 +5,7 @@ import Base from "../../layouts/Base.astro";
 import { wa } from "../../data.js";
 import { YO, TARJETA as T, ENLACES } from "../../personal.js";
 const redes = ENLACES.filter((e) => e.url && e.ext && e.ico !== "whatsapp");
-const PORTADA = "/foto-trabajo-empresas.webp"; // foto real; cámbiala por una de Jarod trabajando cuando la haya
+const PORTADA = "/foto-empresas.jpg"; // el dueño descartó la foto de la pareja; cambiar por una de Jarod trabajando cuando la mande
 const hablar = wa("Hola Jarod, vi tu tarjeta y quiero hablar contigo");
 // Íconos de línea (24x24) de los temas
 const ICO = {
@@ -22,7 +22,7 @@ const ext = { target: "_blank", rel: "noopener" };
   <div class="tj">
     <article class="ca">
       <header>
-        <img class="port" src={PORTADA} alt="" width="1400" height="1050" />
+        <img class="port" src={PORTADA} alt="" width="1200" height="900" />
         <img class="yo" src={YO.foto} alt={`Foto de ${YO.nombre}`} width="720" height="720" fetchpriority="high" />
         <h1>{YO.nombre}</h1>
         <p class="rol">{T.rol}</p>
@@ -68,8 +68,8 @@ const ext = { target: "_blank", rel: "noopener" };
   .ca{background:#f6f6f4;color:#0c0c0d}
   header{position:relative;isolation:isolate;padding:150px 20px 52px;color:#fff;background:#0c0c0d}
   .port{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
-  header .port{object-position:58% 0}
-  header::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(5,5,5,.12),rgba(5,5,5,.3) 32%,rgba(5,5,5,.82) 62%,rgba(5,5,5,.94))}
+  header .port{object-position:82% 0;height:78%}
+  header::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 30%,rgba(12,12,13,.72) 58%,#0c0c0d 77%)}
   .yo{display:block;width:132px;height:132px;margin:0 auto 14px;border-radius:50%;border:5px solid #fff;object-fit:cover}
   h1{font-size:2.3rem;line-height:1.05}
   .rol{font:600 1.15rem var(--display);margin-top:6px}
