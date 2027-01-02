@@ -1,8 +1,8 @@
 {
   "redirects": [
-    { "source": "/ig", "destination": "/jarod?utm_source=instagram&utm_medium=bio&utm_campaign=jarod", "permanent": false },
+    { "source": "/ig", "destination": "/jarod/tarjeta?utm_source=instagram&utm_medium=bio&utm_campaign=jarod", "permanent": false },
     { "source": "/ig-historia", "destination": "/jarod?utm_source=instagram&utm_medium=historia&utm_campaign=jarod", "permanent": false },
-    { "source": "/in", "destination": "/jarod?utm_source=linkedin&utm_medium=bio&utm_campaign=jarod", "permanent": false },
+    { "source": "/in", "destination": "/jarod/tarjeta?utm_source=linkedin&utm_medium=bio&utm_campaign=jarod", "permanent": false },
     { "source": "/tarjeta", "destination": "/jarod/tarjeta", "permanent": false },
     { "source": "/qr", "destination": "/jarod/tarjeta?utm_source=qr&utm_medium=tarjeta&utm_campaign=jarod", "permanent": false },
     { "source": "/ig-kodia", "destination": "/?utm_source=instagram&utm_medium=bio&utm_campaign=kodialabs", "permanent": false },

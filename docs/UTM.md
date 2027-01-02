@@ -12,8 +12,8 @@ Sin UTM, Google Analytics solo ve el sitio desde donde se hizo clic (`l.instagra
 
 | Dónde lo pegas | Enlace |
 |---|---|
-| Bio personal de Instagram → /jarod | `https://kodialabs-chi.vercel.app/jarod?utm_source=instagram&utm_medium=bio&utm_campaign=jarod` |
-| Bio de LinkedIn → /jarod | `https://kodialabs-chi.vercel.app/jarod?utm_source=linkedin&utm_medium=bio&utm_campaign=jarod` |
+| Bio personal de Instagram → tarjeta | `https://kodialabs-chi.vercel.app/jarod/tarjeta?utm_source=instagram&utm_medium=bio&utm_campaign=jarod` |
+| Bio de LinkedIn → tarjeta | `https://kodialabs-chi.vercel.app/jarod/tarjeta?utm_source=linkedin&utm_medium=bio&utm_campaign=jarod` |
 | Historias de Instagram (sticker de enlace) | `https://kodialabs-chi.vercel.app/jarod?utm_source=instagram&utm_medium=historia&utm_campaign=jarod` |
 | Bio de Instagram de kodialabs → inicio | `https://kodialabs-chi.vercel.app/?utm_source=instagram&utm_medium=bio&utm_campaign=kodialabs` |
 | Publicación o reel de Instagram | `https://kodialabs-chi.vercel.app/?utm_source=instagram&utm_medium=reel&utm_campaign=kodialabs&utm_content=NOMBRE-DEL-REEL` |
@@ -28,9 +28,9 @@ Para no pegar enlaces largos, `vercel.json` redirige estos atajos a la página c
 
 | Atajo | Lleva a | Se mide como |
 |---|---|---|
-| `https://kodialabs-chi.vercel.app/ig` | /jarod | instagram / bio (campaña jarod) |
+| `https://kodialabs-chi.vercel.app/ig` | /jarod/tarjeta | instagram / bio (campaña jarod) |
 | `/ig-historia` | /jarod | instagram / historia |
-| `/in` | /jarod | linkedin / bio |
+| `/in` | /jarod/tarjeta | linkedin / bio |
 | `/tarjeta` | /jarod/tarjeta | sin etiquetas |
 | `/qr` | /jarod/tarjeta | qr / tarjeta (es el enlace del código QR: no lo borres) |
 | `/ig-kodia` | inicio | instagram / bio (campaña kodialabs) |

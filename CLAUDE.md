@@ -34,7 +34,7 @@ Comandos: `npm run dev` · `npm run build` · `npm run preview` · **`npm test`*
 
 ## `/jarod` (página personal)
 
-Landing de los perfiles de Instagram/LinkedIn, personal y para dar confianza: Quién soy, Qué hago, Cómo puedo ayudarte. No es un CV (sin trayectoria ni empleos). Sin precios, paquetes, reconocimientos ni datos de venta. **Solo datos reales**: no inventes porcentajes, clientes, testimonios ni métricas. No publiques cédula ni correo. `ENLACES` con `url` vacía no se muestran. Logos genéricos (`chat.svg`, `phone.svg`, `app.svg`) donde no hay oficial. Estilos en el `<style>` de `jarod.astro` (etiquetas lima, esquinas lima en la foto, píldoras con contorno lima).
+Página personal (las bios de Instagram y LinkedIn, `/ig` y `/in`, abren `/jarod/tarjeta`; en la tarjeta mandan los botones de contacto). Es personal y para dar confianza: Quién soy, Qué hago, Cómo puedo ayudarte. No es un CV (sin trayectoria ni empleos). Sin precios, paquetes, reconocimientos ni datos de venta. **Solo datos reales**: no inventes porcentajes, clientes, testimonios ni métricas. No publiques cédula ni correo. `ENLACES` con `url` vacía no se muestran. Logos genéricos (`chat.svg`, `phone.svg`, `app.svg`) donde no hay oficial. Estilos en el `<style>` de `jarod.astro` (etiquetas lima, esquinas lima en la foto, píldoras con contorno lima).
 
 ## Portafolio
 

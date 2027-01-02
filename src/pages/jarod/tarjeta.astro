@@ -1,5 +1,5 @@
 ---
-// Tarjeta digital de Jarod (tipo linktree). Textos en personal.js (TARJETA, ENLACES). Solo datos reales.
+// Tarjeta digital de Jarod (tipo linktree). Los botones de contacto (WhatsApp, LinkedIn, Instagram) mandan; el resto es secundario. Textos en personal.js (TARJETA, ENLACES). Solo datos reales.
 // noindex: la página que debe salir en Google es /jarod.
 import Base from "../../layouts/Base.astro";
 import { wa } from "../../data.js";
@@ -35,14 +35,14 @@ const ext = { target: "_blank", rel: "noopener" };
         </div></div>
         <div class="zona">
           <div class="bts">
-            <a class="b pr" href={hablar} {...ext}>Hablemos</a>
-            <button class="b" type="button" data-compartir><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0L8 7m4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>Compartir</button>
-            <a class="b" href="/jarod.vcf" aria-label="Guardar contacto" title="Guardar contacto" data-ev="guardar_contacto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 20v-1a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v1M8.5 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM19 8v6m3-3h-6"/></svg>Guardar</a>
-            <a class="b" href="/jarod/portafolio" data-ev="portafolio">Mi trabajo</a>
-            <button class="b" type="button" data-historia aria-expanded="false" aria-controls="historia" data-ev="historia">Mi historia</button>
+            <a class="b pr" href={hablar} {...ext}><img src="/redes/whatsapp.svg" alt="" width="22" height="22" />Hablemos</a>
+            {redes.map((e) => <a class="b" href={e.url} {...ext} aria-label={e.n} data-ev={e.n}><img src={`/redes/${e.ico}.svg`} alt="" width="19" height="19" />{e.n.split(" ")[0]}</a>)}
+            <a class="b cl" href="/jarod/portafolio" data-ev="portafolio">Mi trabajo</a>
+            <button class="b cl" type="button" data-historia aria-expanded="false" aria-controls="historia" data-ev="historia">Mi historia</button>
           </div>
           <div class="riel">
-            {[{ n: "WhatsApp", url: hablar, ico: "whatsapp" }, ...redes].map((e) => <a href={e.url} {...ext} aria-label={e.n} title={e.n} data-ev={e.n}><img src={`/redes/${e.ico}.svg`} alt="" width="22" height="22" /></a>)}
+            <a href="/jarod.vcf" aria-label="Guardar contacto" data-ev="guardar_contacto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 20v-1a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v1M8.5 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM19 8v6m3-3h-6"/></svg>Guardar</a>
+            <button type="button" data-compartir><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0L8 7m4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>Compartir</button>
           </div>
         </div>
         <p class="aviso" role="status" data-aviso></p>
@@ -88,9 +88,14 @@ const ext = { target: "_blank", rel: "noopener" };
   .b:hover{transform:translateY(-1px);background:#26262a}
   .pr,.pr:hover{grid-column:1/-1;background:var(--lime);color:var(--limeink);min-height:54px;font-size:1.1rem}
   .riel{flex:none;display:grid;padding:6px 2px;border-radius:20px;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.2);margin-right:-8px}
-  .riel a{display:grid;place-items:center;width:46px;height:50px;border-radius:16px}
-  .riel a:hover{background:#ececea}
-  .riel img{filter:brightness(0)}
+  .riel>*{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:58px;height:66px;padding:0;border:0;border-radius:16px;background:none;color:#3c3c40;font:500 .7rem "Inter Tight",Arial,sans-serif;cursor:pointer}
+  .riel>*:hover{background:#ececea}
+  .riel svg{width:20px;height:20px}
+  .b img{filter:brightness(0) invert(1)}
+  .pr img{filter:brightness(0)}
+  /* Secundarios: claros, para que destaquen los de contacto */
+  .cl{min-height:46px;background:#fff;color:#0c0c0d;font-weight:500;box-shadow:0 2px 8px rgba(0,0,0,.14)}
+  .cl:hover{background:#ececea}
   .ca :focus-visible{outline-color:#0c0c0d}
   .aviso{font-size:.9rem;font-weight:500;overflow-wrap:anywhere}
   .aviso:not(:empty){margin-top:12px}
@@ -98,6 +103,6 @@ const ext = { target: "_blank", rel: "noopener" };
   .hist p+p{margin-top:8px}
   .hist a,.pies a{display:inline-block;padding:10px 0;color:#0c0c0d;font-weight:500;text-decoration:underline;text-underline-offset:4px}
   .pies{display:flex;justify-content:center;gap:26px;margin-top:10px;font-size:.95rem}
-  @media(max-width:359px){.datos li{padding:0 12px}.b{font-size:.88rem;gap:5px;padding:10px 4px}.b svg{display:none}.zona{gap:10px}.bts{gap:8px}.riel a{width:40px}}
+  @media(max-width:359px){.datos li{padding:0 12px}.b{font-size:.88rem;gap:5px;padding:10px 4px}.b:not(.pr) img{display:none}.zona{gap:10px}.bts{gap:8px}.riel>*{width:50px;font-size:.65rem}}
   @media(min-width:860px){.tj{min-height:100vh;align-content:center;padding-block:24px}header{padding-top:130px}}
 </style>
